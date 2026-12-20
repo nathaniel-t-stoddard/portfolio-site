@@ -1,15 +1,15 @@
 @import "tailwindcss";
 
-/* Evidence ledger: cool paper, ink, and one highlighter for measured figures. See DESIGN.md. */
+/* Dark theme with blue benchmark highlights. See DESIGN.md. */
 @theme {
-  --color-paper: #f3f5f2;
-  --color-sheet: #fbfcfa;
-  --color-ink: #17212b;
-  --color-slate: #55616c;
-  --color-rule: #cbd2cf;
-  --color-marker: #f4dc48;
-  --color-signal: #0d6a58;
-  --color-signal-deep: #094d40;
+  --color-paper: #080a10;
+  --color-sheet: #101520;
+  --color-ink: #f5f7ff;
+  --color-slate: #abb4c7;
+  --color-rule: #2b3240;
+  --color-marker: #253d70;
+  --color-signal: #90baff;
+  --color-signal-deep: #cbe6ff;
 
   --font-sans: var(--font-public-sans), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-jetbrains), ui-monospace, monospace;
@@ -128,4 +128,295 @@
 
 .data-table td:last-child {
   font-variant-numeric: tabular-nums;
+}
+body {
+  background: radial-gradient(
+    ellipse 52% 510px at 73% 340px,
+    #101c3866,
+    transparent
+  );
+}
+body > header,
+main,
+body > footer {
+  max-width: 1260px;
+}
+.brand {
+  font-weight: 900;
+  font-size: 29px;
+  letter-spacing: -0.09em;
+}
+.brand span,
+h1 span:not(.marked) {
+  color: #739eff;
+}
+nav a,
+.actions a {
+  color: var(--color-ink);
+  font-weight: 550;
+}
+nav a:hover,
+.actions a:hover {
+  color: #9ecaff;
+}
+nav a:last-child {
+  border: 1px solid #383f50;
+  padding: 8px 16px;
+  border-radius: 24px;
+}
+nav {
+  align-items: center;
+}
+.hero {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  position: relative;
+  padding: clamp(66px, 7vw, 102px) 0;
+}
+.intro {
+  position: relative;
+  z-index: 1;
+}
+.hero h1 {
+  font-size: clamp(76px, 8.5vw, 122px);
+  font-weight: 650;
+  line-height: 0.92;
+  letter-spacing: -0.078em;
+  margin: 26px 0 28px -0.055em;
+}
+.hero p {
+  font-size: clamp(18px, 1.54vw, 22px);
+  max-width: 495px;
+  letter-spacing: -0.02em;
+  color: #bac3d6;
+  line-height: 1.5;
+}
+small,
+.sectionhead span {
+  font: 500 13px var(--font-mono);
+  color: #96baff;
+  letter-spacing: 0.02em;
+}
+.intro small:before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #7caaff;
+  margin-right: 12px;
+  box-shadow: 0 0 14px #497eff;
+}
+.art {
+  position: absolute;
+  width: 54%;
+  right: -2%;
+  background: radial-gradient(closest-side, #233e8044, transparent);
+}
+canvas {
+  width: 100%;
+  height: auto;
+}
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  margin-top: 32px;
+  font-size: 15px;
+}
+.actions .primary {
+  display: inline-block;
+  background: #a7c7ff;
+  border-radius: 40px;
+  padding: 13px 23px;
+  color: #080f21;
+  font-weight: 650;
+  transition: background 0.2s;
+}
+.actions .primary:hover {
+  color: #000;
+  background: white;
+}
+.sectionhead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+.sectionhead h2,
+#systems h2 {
+  font-size: clamp(29px, 3vw, 42px);
+  font-weight: 580;
+  letter-spacing: -0.055em;
+  line-height: 1.15;
+}
+#work {
+  scroll-margin-top: 32px;
+}
+.feature {
+  display: grid;
+  grid-template-columns: 42% 58%;
+  background: #10141e;
+  border: 1px solid #282f40;
+  border-radius: 24px;
+  overflow: hidden;
+}
+.preview {
+  grid-column: 2;
+  grid-row: 1;
+  display: flex;
+  align-items: center;
+  padding: 7%;
+  background:
+    radial-gradient(ellipse at 90% 10%, #daf6ff, transparent 65%),
+    linear-gradient(125deg, #6882ef, #b8acff);
+}
+.preview img {
+  width: 100%;
+  border-radius: 9px;
+  box-shadow: 0 16px 34px #1a214d55;
+  transition: transform 0.4s;
+}
+.preview a:hover img {
+  transform: translateY(-5px);
+}
+.details {
+  align-self: center;
+  padding: clamp(25px, 3.3vw, 54px);
+}
+.details h3 {
+  font-size: clamp(42px, 4.6vw, 70px);
+  font-weight: 600;
+  letter-spacing: -0.065em;
+  line-height: 1.15;
+  margin: 15px 0;
+}
+.feature p {
+  color: var(--color-slate);
+}
+.routes {
+  border-top: 1px solid var(--color-rule);
+  grid-column: 1 / -1;
+  padding: 34px 4%;
+  display: grid;
+  grid-template-columns: 40% 56%;
+  gap: 4%;
+  font-size: 15px;
+}
+.routes h4 {
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+}
+.switch {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+.switch button {
+  border: 1px solid #39435a;
+  padding: 6px 12px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 14px;
+}
+.switch button[aria-pressed="true"] {
+  color: #111726;
+  background: #b8cfff;
+}
+.routes a {
+  display: inline-block;
+  margin-top: 12px;
+}
+#systems li h3 {
+  letter-spacing: -0.04em;
+}
+@media (max-width: 850px) {
+  .feature,
+  .routes {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+  .routes {
+    padding: 25px;
+    gap: 20px;
+  }
+  .hero h1 {
+    font-size: 9vw;
+  }
+  .hero p {
+    font-size: 17px;
+  }
+  .intro small {
+    font-size: 11px;
+  }
+}
+@media (max-width: 680px) {
+  nav {
+    gap: 16px;
+    font-size: 14px;
+  }
+  nav a:last-child {
+    padding: 6px 10px;
+  }
+  .hero {
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    padding: 60px 0 24px;
+  }
+  .hero h1 {
+    font-size: 17vw;
+    margin: 22px 0;
+  }
+  .art {
+    position: relative;
+    right: auto;
+    width: 100%;
+    max-width: 390px;
+    align-self: center;
+  }
+  .actions {
+    gap: 18px;
+    font-size: 14px;
+    margin-top: 24px;
+  }
+  .actions .primary {
+    padding: 12px 17px;
+  }
+  .details small {
+    font-size: 12px;
+  }
+  .switch button {
+    font-size: 12px;
+    padding: 6px 9px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .preview a:hover img {
+    transform: none;
+  }
+}
+.motion {
+  position: absolute;
+  right: 3%;
+  bottom: 6%;
+  border: 1px solid var(--color-rule);
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  cursor: pointer;
+  color: #bdcdea;
+  background: #080a10;
+}
+.motion:hover {
+  border-color: #a7c7ff;
+}
+@media (prefers-reduced-motion: reduce) {
+  .motion {
+    display: none;
+  }
 }

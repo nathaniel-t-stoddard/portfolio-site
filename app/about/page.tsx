@@ -18,6 +18,10 @@ const roles = [
 
 const evidence = [
   {
+    skill: "React, TypeScript, FastAPI, Supabase and Neon",
+    where: "RollCall school directory",
+  },
+  {
     skill: "Ontology design, transforms, Functions, Actions, OSDK",
     where: "Fleet readiness, AML investigations",
   },
@@ -43,7 +47,7 @@ const evidence = [
   },
   {
     skill: "Terraform, Helm on Kubernetes, CI with security scans",
-    where: "All five; Helm on the two flagships",
+    where: "Five AI and data projects, including two with Helm",
   },
 ];
 

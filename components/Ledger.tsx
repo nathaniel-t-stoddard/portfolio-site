@@ -17,13 +17,13 @@ export function Ledger({ projects }: { projects: Project[] }) {
 
   return (
     <section
-      id="work"
+      id="systems"
       aria-labelledby="work-heading"
       className="mt-24 scroll-mt-8"
     >
       <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-4 border-ink border-b-2 pb-4">
         <h2 id="work-heading" className="font-semibold text-2xl">
-          Work
+          AI & data systems
         </h2>
         <fieldset className="flex flex-wrap items-center gap-2 text-sm">
           <legend className="sr-only">Order the projects for</legend>

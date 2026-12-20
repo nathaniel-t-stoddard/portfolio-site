@@ -7,7 +7,7 @@ export const lenses: { id: Lens | "all"; label: string; blurb: string }[] = [
   {
     id: "all",
     label: "Everything",
-    blurb: "All five projects, flagship first.",
+    blurb: "Five case studies with reproducible benchmarks.",
   },
   {
     id: "fde",
