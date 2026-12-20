@@ -1,0 +1,131 @@
+@import "tailwindcss";
+
+/* Evidence ledger: cool paper, ink, and one highlighter for measured figures. See DESIGN.md. */
+@theme {
+  --color-paper: #f3f5f2;
+  --color-sheet: #fbfcfa;
+  --color-ink: #17212b;
+  --color-slate: #55616c;
+  --color-rule: #cbd2cf;
+  --color-marker: #f4dc48;
+  --color-signal: #0d6a58;
+  --color-signal-deep: #094d40;
+
+  --font-sans: var(--font-public-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+
+  /* 1.25 scale from a 17px body */
+  --text-xs: 0.8125rem;
+  --text-sm: 0.9375rem;
+  --text-base: 1.0625rem;
+  --text-lg: 1.3125rem;
+  --text-xl: 1.625rem;
+  --text-2xl: 2.0625rem;
+  --text-3xl: 2.5625rem;
+  --text-4xl: 3.1875rem;
+}
+
+@layer base {
+  html {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-feature-settings: "kern", "liga";
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    font-size: var(--text-base);
+    line-height: 1.6;
+  }
+
+  ::selection {
+    background: var(--color-marker);
+    color: var(--color-ink);
+  }
+
+  a {
+    color: var(--color-signal);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+  }
+
+  a:hover {
+    color: var(--color-signal-deep);
+    text-decoration-thickness: 2px;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-signal);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+}
+
+.figure {
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+/* The one device: a highlighter stroke behind a measured figure. It draws in once on load. */
+.marked {
+  background-image: linear-gradient(
+    100deg,
+    transparent 0.2em,
+    var(--color-marker) 0.25em,
+    var(--color-marker) calc(100% - 0.2em),
+    transparent calc(100% - 0.15em)
+  );
+  background-repeat: no-repeat;
+  background-size: 100% 62%;
+  background-position: 0 72%;
+  padding: 0 0.15em;
+  margin: 0 -0.15em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+.marked-draw {
+  animation: mark 700ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: calc(var(--i, 0) * 140ms + 250ms);
+}
+
+@keyframes mark {
+  from {
+    background-size: 0% 62%;
+  }
+  to {
+    background-size: 100% 62%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marked-draw {
+    animation: none;
+  }
+}
+
+.prose-col {
+  max-width: 42rem;
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-sm);
+}
+
+.data-table th,
+.data-table td {
+  text-align: left;
+  vertical-align: top;
+  padding: 0.6rem 1rem 0.6rem 0;
+  border-bottom: 1px solid var(--color-rule);
+}
+
+.data-table th {
+  font-weight: 600;
+  color: var(--color-slate);
+}
+
+.data-table td:last-child {
+  font-variant-numeric: tabular-nums;
+}
