@@ -1,6 +1,9 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { Ledger } from "@/components/Ledger";
 import { projects } from "@/lib/projects";
+
+export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 const excerpt = [
   {

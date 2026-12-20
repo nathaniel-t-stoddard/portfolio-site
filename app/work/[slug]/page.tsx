@@ -17,7 +17,13 @@ export async function generateMetadata({
 }: PageProps<"/work/[slug]">): Promise<Metadata> {
   const { slug } = await params;
   const p = bySlug(slug);
-  return p ? { title: p.title, description: p.summary } : {};
+  return p
+    ? {
+        title: p.title,
+        description: p.summary,
+        alternates: { canonical: `/work/${p.slug}` },
+      }
+    : {};
 }
 
 function Section({

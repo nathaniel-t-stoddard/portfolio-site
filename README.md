@@ -33,7 +33,7 @@ contains.
 
 ## Deploy
 
-Vercel, from this directory: `vercel deploy --prod`. No environment variables are needed.
+Vercel, from this directory: `vercel deploy --prod`. Served at https://nathaniel-stoddard.com (www redirects to it). No environment variables are needed.
 
 ## License
 

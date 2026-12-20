@@ -2,7 +2,7 @@
 export const site = {
   name: "Nathaniel Stoddard",
   role: "forward deployed AI and data engineer",
-  url: "https://nathaniel-t-stoddard.vercel.app",
+  url: "https://nathaniel-stoddard.com",
   github: "https://github.com/nathaniel-t-stoddard",
   linkedin: "",
   email: "",
