@@ -2,14 +2,13 @@
 import Image from "next/image";
 import {
   type KeyboardEvent,
+  type ReactNode,
   useCallback,
   useEffect,
   useRef,
   useState,
 } from "react";
 import { site } from "@/lib/site";
-import { About } from "./About";
-import { Backdrop } from "./Backdrop";
 import { Github } from "./Github";
 import { Intro } from "./Intro";
 import { type Section, SectionLink, useSectionRouting } from "./SectionLink";
@@ -549,12 +548,17 @@ function Preview({ p, close }: { p: Item; close: () => void }) {
   );
 }
 
+/** `backdrop` and `about` are rendered on the server and passed in, so their markup is not hydrated. */
 export function Gallery({
   studies,
   section,
+  backdrop,
+  about,
 }: {
   studies: Item[];
   section?: Section;
+  backdrop: ReactNode;
+  about: ReactNode;
 }) {
   useSectionRouting(section);
   const all = [...apps, ...studies];
@@ -604,7 +608,7 @@ export function Gallery({
   );
   return (
     <div id="home" className={light ? "portfolio day" : "portfolio"}>
-      <Backdrop />
+      {backdrop}
       <header className="topnav">
         <SectionLink
           to="home"
@@ -756,7 +760,7 @@ export function Gallery({
           </div>
         )}
       </section>
-      <About />
+      {about}
       {/* biome-ignore lint/a11y/useKeyWithClickEvents: backdrop clicks close it; Escape is the native keyboard equivalent */}
       <dialog
         ref={dialog}
