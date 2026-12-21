@@ -23,9 +23,10 @@ pnpm lint         # Biome
 | `components/SectionLink.tsx` | Section links: smooth scroll, `history.pushState` URL updates, Back/Forward, and upgrading old `/#section` links |
 | `app/opengraph-image.tsx` | Social preview card, generated at build time |
 | `components/Gallery.tsx` | Project previews, filters, theme and search |
+| `components/Intro.tsx`, `QueryDemo.tsx`, `Backdrop.tsx` | Home intro, the live query console (NYC Open Data, Neon or both) and the animated grid backdrop |
 | `app/work/[slug]/page.tsx` | Case study template, prerendered per project |
 | `components/About.tsx` | Background, target roles, skills and where each is shown |
-| `public/work/<slug>/` | Screenshots copied from each repo's `docs/images/` |
+| `public/work/<slug>/` | Screenshots copied from each repo's `docs/images/`. ChainReact and OKrunit shots are captured from their live public pages and docs. File names are numbered or new when an image changes, because optimized images are cached by URL |
 | `DESIGN.md` | The visual system |
 
 ## Updating a project

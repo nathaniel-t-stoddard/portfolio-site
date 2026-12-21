@@ -166,6 +166,12 @@ export const projects: Project[] = [
         caption: "Readiness by depot, from the Ontology's rollup Functions.",
       },
       {
+        file: "asset-360.png",
+        alt: "One asset's readiness detail with its open work order, readiness score breakdown and what-if controls",
+        caption:
+          "One asset up close: why it can't fly, what its score is made of, and a what-if.",
+      },
+      {
         file: "planner.png",
         alt: "Part transfer planner comparing the optimizer's plan with the greedy baseline",
         caption:
@@ -176,6 +182,12 @@ export const projects: Project[] = [
         alt: "A copilot-proposed Action waiting for a planner to review and apply it",
         caption:
           "The copilot proposes an Action; a planner reviews and applies it.",
+      },
+      {
+        file: "ontology.png",
+        alt: "Ontology browser listing object types, properties, links and the Actions that edit an asset",
+        caption:
+          "The Ontology every screen and the copilot read through: objects, links and the Actions allowed to change them.",
       },
       {
         file: "pipeline.png",
@@ -290,10 +302,22 @@ export const projects: Project[] = [
         caption: "Answers cite their sources and say how they were produced.",
       },
       {
+        file: "injection.png",
+        alt: "Source drawer showing instruction-like sentences in an imported wiki page struck through and replaced before the model sees them",
+        caption:
+          "Instructions planted in an imported page are struck out before the passage reaches the model.",
+      },
+      {
         file: "trace.png",
         alt: "Retrieval trace showing candidates from vector and keyword search and the reranked order",
         caption:
           "The retrieval trace: what each search found and how the reranker ordered it.",
+      },
+      {
+        file: "documents.png",
+        alt: "Document list with classification markings and an upload form with classification and department controls",
+        caption:
+          "Documents, search and answers all come from the same rows, filtered by Postgres row-level security.",
       },
       {
         file: "evaluation.png",
@@ -385,10 +409,22 @@ export const projects: Project[] = [
     ],
     shots: [
       {
+        file: "board.png",
+        alt: "Invoice board with columns from arriving to posting, exceptions showing the agent's suggestion",
+        caption:
+          "Invoices move from arrival to posting; each exception carries the agent's suggestion.",
+      },
+      {
         file: "bank-change.png",
         alt: "An invoice whose remittance account differs from the vendor master, held for verification",
         caption:
           "Bank details changed: policy allows one outcome, a hold while someone calls the contact on file.",
+      },
+      {
+        file: "injection.png",
+        alt: "Invoice detail flagged for instructions in its text, with the source PDF, approval chain and extracted fields with confidence bars",
+        caption:
+          "An invoice with instructions hidden in its text is flagged; every extracted field shows how confident the read was.",
       },
       {
         file: "agent-trace.png",
@@ -403,9 +439,21 @@ export const projects: Project[] = [
           "Approvals follow the matrix; the person who verified a bank change can't approve the payment.",
       },
       {
+        file: "audit.png",
+        alt: "Audit log with a verify-the-hash-chain control and hashed entries for each posting and agent proposal",
+        caption:
+          "A hash-chained audit log: each entry links to the one before, and the database refuses edits.",
+      },
+      {
         file: "dashboard.png",
         alt: "Straight-through processing and cycle-time dashboard",
         caption: "Straight-through rate and cycle time.",
+      },
+      {
+        file: "evaluation.png",
+        alt: "Evaluation page scoring extraction on seen and held-out layouts and the three-way match",
+        caption:
+          "Extraction and matching scored against labels, including invoice layouts the extractor never saw.",
       },
     ],
   },
@@ -501,10 +549,10 @@ export const projects: Project[] = [
           "The triage queue, ordered by the scorer, with the reasons behind each score.",
       },
       {
-        file: "case-workspace.png",
-        alt: "Case workspace with evidence exhibits and a SAR draft citing them",
+        file: "screening.png",
+        alt: "Watchlist screening hits with a side-by-side comparison of a customer and a watchlist entry",
         caption:
-          "From evidence to a SAR draft; every paragraph cites an exhibit.",
+          "Screening: date-of-birth and country rules clear most name hits; the rest go to a person.",
       },
       {
         file: "record-matching.png",
@@ -517,6 +565,24 @@ export const projects: Project[] = [
         alt: "Network graph of a customer's counterparties and shared attributes",
         caption:
           "A customer's network: shared addresses, devices and counterparties.",
+      },
+      {
+        file: "case-workspace.png",
+        alt: "Case workspace with evidence exhibits and a SAR draft citing them",
+        caption:
+          "From evidence to a SAR draft; every paragraph cites an exhibit.",
+      },
+      {
+        file: "models.png",
+        alt: "Model page with the alert scorer's backtested precision-recall curve and the features it relies on",
+        caption:
+          "The models behind the queue: an alert scorer backtested against the old rules, and the record matcher.",
+      },
+      {
+        file: "pipeline.png",
+        alt: "Pipeline build with each transform's rows in and out, timing and passed checks, beside the dataset list",
+        caption:
+          "The build: every transform written against the Foundry transforms API, with checks, on a local runtime.",
       },
     ],
   },
@@ -628,6 +694,12 @@ export const projects: Project[] = [
         file: "monitoring.png",
         alt: "Drift monitor with per-sensor statistics and the operating envelope",
         caption: "Drift: sensor statistics and the operating envelope.",
+      },
+      {
+        file: "evaluation.png",
+        alt: "Evaluation table of error on each official test subset for naive, ridge, gradient-boosted and CNN models",
+        caption:
+          "Accuracy on the official test sets, next to the naive and baseline models.",
       },
     ],
   },
