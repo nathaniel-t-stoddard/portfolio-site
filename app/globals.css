@@ -436,12 +436,56 @@ body:has(dialog[open]) {
   font-size: 14px;
   flex-wrap: wrap;
 }
-.links a:first-child {
+.links .primary {
   background: var(--accent);
   color: var(--panel);
   padding: 10px 16px;
   border-radius: 10px;
   font-weight: 600;
+}
+.actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.actions a {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  height: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--chip);
+  border-radius: 12px;
+  color: inherit;
+  text-decoration: none;
+  transition:
+    border-color 0.18s,
+    background 0.18s;
+}
+.actions a:hover,
+.actions a:focus-visible {
+  border-color: var(--accent);
+  background: var(--chip);
+}
+.actions svg {
+  flex: none;
+  margin-top: 1px;
+  color: var(--accent);
+}
+.actions b {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+}
+.actions small {
+  display: block;
+  margin-top: 2px;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--sub);
 }
 .finder {
   max-width: 540px;
@@ -462,6 +506,9 @@ body:has(dialog[open]) {
   background: var(--chip);
 }
 @media (max-width: 650px) {
+  .actions {
+    grid-template-columns: 1fr;
+  }
   .collection {
     grid-template-columns: 1fr;
     gap: 30px;

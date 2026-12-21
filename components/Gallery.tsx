@@ -50,6 +50,33 @@ const apps: Item[] = [
       "Route actions from n8n, Zapier or a custom API through a shared approval queue. A person can approve or reject a request before it executes.",
   },
 ];
+// Deep links shown in the RollCall preview. Each says what the visitor will see.
+const rollcallActions = [
+  {
+    label: "Compare backends",
+    detail: "Run one school query on NYC Open Data, Supabase and Neon",
+    href: "/rollcall#sources",
+    icon: "M4 6c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3Zm0 0v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3",
+  },
+  {
+    label: "Test a sync failure",
+    detail: "Simulate a finance outage, then retry from the checkpoint",
+    href: "/rollcall#pipeline",
+    icon: "M21 12a9 9 0 1 1-2.6-6.4M21 3v6h-6",
+  },
+  {
+    label: "Trace a family",
+    detail: "Three siblings, their records and one shared payment",
+    href: "/rollcall#relationships/H01",
+    icon: "M9 7a3 3 0 1 0 6 0 3 3 0 0 0-6 0M3 21v-1a6 6 0 0 1 6-6h6a6 6 0 0 1 6 6v1",
+  },
+  {
+    label: "Source code",
+    detail: "React, FastAPI and the tests on GitHub",
+    href: `${site.github}/rollcall`,
+    icon: "m8 8-5 4 5 4m8-8 5 4-5 4M14 4l-4 16",
+  },
+];
 const categories = ["All", "Web apps", "AI & data"];
 export function Gallery({
   studies,
@@ -257,18 +284,41 @@ export function Gallery({
             </div>
             <p>{selected.detail}</p>
             <div className="links">
-              <a href={selected.href}>
+              <a className="primary" href={selected.href}>
                 {selected.category === "Web apps" ? "Open app" : "Case study"}{" "}
                 {selected.href.startsWith("https") ? "↗" : "→"}
               </a>
-              {selected.href === "/rollcall" && (
-                <>
-                  <a href="/rollcall#sources">Compare backends</a>
-                  <a href="/rollcall#pipeline">Test sync</a>
-                  <a href={`${site.github}/rollcall`}>Source ↗</a>
-                </>
-              )}
             </div>
+            {selected.href === "/rollcall" && (
+              <ul className="actions" aria-label="Jump into RollCall">
+                {rollcallActions.map((a) => (
+                  <li key={a.label}>
+                    <a href={a.href} title={a.detail}>
+                      <svg
+                        width="20"
+                        height="20"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="1.8"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        aria-hidden="true"
+                      >
+                        <path d={a.icon} />
+                      </svg>
+                      <span>
+                        <b>
+                          {a.label}
+                          {a.href.startsWith("https") && " ↗"}
+                        </b>
+                        <small>{a.detail}</small>
+                      </span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            )}
           </>
         ) : (
           <>
