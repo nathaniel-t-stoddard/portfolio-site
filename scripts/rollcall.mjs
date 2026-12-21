@@ -15,6 +15,8 @@ await build({
   base: "/rollcall/",
   envFile: false,
   build: { outDir: resolve("public/rollcall"), emptyOutDir: true },
+  // Turns on the animated back arrow in the sidebar and landing header.
+  define: { "import.meta.env.VITE_BACK_URL": JSON.stringify("/work") },
   plugins: [
     {
       name: "portfolio-paths",
@@ -22,19 +24,10 @@ await build({
       transform(code, id) {
         if (!/\/(main|Workspace|Views|SchoolExplorer|provider)\.tsx?$/.test(id))
           return;
-        return code
-          .replace(
-            /"\/(api\?|brand\.svg|campus\.webp|architecture\.md)/g,
-            '"/rollcall/$1',
-          )
-          .replace(
-            '<a href="#" className="brand">',
-            '<a href="/work" className="brand" aria-label="Back to portfolio">←',
-          )
-          .replace(
-            '<a className="brand" href="#">',
-            '<a className="brand" href="/work" aria-label="Back to portfolio">←',
-          );
+        return code.replace(
+          /"\/(api\?|brand\.svg|campus\.webp|architecture\.md)/g,
+          '"/rollcall/$1',
+        );
       },
     },
   ],
