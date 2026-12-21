@@ -19,6 +19,9 @@ pnpm lint         # Biome
 | `lib/projects.ts` | Every project: summary, flow, decisions, results, caveats, screenshots. Figures are copied from each repo's `docs/benchmarks.md` and `docs/eval/` |
 | `lib/site.ts` | Name, links, contact. Empty fields are hidden, never filled with placeholders |
 | `app/page.tsx` | Home with live RollCall query, filterable gallery and inline About section |
+| `app/{work,about,experience}/page.tsx` | The same home page opened at a section, so sections have clean URLs instead of `/#work` |
+| `components/SectionLink.tsx` | Section links: smooth scroll, `history.pushState` URL updates, Back/Forward, and upgrading old `/#section` links |
+| `app/opengraph-image.tsx` | Social preview card, generated at build time |
 | `components/Gallery.tsx` | Project previews, filters, theme and search |
 | `app/work/[slug]/page.tsx` | Case study template, prerendered per project |
 | `components/About.tsx` | Background, target roles, skills and where each is shown |

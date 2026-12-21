@@ -25,6 +25,7 @@ export const metadata: Metadata = {
   description:
     "Explore RollCall, ChainReact, OKrunit and five case studies covering Palantir Foundry ontology apps, secure RAG, an agentic AP workflow and an MLOps lifecycle.",
   openGraph: { type: "website", siteName: site.name },
+  twitter: { card: "summary_large_image" },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -45,7 +46,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </a>
         <header className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-3 gap-y-2 px-6 pt-8 sm:px-10">
           <Link
-            aria-label="Nathaniel Stoddard home"
+            aria-label="NS, Nathaniel Stoddard home"
             href="/"
             className="font-semibold text-ink no-underline hover:text-ink"
           >
@@ -54,8 +55,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             </span>
           </Link>
           <nav aria-label="Main" className="flex gap-6 text-sm">
-            <Link href="/#work">Work</Link>
-            <Link href="/#about">About</Link>
+            <Link href="/work">Work</Link>
+            <Link href="/about">About</Link>
             <Github />
           </nav>
         </header>

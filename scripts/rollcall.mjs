@@ -29,11 +29,11 @@ await build({
           )
           .replace(
             '<a href="#" className="brand">',
-            '<a href="/#work" className="brand" aria-label="Back to portfolio">←',
+            '<a href="/work" className="brand" aria-label="Back to portfolio">←',
           )
           .replace(
             '<a className="brand" href="#">',
-            '<a className="brand" href="/#work" aria-label="Back to portfolio">←',
+            '<a className="brand" href="/work" aria-label="Back to portfolio">←',
           );
       },
     },

@@ -5,6 +5,7 @@ import { site } from "@/lib/site";
 import { About } from "./About";
 import { Github } from "./Github";
 import { QueryDemo } from "./QueryDemo";
+import { type Section, SectionLink, useSectionRouting } from "./SectionLink";
 
 type Item = {
   name: string;
@@ -50,7 +51,14 @@ const apps: Item[] = [
   },
 ];
 const categories = ["All", "Web apps", "AI & data"];
-export function Gallery({ studies }: { studies: Item[] }) {
+export function Gallery({
+  studies,
+  section,
+}: {
+  studies: Item[];
+  section?: Section;
+}) {
+  useSectionRouting(section);
   const all = [...apps, ...studies];
   const [filter, setFilter] = useState("All");
   const [list, setList] = useState(false);
@@ -87,18 +95,18 @@ export function Gallery({ studies }: { studies: Item[] }) {
   return (
     <div id="home" className={light ? "portfolio day" : "portfolio"}>
       <header className="topnav">
-        <a
-          href="#home"
+        <SectionLink
+          to="home"
           className="wordmark"
-          aria-label="Nathaniel Stoddard home"
+          aria-label="nstoddard, Nathaniel Stoddard home"
         >
           <b>&gt;_</b>
           <span>nstoddard</span>
-        </a>
+        </SectionLink>
         <nav aria-label="Portfolio">
-          <a href="#work">Projects</a>
-          <a href="#about">About me</a>
-          <a href="#experience">Experience</a>
+          <SectionLink to="work">Projects</SectionLink>
+          <SectionLink to="about">About me</SectionLink>
+          <SectionLink to="experience">Experience</SectionLink>
         </nav>
         <div className="tools">
           <button
