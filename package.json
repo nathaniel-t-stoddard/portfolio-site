@@ -7,6 +7,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "biome check",
+    "typecheck": "next typegen && tsc --noEmit",
+    "check:release": "pnpm lint && pnpm typecheck && pnpm build && node scripts/check-release.mjs",
     "format": "biome format --write"
   },
   "dependencies": {

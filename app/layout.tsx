@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { JetBrains_Mono, Public_Sans } from "next/font/google";
 import Link from "next/link";
+import { Github } from "@/components/Github";
 import { site } from "@/lib/site";
 import "./globals.css";
 
@@ -22,7 +23,7 @@ export const metadata: Metadata = {
     template: `%s, ${site.name}`,
   },
   description:
-    "Explore RollCall, a React enrollment workspace with three data sources, and five AI and data case studies covering Palantir Foundry ontology apps, secure RAG, an agentic AP workflow and an MLOps lifecycle.",
+    "Explore RollCall, ChainReact, OKrunit and five case studies covering Palantir Foundry ontology apps, secure RAG, an agentic AP workflow and an MLOps lifecycle.",
   openGraph: { type: "website", siteName: site.name },
 };
 
@@ -54,8 +55,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           </Link>
           <nav aria-label="Main" className="flex gap-6 text-sm">
             <Link href="/#work">Work</Link>
-            <Link href="/about">About</Link>
-            <a href={site.github}>GitHub ↗</a>
+            <Link href="/#about">About</Link>
+            <Github />
           </nav>
         </header>
         <main id="main" className="mx-auto max-w-6xl px-6 sm:px-10">

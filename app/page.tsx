@@ -1,37 +1,29 @@
-import Link from "next/link";
-import { Ledger } from "@/components/Ledger";
-import { Rollcall } from "@/components/Rollcall";
-import { Sculpture } from "@/components/Sculpture";
+import { Gallery } from "@/components/Gallery";
 import { projects } from "@/lib/projects";
 export const metadata = { alternates: { canonical: "/" } };
+const descriptions: Record<string, string> = {
+  "foundry-fleet-readiness": "Plan maintenance and see which aircraft can fly.",
+  "secure-rag-platform":
+    "Ask questions across documents with permission-aware retrieval.",
+  "agentic-procure-to-pay":
+    "Match invoices and investigate exceptions with an AI agent.",
+  "foundry-aml-investigations":
+    "Trace transactions and rank alerts for investigators.",
+  "mlops-predictive-maintenance":
+    "Predict engine life and monitor model drift.",
+};
 export default function Home() {
   return (
-    <>
-      <section className="hero">
-        <div className="intro">
-          <small>Full-stack developer &amp; AI engineer</small>
-          <h1>
-            Nathaniel
-            <br />
-            Stoddard<span>.</span>
-          </h1>
-          <p>
-            I design interfaces for complex work and build the APIs, data
-            pipelines, and AI systems behind them.
-          </p>
-          <div className="actions">
-            <a className="primary" href="#work">
-              Explore work ↓
-            </a>
-            <Link href="/about">About me →</Link>
-          </div>
-        </div>
-        <div className="art">
-          <Sculpture />
-        </div>
-      </section>
-      <Rollcall />
-      <Ledger projects={projects} />
-    </>
+    <Gallery
+      studies={projects.map((p) => ({
+        name: p.title,
+        category: "AI & data",
+        summary: descriptions[p.slug],
+        href: `/work/${p.slug}`,
+        shots: p.shots.map((s) => `/work/${p.slug}/${s.file}`),
+        tags: p.stack.slice(0, 3),
+        detail: p.summary,
+      }))}
+    />
   );
 }

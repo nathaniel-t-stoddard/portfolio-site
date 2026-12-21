@@ -1,7 +1,7 @@
 # Portfolio site
 
-The portfolio of Nathaniel Stoddard: RollCall and five AI and data systems, each with a case study built from the
-project's own measured results. Next.js 16 (App Router, Cache Components), Tailwind v4, fully static.
+The portfolio of Nathaniel Stoddard: RollCall, ChainReact, OKrunit and five AI and data systems with case studies built from the
+project's own measured results. Next.js 16 (App Router, Cache Components), Tailwind v4, static portfolio and a RollCall API rewrite.
 
 ## Run
 
@@ -18,10 +18,10 @@ pnpm lint         # Biome
 |---|---|
 | `lib/projects.ts` | Every project: summary, flow, decisions, results, caveats, screenshots. Figures are copied from each repo's `docs/benchmarks.md` and `docs/eval/` |
 | `lib/site.ts` | Name, links, contact. Empty fields are hidden, never filled with placeholders |
-| `app/page.tsx` | Home: interactive sculpture, RollCall feature and project ledger |
-| `components/Ledger.tsx` | The project list with role lenses (client component, no URL state) |
+| `app/page.tsx` | Home with live RollCall query, filterable gallery and inline About section |
+| `components/Gallery.tsx` | Project previews, filters, theme and search |
 | `app/work/[slug]/page.tsx` | Case study template, prerendered per project |
-| `app/about/page.tsx` | Background, target roles, skills and where each is shown |
+| `components/About.tsx` | Background, target roles, skills and where each is shown |
 | `public/work/<slug>/` | Screenshots copied from each repo's `docs/images/` |
 | `DESIGN.md` | The visual system |
 
@@ -38,3 +38,36 @@ Vercel, from this directory: `vercel deploy --prod`. Served at https://nathaniel
 ## License
 
 MIT
+
+## Local RollCall preview
+
+The portfolio serves a bundled Vite frontend at /rollcall with hash-based navigation.
+Its API requests go through /rollcall/api to the existing hosted RollCall API.
+The public directory also contacts Supabase directly when selected. Internet access
+is required for these features. No backend credentials are needed in the portfolio.
+
+To refresh the bundle use the sibling RollCall checkout with the updated run report API, run npm ci in
+that checkout and then run node scripts/rollcall.mjs ../rollcall here. The script
+replaces public/rollcall. Keep both the app and its supporting assets together.
+
+For local-only testing, start the Rollcall gateway from its root with
+`python3 -m uvicorn api.index:app --host 127.0.0.1 --port 8136`. In the portfolio
+use `ROLLCALL_LOCAL=1 pnpm build` and `ROLLCALL_LOCAL=1 pnpm start -H 127.0.0.1 -p 3847`.
+This mode uses the local API for enrollment and NYC data and the existing public
+Rollcall API for directory configuration and Neon. Supabase uses its public SDK.
+Rebuild without ROLLCALL_LOCAL for hosted environments. The hosted gateway needs
+report=1 support before the updated frontend can display simulated outage details.
+
+## Release checks
+
+Run `pnpm check:release` without ROLLCALL_LOCAL in a clean build folder.
+This generates the Next.js types, runs lint and type checks, builds the portfolio
+and verifies the actual routes and static entry assets. Rebuild the Rollcall
+bundle first if its source changed. Never upload a local .next directory.
+
+Update rollcall-nts first. Before releasing the portfolio, verify that
+`/api?after=1&outage=1&report=1` returns a failed simulation report with cursor 1,
+three Finance 503 responses and two retries. If it returns gateway 502, stop
+and check the gateway version. Once the frontend is live, test the portfolio
+path with the browser scripts in the Rollcall project. Roll back the portfolio
+first if both releases need reverting.

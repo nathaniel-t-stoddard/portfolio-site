@@ -17,7 +17,7 @@ const paths = [
     "FastAPI runs a PostgreSQL query through SQLAlchemy using a read-only database role.",
   ],
 ];
-const url = "https://rollcall-nts.vercel.app/";
+const url = "/rollcall";
 export function Rollcall() {
   const [current, set] = useState(0);
   return (
