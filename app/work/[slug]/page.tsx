@@ -56,7 +56,7 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
   return (
     <article className="pt-16">
       <p className="text-sm">
-        <Link href="/#work">All work</Link>
+        <Link href="/work">All work</Link>
       </p>
       <h1 className="mt-6 max-w-4xl font-semibold text-3xl leading-tight tracking-[-0.01em] sm:text-4xl">
         {p.title}

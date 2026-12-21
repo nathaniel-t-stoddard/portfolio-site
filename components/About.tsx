@@ -1,5 +1,6 @@
 import { experience } from "@/lib/experience";
 import { Sculpture } from "./Sculpture";
+import { SectionLink } from "./SectionLink";
 
 const roles = [
   "Palantir Foundry and AIP forward deployed engineering",
@@ -112,9 +113,9 @@ export function About() {
           ))}
         </ul>
       </section>
-      <a className="back" href="#home">
+      <SectionLink to="home" className="back">
         Back to top ↑
-      </a>
+      </SectionLink>
     </section>
   );
 }
