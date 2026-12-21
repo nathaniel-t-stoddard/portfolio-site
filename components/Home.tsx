@@ -1,3 +1,5 @@
+import { About } from "@/components/About";
+import { Backdrop } from "@/components/Backdrop";
 import { Gallery } from "@/components/Gallery";
 import type { Section } from "@/components/SectionLink";
 import { docUrl, projects, repoUrl } from "@/lib/projects";
@@ -63,6 +65,8 @@ export function Home({ section }: { section?: Section }) {
   return (
     <Gallery
       section={section}
+      backdrop={<Backdrop />}
+      about={<About />}
       studies={projects.map((p) => ({
         name: p.title,
         category: "AI & data" as const,

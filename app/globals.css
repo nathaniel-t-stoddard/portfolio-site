@@ -579,19 +579,21 @@ kbd {
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  animation:
-    rise 0.7s 0.1s var(--ease) both,
-    sheen 7s 1.2s ease-in-out infinite;
+  /* The sheen restyles the clipped name every frame, so it plays on hover only: a loop
+     (or even one pass during load) cost phones about half a second of main-thread time. */
+  animation: rise 0.7s 0.1s var(--ease) both;
+}
+.hello:hover h1 {
+  animation: sheen 2.2s ease-in-out;
 }
 .intro h1 > span {
   -webkit-text-fill-color: var(--accent);
 }
 @keyframes sheen {
-  0%,
-  60% {
+  from {
     background-position: 100% 0;
   }
-  100% {
+  to {
     background-position: 0 0;
   }
 }
