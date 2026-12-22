@@ -1,62 +1,71 @@
-"use client";
-import { useEffect, useState } from "react";
+import { site } from "@/lib/site";
+import { Icon, icons } from "./Icon";
 import { QueryDemo } from "./QueryDemo";
 import { SectionLink } from "./SectionLink";
+import { KeyValue, MediaFrame } from "./ui";
 
-const words = ["web apps", "data pipelines", "AI agents", "Foundry apps"];
+// Every value here is a fact from lib/experience.ts, lib/site.ts or the projects themselves.
+const identity = [
+  { key: "Role", value: "Senior Data Scientist, GDIT" },
+  { key: "Based", value: site.location },
+  { key: "Experience", value: "Since 2017: U.S. Air Force, then GDIT" },
+  { key: "Focus", value: "Data platforms, AI agents, full-stack apps" },
+  { key: "Stack", value: "Foundry, Python, TypeScript, React, Postgres" },
+];
 
-export function Intro({ count }: { count: number }) {
-  const [word, setWord] = useState(0);
-  useEffect(() => {
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const timer = setInterval(
-      () => setWord((w) => (w + 1) % words.length),
-      2600,
-    );
-    return () => clearInterval(timer);
-  }, []);
+/** The hero: what I do and where, the live RollCall console as proof, then the facts. */
+export function Intro() {
   return (
-    <div className="intro">
-      <div className="hello">
-        <p className="status">
-          <i aria-hidden="true" /> Open to fully remote senior roles
-        </p>
-        <div className="role">Full-stack developer &amp; AI engineer</div>
-        <h1>
-          Nathaniel Stoddard<span>.</span>
-        </h1>
-        <p className="lede">
-          <span className="build">
-            I build{" "}
-            <span className="rotator" aria-hidden="true">
-              {words.map((w, i) => (
-                <span key={w} className={i === word ? "on" : undefined}>
-                  {w}
-                </span>
-              ))}
-            </span>
-            <span className="sr-only">
-              web apps, data pipelines, AI agents and Foundry apps
-            </span>
+    <section className="hero" aria-labelledby="hero-title">
+      <div className="hero-text">
+        <p className="hero-status">
+          <span className="key-label">
+            <span aria-hidden="true">&gt; </span>Availability
           </span>
-          End to end, from the interface down to the database, including the
-          APIs, automations and AI models behind them.
+          <span className="hero-status-value">
+            <i aria-hidden="true" />
+            {site.availability}
+          </span>
         </p>
-        <ul className="creds">
-          <li>Senior Data Scientist at GDIT</li>
-          <li>U.S. Air Force veteran</li>
-          <li>{count} projects to explore</li>
-        </ul>
-        <div className="cta">
-          <SectionLink to="work" className="cta-primary">
-            View projects <span aria-hidden="true">→</span>
+        <h1 id="hero-title">
+          Building the systems <span className="nowrap">behind the</span>{" "}
+          <em>decisions</em>.
+        </h1>
+        <p className="hero-lead">
+          I design and ship data platforms, AI agents and the apps people run
+          them through, from the interface to the database. Today I do it for
+          U.S. Central Command at GDIT.
+        </p>
+        <div className="hero-actions">
+          <SectionLink to="work" className="ui-button ui-button-primary">
+            <span>View work</span>
+            <Icon d={icons.arrow} size={16} />
           </SectionLink>
-          <SectionLink to="about" className="cta-ghost">
-            About me
+          <SectionLink to="about" className="ui-button ui-button-secondary">
+            <span>About me</span>
           </SectionLink>
+          {site.resume && (
+            <a className="ui-button ui-button-secondary" href={site.resume}>
+              <span>Download CV</span>
+              <span aria-hidden="true">↓</span>
+            </a>
+          )}
         </div>
+        <SectionLink to="work" className="hero-scroll">
+          <span className="key-label">
+            <span aria-hidden="true">&gt; </span>Scroll
+          </span>
+          <span className="hero-scroll-arrow" aria-hidden="true">
+            ↓
+          </span>
+        </SectionLink>
       </div>
-      <QueryDemo />
-    </div>
+      <div className="hero-media">
+        <MediaFrame>
+          <QueryDemo />
+        </MediaFrame>
+        <KeyValue pairs={identity} />
+      </div>
+    </section>
   );
 }

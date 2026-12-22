@@ -1,6 +1,6 @@
 import { experience } from "@/lib/experience";
-import { Sculpture } from "./Sculpture";
-import { SectionLink } from "./SectionLink";
+import { docUrl, projects, repoUrl } from "@/lib/projects";
+import { Panel, SectionHead } from "./ui";
 
 // Broad role families, not title variants. Each says how it differs and where the work shows it.
 const roles = [
@@ -81,42 +81,131 @@ const evidence = [
   },
 ];
 
+const p = (slug: string) =>
+  projects.find((x) => x.slug === slug) ?? projects[0];
+
+// How the work is done, each line linked to a place it can be checked.
+const practices = [
+  {
+    text: "Benchmarks committed with the code",
+    href: docUrl(p("secure-rag-platform"), "docs/benchmarks.md"),
+  },
+  {
+    text: "Every figure has a command that reproduces it",
+    href: "/work/secure-rag-platform#results",
+  },
+  {
+    text: "A person approves the actions that matter",
+    href: "https://okrunit.com",
+  },
+  {
+    text: "Architecture decisions written down",
+    href: docUrl(p("foundry-fleet-readiness"), "docs/architecture.md"),
+  },
+  {
+    text: "Tests and security scans in CI",
+    href: repoUrl(p("agentic-procure-to-pay")),
+  },
+];
+
+/** About: who I am, the roles I fit, the skills with their proof, and how I work. */
 export function About() {
   return (
-    <section id="about">
-      <div className="story">
-        <div>
-          <h2>
-            About me<span>.</span>
-          </h2>
-          <p>
-            I’m a Senior Data Scientist at GDIT and a U.S. Air Force veteran. I
-            started out analyzing intelligence for mission planners, then moved
-            into building the tools analysts use every day.
-          </p>
-          <p>
-            At work, I build data pipelines and operational apps in Palantir
-            Foundry. In my own projects, I use React and TypeScript to build
-            tools like RollCall and OKrunit.
-          </p>
-        </div>
-        <div className="wire">
-          <Sculpture />
-        </div>
+    <section id="about" className="about reveal" aria-labelledby="about-title">
+      <SectionHead id="about-title" label="About" />
+      <div className="about-story">
+        <p>
+          I’m a Senior Data Scientist at GDIT and a U.S. Air Force veteran. I
+          started out analyzing intelligence for mission planners, then moved
+          into building the tools analysts use every day.
+        </p>
+        <p>
+          At work, I build data pipelines and operational apps in Palantir
+          Foundry. In my own projects, I use React and TypeScript to build tools
+          like RollCall and OKrunit.
+        </p>
       </div>
-      <section id="experience" className="profile-block">
-        <h2>
-          Experience<span>.</span>
-        </h2>
-        <ol>
-          {experience.map((job) => (
-            <li key={job.title}>
-              <div className="dates">{job.dates}</div>
-              <div className="position">
+      <div className="capabilities">
+        <Panel>
+          <h3 className="panel-title">
+            <span aria-hidden="true">{"</> "}</span>Roles I fit
+          </h3>
+          <p className="panel-note">
+            Fully remote, senior. The titles overlap, so here is how I read
+            each.
+          </p>
+          <ul className="roles">
+            {roles.map((r) => (
+              <li key={r.title}>
+                <details>
+                  <summary>
+                    <span className="role-title">{r.title}</span>
+                    <span className="role-where">{r.where}</span>
+                  </summary>
+                  <p>{r.note}</p>
+                </details>
+              </li>
+            ))}
+          </ul>
+        </Panel>
+        <Panel>
+          <h3 className="panel-title">
+            <span aria-hidden="true">{"[ ] "}</span>Proven skills
+          </h3>
+          <p className="panel-note">Each skill, and where to see it.</p>
+          <dl className="evidence">
+            {evidence.map((e) => (
+              <div key={e.skill}>
+                <dt>{e.skill}</dt>
+                <dd>{e.where}</dd>
+              </div>
+            ))}
+          </dl>
+        </Panel>
+        <Panel>
+          <h3 className="panel-title">
+            <span aria-hidden="true">{">_ "}</span>How I work
+          </h3>
+          <p className="panel-note">
+            Habits you can check in the repositories.
+          </p>
+          <ul className="practices">
+            {practices.map((x) => (
+              <li key={x.text}>
+                <a href={x.href}>
+                  {x.text}
+                  {x.href.startsWith("http") && (
+                    <span className="sr-only"> (separate site)</span>
+                  )}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </Panel>
+      </div>
+    </section>
+  );
+}
+
+/** Experience as a timeline: the current role has the accent dot. */
+export function Experience() {
+  return (
+    <section
+      id="experience"
+      className="experience reveal"
+      aria-labelledby="experience-title"
+    >
+      <SectionHead id="experience-title" label="Experience" />
+      <Panel large>
+        <ol className="timeline">
+          {experience.map((job, i) => (
+            <li key={job.title} className={i === 0 ? "current" : undefined}>
+              <p className="timeline-dates">{job.dates}</p>
+              <div className="timeline-body">
                 <h3>{job.title}</h3>
-                <div className="employer">
-                  {job.company} <span>{job.location}</span>
-                </div>
+                <p className="timeline-org">
+                  {job.company} <span>· {job.location}</span>
+                </p>
                 {job.work.map((text) => (
                   <p key={text}>{text}</p>
                 ))}
@@ -124,41 +213,7 @@ export function About() {
             </li>
           ))}
         </ol>
-      </section>
-      <section className="profile-block">
-        <h2>
-          Skills and projects<span>.</span>
-        </h2>
-        <dl>
-          {evidence.map((e) => (
-            <div key={e.skill}>
-              <dt>{e.skill}</dt>
-              <dd>{e.where}</dd>
-            </div>
-          ))}
-        </dl>
-      </section>
-      <section className="profile-block interests">
-        <h2>
-          Roles I’m interested in<span>.</span>
-        </h2>
-        <p>
-          I’m looking for fully remote senior roles. These titles overlap, so
-          here is how I read each one and where my work shows it.
-        </p>
-        <ul className="roles">
-          {roles.map((r) => (
-            <li key={r.title}>
-              <h3>{r.title}</h3>
-              <p>{r.note}</p>
-              <small>{r.where}</small>
-            </li>
-          ))}
-        </ul>
-      </section>
-      <SectionLink to="home" className="back">
-        Back to top ↑
-      </SectionLink>
+      </Panel>
     </section>
   );
 }

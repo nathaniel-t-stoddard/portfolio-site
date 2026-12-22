@@ -1,10 +1,22 @@
 "use client";
-import { useEffect, useState } from "react";
-import { Icon } from "./Icon";
+import { useEffect, useSyncExternalStore } from "react";
+import { IconButton } from "./ui";
 
-/** Switches the page between the dark (default) and light token sets on <html data-theme>. */
-export function ThemeToggle() {
-  const [light, setLight] = useState(false);
+const moon = "M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z";
+const sun =
+  "M12 4V2m0 20v-2m8-8h2M2 12h2m13.7-5.7 1.4-1.4M4.9 19.1l1.4-1.4m0-11.4L4.9 4.9m14.2 14.2-1.4-1.4M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z";
+
+// The theme lives on <html data-theme>, so every toggle on the page shows the same state.
+function subscribe(update: () => void) {
+  const watch = new MutationObserver(update);
+  watch.observe(document.documentElement, { attributeFilter: ["data-theme"] });
+  return () => watch.disconnect();
+}
+const isLight = () => document.documentElement.dataset.theme === "light";
+
+/** Switches between the dark (default) and light token sets. */
+export function ThemeToggle({ className }: { className?: string }) {
+  const light = useSyncExternalStore(subscribe, isLight, () => false);
   // The light theme belongs to the home page; leave other pages dark.
   useEffect(
     () => () => {
@@ -12,27 +24,15 @@ export function ThemeToggle() {
     },
     [],
   );
-  function toggle() {
-    const next = !light;
-    setLight(next);
-    if (next) document.documentElement.dataset.theme = "light";
-    else delete document.documentElement.dataset.theme;
-  }
   return (
-    <button
-      type="button"
-      className="theme"
-      aria-label={light ? "Dark theme" : "Light theme"}
-      onClick={toggle}
-    >
-      <Icon
-        size={18}
-        d={
-          light
-            ? "M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"
-            : "M12 4V2m0 20v-2m8-8h2M2 12h2m13.7-5.7 1.4-1.4M4.9 19.1l1.4-1.4m0-11.4L4.9 4.9m14.2 14.2-1.4-1.4M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z"
-        }
-      />
-    </button>
+    <IconButton
+      className={["theme", className].filter(Boolean).join(" ")}
+      label={light ? "Dark theme" : "Light theme"}
+      icon={light ? moon : sun}
+      onClick={() => {
+        if (isLight()) delete document.documentElement.dataset.theme;
+        else document.documentElement.dataset.theme = "light";
+      }}
+    />
   );
 }

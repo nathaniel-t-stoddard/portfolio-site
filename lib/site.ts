@@ -7,4 +7,7 @@ export const site = {
   linkedin: "",
   email: "",
   resume: "",
+  // Shown in the hero and contact section.
+  availability: "Open to fully remote senior roles",
+  location: "United States · remote",
 };
