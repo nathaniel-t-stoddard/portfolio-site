@@ -24,8 +24,8 @@ When two rules conflict, the earlier one wins.
 
 ## Tokens
 
-All tokens are CSS custom properties at the top of `app/globals.css`: `:root` is dark (default),
-`.day` and `[data-theme="light"]` switch to light. Components read tokens, never raw hex. The
+All tokens are CSS custom properties at the top of `app/globals.css`: `:root` is dark (default) and
+`<html data-theme="light">` switches to light (set by the home page's theme toggle). Components read tokens, never raw hex. The
 Tailwind names (`paper`, `sheet`, `ink`, `slate`, `rule`) are aliases of these tokens.
 
 | Token | Dark | Light | Role |

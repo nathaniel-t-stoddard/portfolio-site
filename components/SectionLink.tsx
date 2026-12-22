@@ -79,3 +79,9 @@ export function useSectionRouting(initial?: Section) {
     return () => window.removeEventListener("popstate", onPopState);
   }, [initial]);
 }
+
+/** Renders nothing; runs useSectionRouting from inside a server-rendered page. */
+export function SectionRouting({ section }: { section?: Section }) {
+  useSectionRouting(section);
+  return null;
+}
