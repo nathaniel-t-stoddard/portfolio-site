@@ -18,22 +18,23 @@ pnpm lint         # Biome
 |---|---|
 | `lib/projects.ts` | Every project: summary, flow, decisions, results, caveats, screenshots. Figures are copied from each repo's `docs/benchmarks.md` and `docs/eval/` |
 | `lib/site.ts` | Name, links, contact. Empty fields are hidden, never filled with placeholders |
+| `app/layout.tsx` | Site shell on every page: fonts, skip link, the still grid, `Header` and `Footer` |
 | `app/page.tsx` | The home page (`components/Home.tsx`) |
 | `app/{work,about,experience}/page.tsx` | The same home page opened at a section, so sections have clean URLs instead of `/#work` |
 | `components/SectionLink.tsx` | Section links: smooth scroll, `history.pushState` URL updates, Back/Forward, and upgrading old `/#section` links |
 | `app/opengraph-image.tsx` | Social preview card, generated at build time |
 | `lib/apps.ts` | Everything the gallery lists: RollCall, ChainReact and OKrunit (copy, screenshots, links), plus a card for each case study built from `lib/projects.ts` |
-| `components/Home.tsx` | The home page shell, a server component, in section order: header, hero, live system panel, selected work, case studies, about, experience, contact, footer |
+| `components/Home.tsx` | The home page, a server component, in section order: hero, live system panel, selected work, case studies, about, experience, contact |
 | `components/Header.tsx`, `MobileMenu.tsx` | Sticky header with numbered section links, the `SearchDialog` (⌘K) and `ThemeToggle` islands; under 860px a menu sheet |
 | `components/Intro.tsx` | Hero: headline, lead, actions, the live console in a `MediaFrame` and the identity facts |
 | `components/SystemPanel.tsx`, `LiveLine.tsx` | Build date and commit, the console's last round trip (from a `rollcall:run` event) and the stack with where each tool is used |
 | `components/WorkGrid.tsx`, `PreviewDialog.tsx` | Three featured cards; "All projects" opens filters, tags and list view. The + on a card opens the screenshot preview |
 | `components/CaseStudies.tsx` | One row per project with two results; short labels live in `lib/apps.ts` |
-| `components/About.tsx`, `Contact.tsx` | About (roles, proven skills, how I work), the experience timeline, contact and footer |
+| `components/About.tsx`, `Contact.tsx` | About (roles, proven skills, how I work), the experience timeline, contact, and the site footer |
 | `components/ui/` | Shared building blocks: Panel, SectionHead, KeyValue, Button, IconButton, Tag, Arrow, Figure, MediaFrame. Server components, token-only styles |
 | `app/styleguide/page.tsx` | Hidden page showing every `components/ui` variant in both themes. Not linked, not in the sitemap, `noindex` |
 | `components/QueryDemo.tsx`, `Backdrop.tsx` | The live query console (NYC Open Data, Neon or both) and the still grid behind the hero |
-| `app/work/[slug]/page.tsx` | Case study template, prerendered per project |
+| `app/work/[slug]/page.tsx` | Case study template, prerendered per project: title panel with three figures, an 8/4 body with a sticky rail (contents, repository links, the measuring command), screenshots and the next study |
 | `public/work/<slug>/` | Screenshots copied from each repo's `docs/images/`. ChainReact and OKrunit shots are captured from their live public pages and docs. File names are numbered or new when an image changes, because optimized images are cached by URL |
 | `DESIGN.md` | The visual system |
 

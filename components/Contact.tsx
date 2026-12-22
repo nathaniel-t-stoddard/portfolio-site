@@ -1,6 +1,6 @@
 import { site } from "@/lib/site";
 import { Icon, icons } from "./Icon";
-import { SectionLink } from "./SectionLink";
+import { BackToTop } from "./SectionLink";
 import { Panel } from "./ui";
 
 // Only channels that are set appear; empty fields in lib/site.ts stay hidden.
@@ -72,7 +72,7 @@ export function Contact() {
   );
 }
 
-/** The home page footer: monogram, copyright, channels, and the way back up. */
+/** The site footer: monogram, copyright, channels, and the way back up. */
 export function Footer() {
   return (
     <footer className="site-footer">
@@ -96,10 +96,13 @@ export function Footer() {
             </a>
           </li>
         ))}
+        {site.resume && (
+          <li>
+            <a href={site.resume}>Résumé</a>
+          </li>
+        )}
         <li>
-          <SectionLink to="home" className="footer-top">
-            Back to top <span aria-hidden="true">↑</span>
-          </SectionLink>
+          <BackToTop className="footer-top" />
         </li>
       </ul>
     </footer>
