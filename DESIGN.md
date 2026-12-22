@@ -81,6 +81,14 @@ uppercase and paired with readable values). Paragraphs stay 52–72 characters w
 - Icons: Lucide, 1.5 stroke, `currentColor`. Arrows: → stays on this site, ↗ opens another site.
 - Links in prose are ink text with an accent underline; blue is reserved for focus.
 
+## Components
+
+Build pages from `components/ui` before writing new CSS: `Panel` (default, inset, split),
+`SectionHead`, `KeyValue` (inline, stacked), `Button` (primary, secondary, ghost, filled for
+GitHub only), `IconButton`, `Tag` and `FilterTag`, `Arrow`, `Figure` and `MediaFrame`. Their
+styles are the `.ui-*` block in `app/globals.css`. Check a change on `/styleguide`, which shows
+every variant in both themes. A new variant goes on that page too.
+
 ## Terminal conventions
 
 Use sparingly, and hide the decoration from screen readers (`aria-hidden` on `//`, `>`, `01`).

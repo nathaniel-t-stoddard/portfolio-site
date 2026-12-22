@@ -26,6 +26,8 @@ pnpm lint         # Biome
 | `components/Home.tsx` | The home page shell, a server component. Static sections ship as HTML; only the islands below hydrate |
 | `components/Header.tsx` | Sticky header (server), holding the `SearchDialog` (⌘K) and `ThemeToggle` islands |
 | `components/WorkGrid.tsx`, `PreviewDialog.tsx` | Projects section: filters, tags, gallery or list view, and the screenshot preview dialog |
+| `components/ui/` | Shared building blocks: Panel, SectionHead, KeyValue, Button, IconButton, Tag, Arrow, Figure, MediaFrame. Server components, token-only styles |
+| `app/styleguide/page.tsx` | Hidden page showing every `components/ui` variant in both themes. Not linked, not in the sitemap, `noindex` |
 | `components/Intro.tsx`, `QueryDemo.tsx`, `Backdrop.tsx` | Home intro, the live query console (NYC Open Data, Neon or both) and the still grid behind the intro |
 | `app/work/[slug]/page.tsx` | Case study template, prerendered per project |
 | `components/About.tsx` | Background, target roles, skills and where each is shown |
