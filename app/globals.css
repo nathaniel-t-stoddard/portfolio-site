@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 /* ===================== Terminal studio tokens =====================
-   Components read these variables, never raw hex. Dark is the default; .day (and
-   [data-theme="light"]) switch to light. Contrast checked: every text token reaches
+   Components read these variables, never raw hex. Dark is the default; <html data-theme="light">
+   switches to light. Contrast checked: every text token reaches
    4.5:1 on --bg, --panel and --panel-2 in both themes. See DESIGN.md. */
 :root {
   color-scheme: dark;
@@ -44,8 +44,7 @@
   --dur-3: 320ms;
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
 }
-[data-theme="light"],
-.day {
+[data-theme="light"] {
   color-scheme: light;
   --bg: #f5f7f6;
   --panel: #ffffff;
@@ -229,10 +228,6 @@ body:has(.portfolio) > footer {
   display: none;
 }
 body:has(.portfolio) {
-  background: var(--bg);
-}
-body:has(.day) {
-  --bg: #f5f7f6;
   background: var(--bg);
 }
 main:has(.portfolio) {

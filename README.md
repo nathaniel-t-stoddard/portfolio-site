@@ -22,8 +22,11 @@ pnpm lint         # Biome
 | `app/{work,about,experience}/page.tsx` | The same home page opened at a section, so sections have clean URLs instead of `/#work` |
 | `components/SectionLink.tsx` | Section links: smooth scroll, `history.pushState` URL updates, Back/Forward, and upgrading old `/#section` links |
 | `app/opengraph-image.tsx` | Social preview card, generated at build time |
-| `components/Gallery.tsx` | Project previews, filters, theme and search |
-| `components/Intro.tsx`, `QueryDemo.tsx`, `Backdrop.tsx` | Home intro, the live query console (NYC Open Data, Neon or both) and the animated grid backdrop |
+| `lib/apps.ts` | Everything the gallery lists: RollCall, ChainReact and OKrunit (copy, screenshots, links), plus a card for each case study built from `lib/projects.ts` |
+| `components/Home.tsx` | The home page shell, a server component. Static sections ship as HTML; only the islands below hydrate |
+| `components/Header.tsx` | Sticky header (server), holding the `SearchDialog` (⌘K) and `ThemeToggle` islands |
+| `components/WorkGrid.tsx`, `PreviewDialog.tsx` | Projects section: filters, tags, gallery or list view, and the screenshot preview dialog |
+| `components/Intro.tsx`, `QueryDemo.tsx`, `Backdrop.tsx` | Home intro, the live query console (NYC Open Data, Neon or both) and the still grid behind the intro |
 | `app/work/[slug]/page.tsx` | Case study template, prerendered per project |
 | `components/About.tsx` | Background, target roles, skills and where each is shown |
 | `public/work/<slug>/` | Screenshots copied from each repo's `docs/images/`. ChainReact and OKrunit shots are captured from their live public pages and docs. File names are numbered or new when an image changes, because optimized images are cached by URL |
