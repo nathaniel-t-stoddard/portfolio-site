@@ -10,7 +10,7 @@ export type Entry = {
   text: string;
 };
 
-/** The header's Search button and its dialog; ⌘K or Ctrl K opens it from anywhere. */
+/** The header's Search button and its dialog; ⌘K, Ctrl K or the mobile menu opens it. */
 export function SearchDialog({ entries }: { entries: Entry[] }) {
   const [query, search] = useState("");
   const dialog = useRef<HTMLDialogElement>(null);
@@ -29,7 +29,12 @@ export function SearchDialog({ entries }: { entries: Entry[] }) {
       }
     }
     window.addEventListener("keydown", shortcut);
-    return () => window.removeEventListener("keydown", shortcut);
+    // The mobile menu asks for search with this event.
+    window.addEventListener("open-search", open);
+    return () => {
+      window.removeEventListener("keydown", shortcut);
+      window.removeEventListener("open-search", open);
+    };
   }, [open]);
   const q = query.trim().toLowerCase();
   const matches = entries.filter((p) => p.text.includes(q));

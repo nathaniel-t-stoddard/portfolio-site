@@ -80,8 +80,42 @@ export function useSectionRouting(initial?: Section) {
   }, [initial]);
 }
 
-/** Renders nothing; runs useSectionRouting from inside a server-rendered page. */
+/** Marks the header link of the section in view with aria-current, which draws its underline. */
+function useCurrentSection() {
+  useEffect(() => {
+    const ids = ["work", "about", "experience"];
+    const targets = ids
+      .map((id) => document.getElementById(id))
+      .filter((el): el is HTMLElement => el !== null);
+    const mark = (id: string | null) => {
+      for (const link of document.querySelectorAll<HTMLAnchorElement>(
+        ".sections a",
+      )) {
+        if (id && link.pathname === `/${id}`)
+          link.setAttribute("aria-current", "true");
+        else link.removeAttribute("aria-current");
+      }
+    };
+    // A section counts as current while it crosses a band near the top of the screen.
+    const seen = new Set<string>();
+    const watch = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (e.isIntersecting) seen.add(e.target.id);
+          else seen.delete(e.target.id);
+        }
+        mark(ids.findLast((id) => seen.has(id)) ?? null);
+      },
+      { rootMargin: "-30% 0px -60% 0px" },
+    );
+    for (const t of targets) watch.observe(t);
+    return () => watch.disconnect();
+  }, []);
+}
+
+/** Renders nothing; runs the section routing and current-section marking from a server page. */
 export function SectionRouting({ section }: { section?: Section }) {
   useSectionRouting(section);
+  useCurrentSection();
   return null;
 }

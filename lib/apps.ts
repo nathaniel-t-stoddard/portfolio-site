@@ -11,9 +11,14 @@ export type Action = {
   href: string;
   icon: IconName;
 };
+export type Result = { value: string; label: string };
 export type Item = {
   name: string;
   category: "Web apps" | "AI & data";
+  /** The card's kind line, shown as "// LABEL". */
+  kind: string;
+  /** Two results for the case-study rows. Values are copied from lib/projects.ts; labels are shortened, never changed in meaning. */
+  results?: Result[];
   summary: string;
   href: string;
   shots: Shot[];
@@ -30,6 +35,7 @@ export const apps: Item[] = [
   {
     name: "RollCall",
     category: "Web apps",
+    kind: "Live demo",
     summary: "Reconcile enrollment, contracts and deposits.",
     href: "/rollcall",
     shots: [
@@ -95,6 +101,11 @@ export const apps: Item[] = [
   {
     name: "ChainReact",
     category: "Web apps",
+    kind: "Live product",
+    results: [
+      { value: "1 sentence", label: "in, a running workflow out" },
+      { value: "OAuth", label: "per provider, with workspace isolation" },
+    ],
     summary: "Turn plain English into automated workflows.",
     href: "https://chainreact.app",
     shots: [
@@ -162,6 +173,14 @@ export const apps: Item[] = [
   {
     name: "OKrunit",
     category: "Web apps",
+    kind: "Live product",
+    results: [
+      {
+        value: "HMAC-SHA256",
+        label: "signed callback to the waiting workflow",
+      },
+      { value: "n8n, Zapier, Make", label: "pause until a person decides" },
+    ],
     summary: "Review sensitive actions before AI agents run them.",
     href: "https://okrunit.com",
     shots: [
@@ -294,9 +313,46 @@ const tags: Record<string, string[]> = {
   ],
 };
 
+const kinds: Record<string, string> = {
+  "foundry-fleet-readiness": "Palantir Foundry",
+  "foundry-aml-investigations": "Palantir Foundry",
+  "secure-rag-platform": "Applied AI",
+  "agentic-procure-to-pay": "Applied AI",
+  "mlops-predictive-maintenance": "MLOps",
+};
+
+// Short labels for each project's first two highlights. Keep every qualifier that changes the meaning.
+const short: Record<string, [string, string]> = {
+  "foundry-fleet-readiness": [
+    "best case over the greedy baseline (mean +2.4%)",
+    "p95 for Ontology Functions",
+  ],
+  "secure-rag-platform": [
+    "across 21 probes and 61 canary sweeps",
+    "hit@1, hybrid + rerank (vector 0.876)",
+  ],
+  "agentic-procure-to-pay": [
+    "invoices wrongly let through",
+    "disallowed resolutions reached a person",
+  ],
+  "foundry-aml-investigations": [
+    "reviews to find 80% of SARs, model vs rules",
+    "entity resolution across four systems",
+  ],
+  "mlops-predictive-maintenance": [
+    "RMSE on the FD001 test set",
+    "3-SD sensor biases caught, 5% false alarms",
+  ],
+};
+
 export const studies: Item[] = projects.map((p) => ({
   name: p.title,
   category: "AI & data" as const,
+  kind: kinds[p.slug] ?? "AI & data",
+  results: p.highlights.slice(0, 2).map((h, i) => ({
+    value: h.value,
+    label: short[p.slug]?.[i] ?? h.label,
+  })),
   summary: descriptions[p.slug],
   href: `/work/${p.slug}`,
   shots: p.shots.map((s) => ({
@@ -334,3 +390,13 @@ export const studies: Item[] = projects.map((p) => ({
 }));
 
 export const items: Item[] = [...apps, ...studies];
+
+/** The three cards shown before "All projects": the live demo and two case studies. */
+export const featured = [
+  "/rollcall",
+  "/work/foundry-fleet-readiness",
+  "/work/secure-rag-platform",
+];
+
+/** Case-study rows: the five studies in their page order, then the two products. */
+export const caseRows: Item[] = [...studies, ...apps.filter((a) => a.results)];
