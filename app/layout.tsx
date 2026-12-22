@@ -1,18 +1,19 @@
 import type { Metadata } from "next";
-import { JetBrains_Mono, Public_Sans } from "next/font/google";
+import { Geist, Geist_Mono } from "next/font/google";
 import Link from "next/link";
 import { Github } from "@/components/Github";
 import { site } from "@/lib/site";
 import "./globals.css";
 
-const publicSans = Public_Sans({
+// Geist for prose, Geist Mono for labels, numbers and code. Both are variable fonts: one file each.
+const geist = Geist({
   subsets: ["latin"],
-  variable: "--font-public-sans",
+  variable: "--font-geist",
   display: "swap",
 });
-const jetbrains = JetBrains_Mono({
+const geistMono = Geist_Mono({
   subsets: ["latin"],
-  variable: "--font-jetbrains",
+  variable: "--font-geist-mono",
   display: "swap",
 });
 
@@ -36,7 +37,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     { href: site.resume, label: "Résumé" },
   ].filter((c) => c.href);
   return (
-    <html lang="en" className={`${publicSans.variable} ${jetbrains.variable}`}>
+    <html lang="en" className={`${geist.variable} ${geistMono.variable}`}>
       <body className="font-sans antialiased">
         <a
           href="#main"
@@ -55,8 +56,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             </span>
           </Link>
           <nav aria-label="Main" className="flex gap-6 text-sm">
-            <Link href="/work">Work</Link>
-            <Link href="/about">About</Link>
+            <Link className="no-underline hover:underline" href="/work">
+              Work
+            </Link>
+            <Link className="no-underline hover:underline" href="/about">
+              About
+            </Link>
             <Github />
           </nav>
         </header>
