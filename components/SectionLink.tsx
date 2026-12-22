@@ -46,6 +46,8 @@ export function SectionLink({
     // Let the browser handle new-tab, new-window and download clicks.
     if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey)
       return;
+    // On other pages (a case study, 404) the sections aren't here: navigate normally.
+    if (!document.getElementById("home")) return;
     e.preventDefault();
     if (window.location.pathname !== sections[to])
       window.history.pushState(null, "", sections[to]);
@@ -118,4 +120,21 @@ export function SectionRouting({ section }: { section?: Section }) {
   useSectionRouting(section);
   useCurrentSection();
   return null;
+}
+
+/** Scrolls to the top of the current page and moves focus there, without changing the URL. */
+export function BackToTop({ className }: { className?: string }) {
+  return (
+    <button
+      type="button"
+      className={className}
+      onClick={() => {
+        const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+        window.scrollTo({ top: 0, behavior: reduce ? "instant" : "smooth" });
+        document.getElementById("main")?.focus({ preventScroll: true });
+      }}
+    >
+      Back to top <span aria-hidden="true">↑</span>
+    </button>
+  );
 }

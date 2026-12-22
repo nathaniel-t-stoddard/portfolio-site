@@ -400,3 +400,11 @@ export const featured = [
 
 /** Case-study rows: the five studies in their page order, then the two products. */
 export const caseRows: Item[] = [...studies, ...apps.filter((a) => a.results)];
+
+/** What the header's search matches against: the words only, not screenshots or actions. */
+export const searchEntries = items.map((p) => ({
+  name: p.name,
+  summary: p.summary,
+  href: p.href,
+  text: [p.name, p.summary, ...p.tags, p.detail].join(" ").toLowerCase(),
+}));

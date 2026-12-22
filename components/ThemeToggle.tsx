@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useSyncExternalStore } from "react";
+import { useSyncExternalStore } from "react";
 import { IconButton } from "./ui";
 
 const moon = "M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z";
@@ -17,13 +17,6 @@ const isLight = () => document.documentElement.dataset.theme === "light";
 /** Switches between the dark (default) and light token sets. */
 export function ThemeToggle({ className }: { className?: string }) {
   const light = useSyncExternalStore(subscribe, isLight, () => false);
-  // The light theme belongs to the home page; leave other pages dark.
-  useEffect(
-    () => () => {
-      delete document.documentElement.dataset.theme;
-    },
-    [],
-  );
   return (
     <IconButton
       className={["theme", className].filter(Boolean).join(" ")}

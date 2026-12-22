@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
-import Link from "next/link";
-import { Github } from "@/components/Github";
+import { Backdrop } from "@/components/Backdrop";
+import { Footer } from "@/components/Contact";
+import { Header } from "@/components/Header";
+import { searchEntries } from "@/lib/apps";
 import { site } from "@/lib/site";
 import "./globals.css";
 
@@ -30,58 +32,20 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
-  const contact = [
-    { href: site.github, label: "GitHub" },
-    { href: site.linkedin, label: "LinkedIn" },
-    { href: site.email ? `mailto:${site.email}` : "", label: "Email" },
-    { href: site.resume, label: "Résumé" },
-  ].filter((c) => c.href);
   return (
     <html lang="en" className={`${geist.variable} ${geistMono.variable}`}>
       <body className="font-sans antialiased">
-        <a
-          href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-10 focus:bg-sheet focus:px-3 focus:py-2"
-        >
+        <a href="#main" className="skip-link">
           Skip to content
         </a>
-        <header className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-3 gap-y-2 px-6 pt-8 sm:px-10">
-          <Link
-            aria-label="NS, Nathaniel Stoddard home"
-            href="/"
-            className="font-semibold text-ink no-underline hover:text-ink"
-          >
-            <span className="brand">
-              NS<span>.</span>
-            </span>
-          </Link>
-          <nav aria-label="Main" className="flex gap-6 text-sm">
-            <Link className="no-underline hover:underline" href="/work">
-              Work
-            </Link>
-            <Link className="no-underline hover:underline" href="/about">
-              About
-            </Link>
-            <Github />
-          </nav>
-        </header>
-        <main id="main" className="mx-auto max-w-6xl px-6 sm:px-10">
-          {children}
-        </main>
-        <footer className="mx-auto mt-28 max-w-6xl border-rule border-t px-6 py-10 text-slate text-sm sm:px-10">
-          <p className="prose-col">
-            Each AI and data benchmark comes from a command in the project's
-            repository, run on an M3 Pro laptop against synthetic or public
-            data. Foundry projects run on a local emulator, not a Foundry stack.
-          </p>
-          <ul className="mt-4 flex flex-wrap gap-x-6 gap-y-1">
-            {contact.map((c) => (
-              <li key={c.label}>
-                <a href={c.href}>{c.label}</a>
-              </li>
-            ))}
-          </ul>
-        </footer>
+        <div className="portfolio site">
+          <Backdrop />
+          <Header entries={searchEntries} />
+          <main id="main" tabIndex={-1}>
+            {children}
+          </main>
+          <Footer />
+        </div>
       </body>
     </html>
   );
