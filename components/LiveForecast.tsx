@@ -115,7 +115,8 @@ function Scores({ data }: { data: Summary }) {
       <>
         <p className="forecast-note">
           Live scoring starts an hour after the first forecast. Offline, on two
-          weeks it never saw, the model beat “no change” by 8.8% at 60 minutes.
+          weeks it never saw, the model’s 60-minute error was 8.8% lower than
+          “no change” at busy stations.
         </p>
         {updated}
       </>
