@@ -13,7 +13,7 @@ const identity = [
   { key: "Stack", value: "Foundry, Python, TypeScript, React, Postgres" },
 ];
 
-/** The hero: what I do and where, the live RollCall console as proof, then the facts. */
+/** The hero: who I am and what I do, the live RollCall console as proof, then the facts. */
 export function Intro() {
   return (
     <section className="hero" aria-labelledby="hero-title">
@@ -28,9 +28,17 @@ export function Intro() {
           </span>
         </p>
         <h1 id="hero-title">
-          Building the systems <span className="nowrap">behind the</span>{" "}
-          <em>decisions</em>.
+          {site.name}
+          <em>.</em>
         </h1>
+        <p className="hero-tagline">
+          Building the systems behind the <em>decisions</em>.
+        </p>
+        <ul className="hero-creds" aria-label="At a glance">
+          <li>Senior Data Scientist at GDIT</li>
+          <li>U.S. Air Force veteran</li>
+          <li>Remote</li>
+        </ul>
         <p className="hero-lead">
           I design and ship data platforms, AI agents and the apps people run
           them through, from the interface to the database. Today I do it for
@@ -51,14 +59,6 @@ export function Intro() {
             </a>
           )}
         </div>
-        <SectionLink to="work" className="hero-scroll">
-          <span className="key-label">
-            <span aria-hidden="true">&gt; </span>Scroll
-          </span>
-          <span className="hero-scroll-arrow" aria-hidden="true">
-            ↓
-          </span>
-        </SectionLink>
       </div>
       <div className="hero-media">
         <MediaFrame>

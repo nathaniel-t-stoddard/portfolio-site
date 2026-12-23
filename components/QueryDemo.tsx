@@ -42,14 +42,6 @@ async function query(source: Source) {
   };
 }
 
-export type RunEvent = { ok: boolean; ms: number; source: string; at: string };
-
-/** Tells the live system panel what the last run measured. */
-function announce(detail: RunEvent) {
-  window.dispatchEvent(new CustomEvent<RunEvent>("rollcall:run", { detail }));
-}
-const now = () => new Date().toTimeString().slice(0, 8);
-
 /** Counts up to a figure once, unless the reader prefers reduced motion. */
 function Figure({ value, suffix = "" }: { value: number; suffix?: string }) {
   const [shown, setShown] = useState(0);
@@ -93,12 +85,6 @@ export function QueryDemo() {
           runs.push({ source, ms: r.ms, schools: r.rows.length });
         }
         setResult({ kind: "compare", runs });
-        announce({
-          ok: true,
-          ms: runs[0].ms,
-          source: names[runs[0].source],
-          at: now(),
-        });
       } else {
         const { rows, status, ms } = await query(mode);
         const counts = new Map<string, number>();
@@ -114,11 +100,9 @@ export function QueryDemo() {
           students: rows.reduce((n, r) => n + (r.total_students || 0), 0),
           boroughs: [...counts].sort((a, b) => b[1] - a[1]),
         });
-        announce({ ok: true, ms, source: names[mode], at: now() });
       }
     } catch {
       setFailed(true);
-      announce({ ok: false, ms: 0, source: "", at: now() });
     } finally {
       setBusy(false);
     }

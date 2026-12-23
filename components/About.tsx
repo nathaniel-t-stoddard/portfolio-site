@@ -132,18 +132,17 @@ export function About() {
           </h3>
           <p className="panel-note">
             Fully remote, senior. The titles overlap, so here is how I read
-            each.
+            each, and where it shows.
           </p>
           <ul className="roles">
             {roles.map((r) => (
               <li key={r.title}>
-                <details>
-                  <summary>
-                    <span className="role-title">{r.title}</span>
-                    <span className="role-where">{r.where}</span>
-                  </summary>
-                  <p>{r.note}</p>
-                </details>
+                <h4 className="role-title">{r.title}</h4>
+                <p>{r.note}</p>
+                <p className="role-where">
+                  <span aria-hidden="true">→ </span>
+                  {r.where}
+                </p>
               </li>
             ))}
           </ul>

@@ -24,12 +24,11 @@ pnpm lint         # Biome
 | `components/SectionLink.tsx` | Section links: smooth scroll, `history.pushState` URL updates, Back/Forward, and upgrading old `/#section` links |
 | `app/opengraph-image.tsx` | Social preview card, generated at build time |
 | `lib/apps.ts` | Everything the gallery lists: RollCall, ChainReact and OKrunit (copy, screenshots, links), plus a card for each case study built from `lib/projects.ts` |
-| `components/Home.tsx` | The home page, a server component, in section order: hero, live system panel, selected work, case studies, about, experience, contact |
+| `components/Home.tsx` | The home page, a server component, in section order: hero, work, about, experience, contact |
 | `components/Header.tsx`, `MobileMenu.tsx` | Sticky header with numbered section links, the `SearchDialog` (⌘K) and `ThemeToggle` islands; under 860px a menu sheet |
-| `components/Intro.tsx` | Hero: headline, lead, actions, the live console in a `MediaFrame` and the identity facts |
-| `components/SystemPanel.tsx`, `LiveLine.tsx` | Build date and commit, the console's last round trip (from a `rollcall:run` event) and the stack with where each tool is used |
-| `components/WorkGrid.tsx`, `PreviewDialog.tsx` | Three featured cards; "All projects" opens filters, tags and list view. The + on a card opens the screenshot preview |
-| `components/CaseStudies.tsx` | One row per project with two results; short labels live in `lib/apps.ts` |
+| `components/Intro.tsx` | Hero: name, tagline, credentials, lead, actions, the live console in a `MediaFrame` and the identity facts |
+| `components/CaseStudies.tsx` | The Work section: one row per project with two results; short labels live in `lib/apps.ts` |
+| `components/WorkGrid.tsx`, `PreviewDialog.tsx` | The screenshot gallery under the work rows, closed until opened: filters, tags, list view, and the + preview |
 | `components/About.tsx`, `Contact.tsx` | About (roles, proven skills, how I work), the experience timeline, contact, and the site footer |
 | `components/ui/` | Shared building blocks: Panel, SectionHead, KeyValue, Button, IconButton, Tag, Arrow, Figure, MediaFrame. Server components, token-only styles |
 | `app/styleguide/page.tsx` | Hidden page showing every `components/ui` variant in both themes. Not linked, not in the sitemap, `noindex` |
