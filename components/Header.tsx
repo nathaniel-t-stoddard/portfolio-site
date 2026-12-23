@@ -13,11 +13,7 @@ import { ThemeToggle } from "./ThemeToggle";
 export function Header({ entries }: { entries: Entry[] }) {
   return (
     <header className="topnav">
-      <SectionLink
-        to="home"
-        className="wordmark"
-        aria-label="Nathaniel Stoddard, home"
-      >
+      <SectionLink to="home" className="wordmark">
         <svg
           className="monogram"
           viewBox="0 0 28 20"

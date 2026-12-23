@@ -29,6 +29,8 @@ pnpm lint         # Biome
 | `components/Intro.tsx` | Hero: name, tagline, credentials, lead, actions, the live console in a `MediaFrame` and the identity facts |
 | `components/CaseStudies.tsx` | The Work section: one row per project with two results; short labels live in `lib/apps.ts` |
 | `components/WorkGrid.tsx`, `PreviewDialog.tsx` | The screenshot gallery under the work rows, closed until opened: filters, tags, list view, and the + preview |
+| `components/LiveForecast.tsx` | The Live model panel after Work: loads the Citi Bike forecast summary when scrolled near, shows the 24-hour score and the biggest moves |
+| `app/forecast/page.tsx`, `components/ForecastExplorer.tsx`, `lib/forecast.ts` | `/forecast`: station map, search, one station's forecast, live scoreboard. Data comes from the `data` branch of the citibike-forecast repo; set `NEXT_PUBLIC_FORECAST_DATA` to test against a local folder |
 | `components/About.tsx`, `Contact.tsx` | About (roles, proven skills, how I work), the experience timeline, contact, and the site footer |
 | `components/ui/` | Shared building blocks: Panel, SectionHead, KeyValue, Button, IconButton, Tag, Arrow, Figure, MediaFrame. Server components, token-only styles |
 | `app/styleguide/page.tsx` | Hidden page showing every `components/ui` variant in both themes. Not linked, not in the sitemap, `noindex` |
