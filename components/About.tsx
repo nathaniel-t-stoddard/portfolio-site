@@ -5,42 +5,42 @@ import { Panel, SectionHead } from "./ui";
 // Broad role families, not title variants. Each says how it differs and where the work shows it.
 const roles = [
   {
-    title: "Forward deployed engineer",
+    title: "Forward Deployed Engineer",
     note: "Embedded with a customer, turning their data and workflows into apps they use. Palantir Foundry and AIP are where I do this today.",
     where: "Fleet readiness, AML investigations",
   },
   {
-    title: "AI and data solutions architect",
+    title: "AI and Data Solutions Architect",
     note: "Designs the whole system and makes the trade-offs before the build starts, then stays to see them hold.",
     where: "Architecture docs and ADRs in every case study",
   },
   {
-    title: "Applied AI engineer",
+    title: "Applied AI Engineer",
     note: "Builds LLM features: retrieval, agents and tool use, with evaluations that gate each release.",
     where: "Secure RAG, procure-to-pay",
   },
   {
-    title: "Data engineer",
+    title: "Data Engineer",
     note: "Pipelines, entity resolution and data contracts that other teams can build on.",
     where: "AML investigations, RollCall",
   },
   {
-    title: "Machine learning engineer",
+    title: "Machine Learning Engineer",
     note: "Takes models to production and keeps them honest: registry, promotion gates, serving and drift.",
     where: "Predictive maintenance",
   },
   {
-    title: "Full-stack engineer",
+    title: "Full-Stack Engineer",
     note: "Ships product features from the React interface through the API to the database.",
     where: "RollCall, ChainReact, OKrunit",
   },
   {
-    title: "Data scientist",
+    title: "Data Scientist",
     note: "Models and analysis that answer an operational question, explained to the people who act on it.",
     where: "Current role at GDIT",
   },
   {
-    title: "Automation and integration engineer",
+    title: "Automation and Integration Engineer",
     note: "Connects business systems and AI agents, with a person approving the actions that matter.",
     where: "OKrunit, ChainReact, procure-to-pay",
   },
