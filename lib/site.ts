@@ -4,8 +4,8 @@ export const site = {
   role: "Full-Stack Developer & AI Engineer",
   url: "https://nathaniel-stoddard.com",
   github: "https://github.com/nathaniel-t-stoddard",
-  linkedin: "",
-  email: "",
+  linkedin: "https://www.linkedin.com/in/nathaniel-stoddard/",
+  email: "nathaniel.t.stoddard@gmail.com",
   resume: "",
   // Shown in the hero and contact section.
   availability: "Open to fully remote senior roles",

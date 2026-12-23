@@ -52,11 +52,20 @@ export function Intro() {
           <SectionLink to="about" className="ui-button ui-button-secondary">
             <span>About me</span>
           </SectionLink>
-          {site.resume && (
+          {site.resume ? (
             <a className="ui-button ui-button-secondary" href={site.resume}>
               <span>Download CV</span>
               <span aria-hidden="true">↓</span>
             </a>
+          ) : (
+            // No public résumé file (it carries a phone number): the full history is on LinkedIn.
+            site.linkedin && (
+              <a className="ui-button ui-button-ghost" href={site.linkedin}>
+                <span>Résumé on LinkedIn</span>
+                <span className="sr-only"> (separate site)</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            )
           )}
         </div>
       </div>

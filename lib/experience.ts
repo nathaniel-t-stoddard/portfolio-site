@@ -14,17 +14,18 @@ export const experience = [
   {
     title: "Data Scientist",
     company: "U.S. Air Force",
-    location: "Langley AFB, VA",
+    location: "U.S. Strategic Command",
     dates: "Jan 2022 – Jul 2026",
     work: [
-      "I founded and led the Data Integration Team. We delivered Esri ArcGIS applications for intelligence analysts and combined data from multiple systems using Apache Spark and SQL.",
-      "I built predictive models in Python and R and led a sprint to prototype AI tools that reduced manual processing.",
+      "I founded and led the Data Integration Team, coordinating engineers and data scientists to deliver intelligence solutions.",
+      "I built Palantir Foundry pipelines in Python, Apache Spark and SQL, modeled operational entities in the Ontology, and developed Workshop apps and Quiver dashboards for intelligence analysis.",
+      "I developed Esri ArcGIS applications, built predictive models in Python and R, and led a sprint to prototype AI and workflow automation tools.",
     ],
   },
   {
     title: "Intelligence Analyst",
     company: "U.S. Air Force",
-    location: "U.S. Strategic Command",
+    location: "Langley AFB, VA",
     dates: "Aug 2017 – Jan 2022",
     work: [
       "I combined intelligence reports and geospatial data to assess threats and help mission planners and military leaders make decisions.",

@@ -12,7 +12,7 @@ export const channels = [
   },
   {
     label: "LinkedIn",
-    value: site.linkedin.replace(/^https?:\/\/(www\.)?/, ""),
+    value: site.linkedin.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, ""),
     href: site.linkedin,
   },
   {
