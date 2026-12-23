@@ -125,16 +125,10 @@ function ProjectCard({
 }
 
 /**
- * Selected work: three featured cards, then "All projects" opens the full gallery with
- * category and tag filters, a list view and the preview dialog.
+ * The screenshot gallery under the work rows: closed until asked for, then every project
+ * as a card with category and tag filters, a list view and the preview dialog.
  */
-export function WorkGrid({
-  items: all,
-  featured,
-}: {
-  items: Item[];
-  featured: string[];
-}) {
+export function WorkGrid({ items: all }: { items: Item[] }) {
   const tags = [...new Set(all.flatMap((p) => p.tags))].sort((a, b) =>
     a.localeCompare(b),
   );
@@ -156,26 +150,20 @@ export function WorkGrid({
     if (t) setFull(true);
     if (tagMenu.current) tagMenu.current.open = false;
   }
-  const visible = full
-    ? all.filter(
-        (p) =>
-          (filter === "All" || p.category === filter) &&
-          (!tag || p.tags.includes(tag)),
-      )
-    : featured.flatMap((href) => all.filter((p) => p.href === href));
+  const visible = all.filter(
+    (p) =>
+      (filter === "All" || p.category === filter) &&
+      (!tag || p.tags.includes(tag)),
+  );
   return (
     <>
-      <section id="work" className="work" aria-labelledby="work-title">
-        <div className="ui-section-head">
-          <h2 id="work-title">
-            <span aria-hidden="true">{"// "}</span>
-            {full ? "All projects" : "Selected work"}
-          </h2>
+      <div className="work">
+        <div className="gallery-head">
           <button
             type="button"
             className="section-toggle"
             aria-expanded={full}
-            aria-controls="work-grid"
+            aria-controls="work-gallery"
             onClick={() => {
               setFull(!full);
               if (full) {
@@ -185,10 +173,10 @@ export function WorkGrid({
             }}
           >
             {full ? (
-              "Show selected"
+              "Hide screenshots"
             ) : (
               <>
-                All projects ({all.length}){" "}
+                Browse all {all.length} with screenshots{" "}
                 <span className="ui-arrow" aria-hidden="true">
                   →
                 </span>
@@ -259,47 +247,49 @@ export function WorkGrid({
             </div>
           </div>
         )}
-        <p className="key" aria-live="polite">
-          {tag
-            ? `Showing ${visible.length} ${visible.length === 1 ? "project" : "projects"} tagged ${tag}. `
-            : ""}
-          <span aria-hidden="true">→</span> opens on this site ·{" "}
-          <span aria-hidden="true">↗</span> opens a separate site
-        </p>
-        <div
-          id="work-grid"
-          className={full && list ? "collection rows" : "collection"}
-        >
-          {visible.map((p, n) => (
-            <ProjectCard
-              key={p.href}
-              p={p}
-              index={n}
-              open={show}
-              tag={tag}
-              onTag={pickTag}
-            />
-          ))}
-        </div>
-        {!visible.length && (
-          <div className="empty">
-            <p>
-              No {filter === "All" ? "" : `${filter.toLowerCase()} `}projects
-              are tagged {tag}.
-            </p>
-            <button
-              type="button"
-              className="ui-button ui-button-secondary"
-              onClick={() => {
-                setTag("");
-                setFilter("All");
-              }}
-            >
-              Show all projects
-            </button>
+        <div id="work-gallery" hidden={!full}>
+          <p className="key" aria-live="polite">
+            {tag
+              ? `Showing ${visible.length} ${visible.length === 1 ? "project" : "projects"} tagged ${tag}. `
+              : ""}
+            <span aria-hidden="true">→</span> opens on this site ·{" "}
+            <span aria-hidden="true">↗</span> opens a separate site
+          </p>
+          <div
+            id="work-grid"
+            className={list ? "collection rows" : "collection"}
+          >
+            {visible.map((p, n) => (
+              <ProjectCard
+                key={p.href}
+                p={p}
+                index={n}
+                open={show}
+                tag={tag}
+                onTag={pickTag}
+              />
+            ))}
           </div>
-        )}
-      </section>
+          {!visible.length && (
+            <div className="empty">
+              <p>
+                No {filter === "All" ? "" : `${filter.toLowerCase()} `}projects
+                are tagged {tag}.
+              </p>
+              <button
+                type="button"
+                className="ui-button ui-button-secondary"
+                onClick={() => {
+                  setTag("");
+                  setFilter("All");
+                }}
+              >
+                Show all projects
+              </button>
+            </div>
+          )}
+        </div>
+      </div>
       {/* biome-ignore lint/a11y/useKeyWithClickEvents: backdrop clicks close it; Escape is the native keyboard equivalent */}
       <dialog
         ref={dialog}

@@ -259,8 +259,6 @@ kbd {
   white-space: nowrap;
 }
 .hero,
-.system,
-.work,
 .cases,
 .about,
 .experience,
@@ -268,8 +266,6 @@ kbd {
   position: relative;
   z-index: 1;
 }
-.system,
-.work,
 .cases,
 .about,
 .experience,
@@ -536,6 +532,42 @@ kbd {
     background-position: 0 0;
   }
 }
+.portfolio .hero-tagline {
+  max-width: 30ch;
+  margin: var(--s-4) 0 0;
+  color: var(--ink);
+  font-size: clamp(20px, 2vw, 26px);
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+.hero-tagline em {
+  font-style: normal;
+  color: var(--accent);
+}
+/* Every item carries its separator; the list is shifted left by one separator and that
+   strip is clipped, so a separator that starts a line is never seen. */
+.hero-creds {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-1) 0;
+  margin: var(--s-4) 0 0 -1.5em;
+  clip-path: inset(0 0 0 1.5em);
+  padding: 0;
+  list-style: none;
+  color: var(--ink-2);
+  font: 500 13px / 1.6 var(--font-mono);
+}
+.hero-creds li {
+  white-space: nowrap;
+}
+.hero-creds li::before {
+  content: "·";
+  display: inline-block;
+  width: 1.5em;
+  color: var(--ink-3);
+  text-align: center;
+}
 .portfolio .hero-lead {
   max-width: 52ch;
   margin: var(--s-5) 0 0;
@@ -549,19 +581,6 @@ kbd {
   gap: var(--s-3);
   margin-top: var(--s-6);
 }
-.hero-scroll {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--s-2);
-  margin-top: var(--s-8);
-}
-.hero-scroll-arrow {
-  color: var(--ink-3);
-  transition: transform var(--dur-2) var(--ease);
-}
-.hero-scroll:hover .hero-scroll-arrow {
-  transform: translateY(4px);
-}
 .hero-media {
   display: grid;
   gap: var(--s-5);
@@ -571,65 +590,14 @@ kbd {
 }
 
 /* ---------- Live system panel ---------- */
-.system .key-label {
-  margin-bottom: var(--s-4);
+.gallery-head {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: var(--s-4);
 }
-.log {
-  display: grid;
-  gap: var(--s-3);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  font: 400 13px / 1.5 var(--font-mono);
+.work .toolbar {
+  margin-top: var(--s-4);
 }
-.log li {
-  display: grid;
-  grid-template-columns: 6.5rem 1fr;
-  gap: var(--s-4);
-  color: var(--ink);
-}
-.log time {
-  color: var(--ink-3);
-  font-variant-numeric: tabular-nums;
-}
-.log b {
-  color: var(--accent);
-  font-weight: 500;
-}
-.log code {
-  color: var(--accent);
-}
-.log .log-empty {
-  color: var(--ink-3);
-}
-.log .log-bad {
-  color: var(--danger);
-}
-.stack-list {
-  display: grid;
-  margin: 0;
-}
-.stack-list > div {
-  display: grid;
-  grid-template-columns: 9.5rem 1fr;
-  gap: var(--s-4);
-  padding: var(--s-2) 0;
-  border-bottom: 1px solid var(--line);
-  font-size: 13px;
-}
-.stack-list > div:last-child {
-  border-bottom: 0;
-}
-.stack-list dt {
-  color: var(--ink);
-  font: 500 13px var(--font-mono);
-}
-.stack-list dd {
-  margin: 0;
-  color: var(--ink-2);
-}
-
-/* ---------- Selected work ---------- */
 .section-toggle {
   padding: 0;
   border: 0;
@@ -1015,9 +983,18 @@ kbd {
 }
 .capabilities {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--s-4);
   align-items: start;
+}
+/* Roles read best open, so their panel spans the row and the roles sit in columns. */
+.capabilities > :first-child {
+  grid-column: 1 / -1;
+}
+.roles {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  column-gap: var(--s-6);
 }
 .panel-title {
   margin: 0;
@@ -1042,40 +1019,24 @@ kbd {
 .practices li {
   border-top: 1px solid var(--line);
 }
-.roles summary {
-  display: grid;
-  gap: 2px;
-  padding: var(--s-2) var(--s-5) var(--s-2) 0;
-  list-style: none;
-  cursor: pointer;
-  position: relative;
-}
-.roles summary::-webkit-details-marker {
-  display: none;
-}
-.roles summary::after {
-  content: "+";
-  position: absolute;
-  top: var(--s-2);
-  right: 0;
-  color: var(--ink-3);
-  font-family: var(--font-mono);
-}
-.roles details[open] summary::after {
-  content: "−";
+.roles li {
+  padding: var(--s-3) 0;
 }
 .role-title {
+  margin: 0;
   color: var(--ink);
   font-size: 14px;
   font-weight: 500;
 }
-.role-where {
+.portfolio .roles p {
+  margin: var(--s-1) 0 0;
+  color: var(--ink-2);
+  font-size: 14px;
+  line-height: 1.55;
+}
+.portfolio .roles .role-where {
   color: var(--ink-3);
   font-size: 13px;
-}
-.portfolio .roles details p {
-  margin: 0 0 var(--s-3);
-  font-size: 14px;
 }
 .evidence {
   margin: 0;
@@ -1292,9 +1253,6 @@ kbd {
     min-height: 0;
     padding-top: var(--s-7);
   }
-  .hero-scroll {
-    display: none;
-  }
   .collection {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -1338,8 +1296,6 @@ kbd {
   }
 }
 @media (max-width: 767px) {
-  .system,
-  .work,
   .cases,
   .about,
   .experience,
@@ -1378,11 +1334,6 @@ kbd {
   .about-story,
   .capabilities {
     grid-template-columns: 1fr;
-  }
-  .stack-list > div,
-  .log li {
-    grid-template-columns: 1fr;
-    gap: 2px;
   }
   .contact .ui-panel-split > * {
     padding: var(--s-5);

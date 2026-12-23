@@ -3,9 +3,8 @@ import { CaseStudies } from "@/components/CaseStudies";
 import { Contact } from "@/components/Contact";
 import { Intro } from "@/components/Intro";
 import { type Section, SectionRouting } from "@/components/SectionLink";
-import { SystemPanel } from "@/components/SystemPanel";
 import { WorkGrid } from "@/components/WorkGrid";
-import { featured, items } from "@/lib/apps";
+import { items } from "@/lib/apps";
 
 /**
  * The one-page home, rendered at / and at each section's own URL. A server component:
@@ -17,9 +16,9 @@ export function Home({ section }: { section?: Section }) {
     <div id="home">
       <SectionRouting section={section} />
       <Intro />
-      <SystemPanel />
-      <WorkGrid items={items} featured={featured} />
-      <CaseStudies />
+      <CaseStudies>
+        <WorkGrid items={items} />
+      </CaseStudies>
       <About />
       <Experience />
       <Contact />

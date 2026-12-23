@@ -36,6 +36,16 @@ export const apps: Item[] = [
     name: "RollCall",
     category: "Web apps",
     kind: "Live demo",
+    results: [
+      {
+        value: "3 systems",
+        label: "contracts, registrations and deposits reconciled",
+      },
+      {
+        value: "Live API",
+        label: "NYC Open Data and Neon, run from this page",
+      },
+    ],
     summary: "Reconcile enrollment, contracts and deposits.",
     href: "/rollcall",
     shots: [
@@ -391,15 +401,12 @@ export const studies: Item[] = projects.map((p) => ({
 
 export const items: Item[] = [...apps, ...studies];
 
-/** The three cards shown before "All projects": the live demo and two case studies. */
-export const featured = [
-  "/rollcall",
-  "/work/foundry-fleet-readiness",
-  "/work/secure-rag-platform",
+/** The work rows: the live demo, the five studies in their page order, then the two products. */
+export const caseRows: Item[] = [
+  apps[0],
+  ...studies,
+  ...apps.slice(1).filter((a) => a.results),
 ];
-
-/** Case-study rows: the five studies in their page order, then the two products. */
-export const caseRows: Item[] = [...studies, ...apps.filter((a) => a.results)];
 
 /** What the header's search matches against: the words only, not screenshots or actions. */
 export const searchEntries = items.map((p) => ({

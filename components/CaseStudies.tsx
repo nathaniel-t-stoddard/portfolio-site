@@ -2,11 +2,14 @@ import Image from "next/image";
 import { caseRows } from "@/lib/apps";
 import { Arrow, Figure, SectionHead } from "./ui";
 
-/** One row per project: what it is, and the two results that prove it. Each row is one link. */
-export function CaseStudies() {
+/**
+ * The Work section: one row per project with the two results that prove it, each row one
+ * link. `children` is the screenshot gallery, closed until asked for.
+ */
+export function CaseStudies({ children }: { children?: React.ReactNode }) {
   return (
-    <section className="cases reveal" aria-labelledby="cases-title">
-      <SectionHead id="cases-title" label="Case studies" />
+    <section id="work" className="cases" aria-labelledby="cases-title">
+      <SectionHead id="cases-title" label="Work" />
       <ol className="case-list">
         {caseRows.map((p, n) => (
           <li key={p.href}>
@@ -51,6 +54,7 @@ export function CaseStudies() {
           </li>
         ))}
       </ol>
+      {children}
       <p className="cases-note">
         Each AI and data benchmark comes from a command in the project’s
         repository, run on an M3 Pro laptop against synthetic or public data.
