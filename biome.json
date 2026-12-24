@@ -16,7 +16,10 @@
       "!public/rollcall",
       "!public/secure-rag",
       "!demos/secure-rag/fixtures",
-      "!demos/secure-rag/overlay"
+      "!demos/secure-rag/overlay",
+      "!public/fleet-readiness",
+      "!demos/fleet/fixtures",
+      "!demos/fleet/overlay"
     ]
   },
   "formatter": {

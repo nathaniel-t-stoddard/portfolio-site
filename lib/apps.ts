@@ -376,8 +376,8 @@ export const studies: Item[] = projects.map((p) => ({
       ? [
           {
             label: "Click-through demo",
-            detail: "The real web app, answering from recorded runs",
-            href: p.demo,
+            detail: "The project’s own web app, served from this site",
+            href: p.demo.href,
             icon: "open" as const,
           },
         ]

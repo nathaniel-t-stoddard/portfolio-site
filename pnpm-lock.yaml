@@ -33,6 +33,9 @@ importers:
       '@types/react-dom':
         specifier: ^19
         version: 19.3.0(@types/react@19.3.4)
+      highs:
+        specifier: 1.16.1
+        version: 1.16.1
       tailwindcss:
         specifier: 4.3.3
         version: 4.3.3
@@ -503,6 +506,10 @@ packages:
 
   graceful-fs@4.2.12:
     resolution: {integrity: sha512-iuyGF2E4oafQfPsRrG2wtY2ILupMhvtdrhzrxB+0VcjsPpSPttpfYdjnGFGsTi5MaJFjI1jOKHPQ6UTbTj9TAw==}
+
+  highs@1.16.1:
+    resolution: {integrity: sha512-MNe2whLyIZ2RQNKmnnZ+8tpBRTudP3oYExR5cGMkeSzYlwqrmeRWCNaPEaT7JalnUGHpnu+I17EJRP6BvqJgpw==}
+    engines: {node: '>=18'}
 
   jiti@2.7.0:
     resolution: {integrity: sha512-AC/7JofJvZGrrneWNaEnJeOLUx+JlGt7tNa0wZiRPT4MY1wmfKjt2+6O2p2uz2+skll8OZZmJMNqeke7kKbNgQ==}
@@ -1016,6 +1023,8 @@ snapshots:
       tapable: 2.3.6
 
   graceful-fs@4.2.12: {}
+
+  highs@1.16.1: {}
 
   jiti@2.7.0: {}
 

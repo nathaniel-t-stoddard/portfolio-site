@@ -27,6 +27,15 @@ const nextConfig: NextConfig = {
         ],
       },
       {
+        source: "/fleet-readiness/_next/static/:file*",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=31536000, immutable",
+          },
+        ],
+      },
+      {
         source: "/secure-rag/_next/static/:file*",
         headers: [
           {
@@ -65,11 +74,22 @@ const nextConfig: NextConfig = {
             },
           ]
         : []),
+      // The demo exports have no icon of their own, so browsers ask for /favicon.ico.
+      { source: "/favicon.ico", destination: "/icon.svg" },
       { source: "/rollcall", destination: "/rollcall/index.html" },
       // The Secure RAG demo is a static export (scripts/secure-rag.mjs): one .html per route.
       // Files (scripts, recordings, RSC payloads) are served before these rewrites apply.
       { source: "/secure-rag", destination: "/secure-rag/index.html" },
       { source: "/secure-rag/:path+", destination: "/secure-rag/:path+.html" },
+      // The Fleet demo likewise (scripts/fleet.mjs).
+      {
+        source: "/fleet-readiness",
+        destination: "/fleet-readiness/index.html",
+      },
+      {
+        source: "/fleet-readiness/:path+",
+        destination: "/fleet-readiness/:path+.html",
+      },
       {
         source: "/rollcall/api",
         destination: local
