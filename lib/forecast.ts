@@ -1,5 +1,5 @@
 // The live Citi Bike forecast: a GitHub Actions job in nathaniel-t-stoddard/citibike-forecast
-// publishes these files to its `data` branch every 10 minutes. Nothing here is computed on the
+// publishes these files to its `data` branch every 5 minutes. Nothing here is computed on the
 // site; the page only reads and draws what the job published.
 
 export const forecastRepo =
