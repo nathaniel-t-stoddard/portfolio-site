@@ -60,8 +60,8 @@ export interface Project {
   decisions: string[];
   caveats: string[];
   shots: Shot[];
-  /** A click-through build of the project's own web app, served from this site (scripts/secure-rag.mjs). */
-  demo?: string;
+  /** A click-through build of the project's own web app, served from this site (scripts/*.mjs). */
+  demo?: { href: string; label: string; note: string };
 }
 
 const gh = "https://github.com/nathaniel-t-stoddard";
@@ -72,6 +72,11 @@ export const docUrl = (p: Project, path: string) =>
 export const projects: Project[] = [
   {
     slug: "foundry-fleet-readiness",
+    demo: {
+      href: "/fleet-readiness",
+      label: "Open the demo",
+      note: "The project’s own web app, with its API ported to run in your browser on the seeded data. Plan transfers, apply Actions and switch personas.",
+    },
     title: "Fleet readiness command center",
     summary:
       "An Ontology-driven readiness app for 400 aircraft, vehicles and ground equipment across six depots: which assets are mission capable, why the others aren't, and which part transfers restore the most readiness.",
@@ -201,7 +206,11 @@ export const projects: Project[] = [
   },
   {
     slug: "secure-rag-platform",
-    demo: "/secure-rag",
+    demo: {
+      href: "/secure-rag",
+      label: "Open the recorded demo",
+      note: "The project’s own web app, answering from runs recorded against the real platform. Switch personas to see what each can reach.",
+    },
     title: "Secure RAG platform",
     summary:
       "A question-answering assistant over policy, security and contract documents that never shows a reader anything they aren't cleared to see. Access is enforced by Postgres row-level security under every search.",

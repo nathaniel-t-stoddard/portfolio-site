@@ -87,14 +87,11 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
         {p.demo && (
           <p className="study-demo">
             {/* A plain link: the demo is a separate static app, not a route of this one. */}
-            <a className="ui-button ui-button-primary" href={p.demo}>
-              <span>Open the recorded demo</span>
+            <a className="ui-button ui-button-primary" href={p.demo.href}>
+              <span>{p.demo.label}</span>
               <span aria-hidden="true">→</span>
             </a>
-            <span>
-              The project’s own web app, answering from runs recorded against
-              the real platform. Switch personas to see what each can reach.
-            </span>
+            <span>{p.demo.note}</span>
           </p>
         )}
         <ul className="study-stack" aria-label="Built with">

@@ -91,6 +91,32 @@ To refresh it:
 
 The demo knows only the suggested and compare questions; anything else gets a message saying so.
 
+## Fleet readiness demo
+
+/fleet-readiness is the Fleet Readiness platform's own Next.js web app, built the same way, but
+instead of replaying responses it runs the platform's API in the browser:
+`demos/fleet/overlay/lib/emulator/emulator.ts` ports the Python Ontology emulator (search,
+aggregate and links, the three Functions with the transfer optimizer on HiGHS compiled to
+WebAssembly, and all six Actions with their validation and audit log) over a snapshot of the
+seeded objects. Visitors' Actions are kept in sessionStorage and replayed on each page load;
+"Reset data" in the demo bar clears them. Object types load the first time a request needs them,
+and the solver loads only once an Action has changed the data (until then the planner shows plans
+recorded from the real API). The copilot gives the platform's own offline reply, because the
+project has no recorded model answers yet.
+
+The port is checked, not trusted: `demos/fleet/record.py` records real requests and responses
+(reads on the seeded data, then a scripted run of every Action, refusals included) into
+`demos/fleet/fixtures/parity.json.gz`, and `demos/fleet/parity.mjs` replays them through the port.
+`scripts/fleet.mjs` runs that check before it builds and stops on any difference.
+
+To refresh it:
+
+1. Start the platform: `docker compose up -d db`, `uv run --frozen fleet-pipeline`, and the API
+   with `RATE_LIMIT_PER_MINUTE=1000000 uv run --frozen uvicorn app.main:app --app-dir backend --port 8101`.
+2. From the platform checkout: `uv run --frozen python ../portfolio-site/demos/fleet/record.py http://localhost:8101`.
+   It reseeds the database before and after recording.
+3. `pnpm install` in the platform's `frontend/`, then here: `node scripts/fleet.mjs ../foundry-fleet-readiness`.
+
 ## Release checks
 
 Run `pnpm check:release` without ROLLCALL_LOCAL in a clean build folder.
