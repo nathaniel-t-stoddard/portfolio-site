@@ -76,6 +76,19 @@ edit("components/shell/AppShell.tsx", (s) =>
     ),
 );
 
+// Plain links instead of next/link: see overlay/components/shell/DemoLink.tsx.
+let linked = 0;
+for (const dir of ["app", "components"]) {
+  for (const f of readdirSync(join(work, dir), { recursive: true }).filter((f) => f.endsWith(".tsx"))) {
+    const rel = join(dir, f);
+    const text = readFileSync(join(work, rel), "utf8");
+    if (!text.includes('from "next/link"')) continue;
+    writeFileSync(join(work, rel), text.replace('import Link from "next/link";', 'import Link from "@/components/shell/DemoLink";'));
+    linked++;
+  }
+}
+if (linked === 0) throw new Error("No next/link imports found: the overlay no longer applies");
+
 // Static export needs every id of the two detail pages up front: take them from the recordings.
 const fixtures = join(demo, "fixtures");
 const blob = (h) =>
