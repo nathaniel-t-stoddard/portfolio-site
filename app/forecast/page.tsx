@@ -65,10 +65,10 @@ export default function Forecast() {
         </p>
         <h1>Citi Bike availability, forecast live</h1>
         <p className="study-lead">
-          Every 5 minutes a scheduled job reads Citi Bike’s public station
-          feed, forecasts how many bikes each station will have in 30 and 60
-          minutes, and scores its earlier forecasts against what actually
-          happened. The baseline it has to beat is “the count won’t change”.
+          Every 5 minutes a scheduled job reads Citi Bike’s public station feed,
+          forecasts how many bikes each station will have in 30 and 60 minutes,
+          and scores its earlier forecasts against what actually happened. The
+          baseline it has to beat is “the count won’t change”.
         </p>
         <ul className="study-stack" aria-label="Built with">
           {[
