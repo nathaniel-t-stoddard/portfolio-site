@@ -65,7 +65,7 @@ export default function Forecast() {
         </p>
         <h1>Citi Bike availability, forecast live</h1>
         <p className="study-lead">
-          Every 10 minutes a scheduled job reads Citi Bike’s public station
+          Every 5 minutes a scheduled job reads Citi Bike’s public station
           feed, forecasts how many bikes each station will have in 30 and 60
           minutes, and scores its earlier forecasts against what actually
           happened. The baseline it has to beat is “the count won’t change”.
@@ -90,7 +90,7 @@ export default function Forecast() {
             label="lower 60-minute error than “no change”, offline at busy stations"
           />
           <Figure
-            value="10 min"
+            value="5 min"
             label="between runs: score, forecast, publish"
           />
           <Figure
