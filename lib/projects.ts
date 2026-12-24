@@ -60,6 +60,8 @@ export interface Project {
   decisions: string[];
   caveats: string[];
   shots: Shot[];
+  /** A click-through build of the project's own web app, served from this site (scripts/secure-rag.mjs). */
+  demo?: string;
 }
 
 const gh = "https://github.com/nathaniel-t-stoddard";
@@ -199,6 +201,7 @@ export const projects: Project[] = [
   },
   {
     slug: "secure-rag-platform",
+    demo: "/secure-rag",
     title: "Secure RAG platform",
     summary:
       "A question-answering assistant over policy, security and contract documents that never shows a reader anything they aren't cleared to see. Access is enforced by Postgres row-level security under every search.",

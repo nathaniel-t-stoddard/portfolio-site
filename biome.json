@@ -13,7 +13,10 @@
       "!.next",
       "!dist",
       "!build",
-      "!public/rollcall"
+      "!public/rollcall",
+      "!public/secure-rag",
+      "!demos/secure-rag/fixtures",
+      "!demos/secure-rag/overlay"
     ]
   },
   "formatter": {

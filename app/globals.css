@@ -1627,6 +1627,20 @@ kbd {
   }
 }
 
+.study-demo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-3) var(--s-4);
+  align-items: center;
+  margin: var(--s-5) 0 0;
+}
+.study-demo > span {
+  max-width: 52ch;
+  color: var(--ink-3);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
 /* ---------- Live model (home panel) and the /forecast page ---------- */
 :root {
   --gain: #4f9cf0;

@@ -72,6 +72,25 @@ Rollcall API for directory configuration and Neon. Supabase uses its public SDK.
 Rebuild without ROLLCALL_LOCAL for hosted environments. The hosted gateway needs
 report=1 support before the updated frontend can display simulated outage details.
 
+## Secure RAG demo
+
+/secure-rag is the Secure RAG platform's own Next.js web app, built as a static export that
+answers from responses recorded against the real platform. Nothing in that repository is
+changed: `scripts/secure-rag.mjs` copies its `frontend/`, swaps the two network functions
+(`api` and `streamChat`) for `demos/secure-rag/overlay/lib/demo.ts`, adds the demo bar,
+prerenders every document and trace page, and writes the export to `public/secure-rag`.
+
+To refresh it:
+
+1. Start the platform: Postgres with `docker compose up -d db`, then `alembic upgrade head`,
+   `rag-seed` and the API with `RATE_LIMIT_PER_MINUTE=100000 CHAT_RATE_LIMIT_PER_MINUTE=100000`.
+   Empty `query_traces` first so each persona's activity holds only the recorded questions.
+2. From the platform checkout: `uv run --frozen python ../portfolio-site/demos/secure-rag/record.py http://localhost:8103 frontend`.
+   It records every persona's responses, refusals included, into `demos/secure-rag/fixtures`.
+3. `pnpm install` in the platform's `frontend/`, then here: `node scripts/secure-rag.mjs ../secure-rag-platform/frontend`.
+
+The demo knows only the suggested and compare questions; anything else gets a message saying so.
+
 ## Release checks
 
 Run `pnpm check:release` without ROLLCALL_LOCAL in a clean build folder.
