@@ -27,6 +27,15 @@ const nextConfig: NextConfig = {
         ],
       },
       {
+        source: "/secure-rag/_next/static/:file*",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=31536000, immutable",
+          },
+        ],
+      },
+      {
         // Vite gives these files content-hashed names, so a changed file always gets a new URL.
         source: "/rollcall/assets/:file*",
         headers: [
@@ -57,6 +66,10 @@ const nextConfig: NextConfig = {
           ]
         : []),
       { source: "/rollcall", destination: "/rollcall/index.html" },
+      // The Secure RAG demo is a static export (scripts/secure-rag.mjs): one .html per route.
+      // Files (scripts, recordings, RSC payloads) are served before these rewrites apply.
+      { source: "/secure-rag", destination: "/secure-rag/index.html" },
+      { source: "/secure-rag/:path+", destination: "/secure-rag/:path+.html" },
       {
         source: "/rollcall/api",
         destination: local

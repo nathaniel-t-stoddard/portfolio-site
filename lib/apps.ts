@@ -372,6 +372,16 @@ export const studies: Item[] = projects.map((p) => ({
   tags: tags[p.slug] ?? p.stack.slice(0, 4),
   detail: p.summary,
   actions: [
+    ...(p.demo
+      ? [
+          {
+            label: "Click-through demo",
+            detail: "The real web app, answering from recorded runs",
+            href: p.demo,
+            icon: "open" as const,
+          },
+        ]
+      : []),
     {
       label: "Measured results",
       detail: "Every figure, with the command that produced it",
