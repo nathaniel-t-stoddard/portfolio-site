@@ -18,6 +18,9 @@
       "!demos/secure-rag/fixtures",
       "!demos/secure-rag/overlay",
       "!public/fleet-readiness",
+      "!public/aml-investigations",
+      "!demos/aml/fixtures",
+      "!demos/aml/overlay",
       "!demos/fleet/fixtures",
       "!demos/fleet/overlay"
     ]

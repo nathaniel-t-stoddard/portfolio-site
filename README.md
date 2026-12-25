@@ -117,6 +117,33 @@ To refresh it:
    It reseeds the database before and after recording.
 3. `pnpm install` in the platform's `frontend/`, then here: `node scripts/fleet.mjs ../foundry-fleet-readiness`.
 
+## AML investigations demo
+
+/aml-investigations is the AML Investigations platform's own web app, built the same way as the
+Fleet demo: `demos/aml/overlay/lib/emulator/emulator.ts` ports the Python Ontology emulator
+(search, aggregate and links, the five Functions, all eleven Actions with their validation, four-eyes
+check and audit log, and the offline template SAR drafter) over a snapshot of the seeded objects.
+The narrative checks are the project's own TypeScript port of its validator (`sar.ts`, copied in at
+build). The 144k transactions are split into 64 shards by customer with an id index, so a screen
+loads only the customers it shows. The case and customer screens are one exported page each, built
+for the id `_`; the rewrites in `next.config.ts` serve it for every id, and the page reads the id from
+the address. Drafts come from the platform's offline template, because the project has no recorded
+model drafts yet.
+
+The port is checked the same way: `demos/aml/record.py` records real traffic into
+`demos/aml/fixtures/parity.json.gz`, and `demos/aml/parity.mjs` replays it through a port that starts
+with nothing loaded, so the check also covers which types and shards each request loads.
+`scripts/aml.mjs` runs it before building.
+
+To refresh it:
+
+1. Start the platform: `docker compose up -d db`, `uv run --frozen aml-pipeline`,
+   `uv run --frozen aml-bench` (the model page shows its entity-resolution results), and the API with
+   `RATE_LIMIT_PER_MINUTE=1000000 uv run --frozen uvicorn app.main:app --app-dir backend --port 8102`.
+2. From the platform checkout: `uv run --frozen python ../portfolio-site/demos/aml/record.py http://localhost:8102`.
+   It reseeds the database before and after recording.
+3. `pnpm install` in the platform's `frontend/`, then here: `node scripts/aml.mjs ../foundry-aml-investigations`.
+
 ## Release checks
 
 Run `pnpm check:release` without ROLLCALL_LOCAL in a clean build folder.
