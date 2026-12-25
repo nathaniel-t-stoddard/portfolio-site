@@ -125,21 +125,28 @@ const STATUS_BASE: Record<ReadinessStatus, number> = { FMC: 100, PMC: 75, NMCM: 
 const clamp = (x: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, x));
 
 /**
- * fleet_readiness.utils.readiness.readiness_score, the API's scorer. The project's TypeScript
- * Functions round half-up and its pipeline uses polars, so their scores can differ from this one
- * by 0.1 where the exact value falls just under a half (5 of the 400 seeded assets).
+ * Round half up to `dp` decimals after snapping to 9 decimals, so binary noise such as 93.349999...
+ * still counts as the half: fleet_readiness.utils.readiness.round_half_up, which the pipeline, the API
+ * and the TypeScript Functions all share.
  */
+export const roundHalfUp = (x: number, dp: number) => {
+  const snapped = Math.floor(x * 1e9 + 0.5);
+  const step = 10 ** (9 - dp);
+  return Math.floor((snapped + step / 2) / step) / 10 ** dp;
+};
+
+/** fleet_readiness.utils.readiness.readiness_score, the API's scorer. */
 function readinessScore(status: ReadinessStatus, mtbf: number | null, trendRatio: number | null, pmDays: number | null) {
   const base = STATUS_BASE[status];
   const rel = 20 * clamp(1 - (mtbf ?? 1), 0, 0.5);
   const trend = 10 * clamp((trendRatio ?? 1) - 1, 0, 1);
   const pm = Math.min(10, Math.max(0, pmDays || 0) / 3);
   return {
-    score: pyRound(clamp(base - rel - trend - pm, 0, 100), 1),
+    score: roundHalfUp(clamp(base - rel - trend - pm, 0, 100), 1),
     statusBase: base,
-    reliabilityPenalty: pyRound(rel, 2),
-    faultTrendPenalty: pyRound(trend, 2),
-    pmOverduePenalty: pyRound(pm, 2),
+    reliabilityPenalty: roundHalfUp(rel, 2),
+    faultTrendPenalty: roundHalfUp(trend, 2),
+    pmOverduePenalty: roundHalfUp(pm, 2),
   };
 }
 
