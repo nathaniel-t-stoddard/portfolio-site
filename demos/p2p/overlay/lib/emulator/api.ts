@@ -462,6 +462,8 @@ export class P2pApi {
 
   private requestRematch(actor: string, id: string, reason: string): Rec {
     const r = this.load(id);
+    // An invoice nobody has keyed in has nothing to match; a queued match job would only fail.
+    if (r.status === "needs_entry" || !(r.extraction ?? {}).invoice) throw new Conflict(`${id} has not been keyed in yet; enter it first`);
     const version = r.version;
     const out = this.transition(id, "matching", actor, "invoice.rematch", { reason }, { hold_reason: null });
     for (const a of this.db.approvals) if (a.invoice_id === id && a.status === "pending") a.status = "cancelled";

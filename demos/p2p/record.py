@@ -332,6 +332,7 @@ def decisions() -> None:
 
     # Another scan, keyed with a total that doesn't add up
     scan = first("SELECT id FROM invoices WHERE status = 'needs_entry' ORDER BY id LIMIT 1")
+    call("mdiaz", "POST", f"/api/invoices/{scan}/rematch")  # refused: nothing keyed in to match
     truth2 = next(i for i in json.loads((REPO / "data/world/invoices.json").read_text()) if i["invoice_id"] == scan)
     act(
         "mdiaz",
