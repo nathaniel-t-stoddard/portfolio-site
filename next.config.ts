@@ -27,6 +27,26 @@ const nextConfig: NextConfig = {
         ],
       },
       {
+        // The procure-to-pay demo shows each invoice's PDF in a frame on its own pages.
+        source: "/procure-to-pay/demo/pdf/:file*",
+        headers: [
+          {
+            key: "Content-Security-Policy",
+            value: "frame-ancestors 'self'; object-src 'none'",
+          },
+          { key: "X-Frame-Options", value: "SAMEORIGIN" },
+        ],
+      },
+      {
+        source: "/procure-to-pay/_next/static/:file*",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=31536000, immutable",
+          },
+        ],
+      },
+      {
         source: "/aml-investigations/_next/static/:file*",
         headers: [
           {
@@ -116,6 +136,19 @@ const nextConfig: NextConfig = {
       {
         source: "/aml-investigations/:path+",
         destination: "/aml-investigations/:path+.html",
+      },
+      // The procure-to-pay demo likewise (scripts/p2p.mjs), with one page for every invoice.
+      {
+        source: "/procure-to-pay",
+        destination: "/procure-to-pay/index.html",
+      },
+      {
+        source: "/procure-to-pay/invoices/:id",
+        destination: "/procure-to-pay/invoices/_.html",
+      },
+      {
+        source: "/procure-to-pay/:path+",
+        destination: "/procure-to-pay/:path+.html",
       },
       {
         source: "/rollcall/api",

@@ -341,6 +341,11 @@ export const projects: Project[] = [
   },
   {
     slug: "agentic-procure-to-pay",
+    demo: {
+      href: "/procure-to-pay",
+      label: "Open the demo",
+      note: "The project’s own web app, with its API and workflow worker ported to run in your browser on the seeded invoices. Hold a bank change for two approvers, catch a duplicate scan, verify the audit chain.",
+    },
     title: "Agentic procure-to-pay",
     summary:
       "Accounts payable automation that reads vendor invoices, matches them to purchase orders and receipts, and pays the clean ones untouched. An exception agent investigates the rest with read-only tools; a person always decides.",
