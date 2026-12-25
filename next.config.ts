@@ -47,6 +47,15 @@ const nextConfig: NextConfig = {
         ],
       },
       {
+        source: "/predictive-maintenance/_next/static/:file*",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=31536000, immutable",
+          },
+        ],
+      },
+      {
         source: "/aml-investigations/_next/static/:file*",
         headers: [
           {
@@ -82,6 +91,16 @@ const nextConfig: NextConfig = {
             value: "public, max-age=31536000, immutable",
           },
         ],
+      },
+    ];
+  },
+  async redirects() {
+    return [
+      // The predictive-maintenance app's home page only redirects to its fleet page.
+      {
+        source: "/predictive-maintenance",
+        destination: "/predictive-maintenance/fleet",
+        permanent: false,
       },
     ];
   },
@@ -149,6 +168,15 @@ const nextConfig: NextConfig = {
       {
         source: "/procure-to-pay/:path+",
         destination: "/procure-to-pay/:path+.html",
+      },
+      // The predictive-maintenance demo likewise (scripts/mlops.mjs), with one page for every engine.
+      {
+        source: "/predictive-maintenance/engines/:id",
+        destination: "/predictive-maintenance/engines/_.html",
+      },
+      {
+        source: "/predictive-maintenance/:path+",
+        destination: "/predictive-maintenance/:path+.html",
       },
       {
         source: "/rollcall/api",

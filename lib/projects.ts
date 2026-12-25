@@ -610,6 +610,11 @@ export const projects: Project[] = [
   },
   {
     slug: "mlops-predictive-maintenance",
+    demo: {
+      href: "/predictive-maintenance/fleet",
+      label: "Open the demo",
+      note: "The project’s own web app, with its API, both models and the drift monitor ported to run in your browser on the seeded fleet. Stream telemetry, inject a sensor fault or unseen flight conditions, and watch the monitor respond.",
+    },
     title: "Predictive maintenance MLOps",
     summary:
       "A complete model lifecycle around one prediction: how many more flights can a turbofan engine make before a shop visit. Champion and shadow challenger score every cycle, a monitor watches for drift, and nothing is promoted without passing a gate.",
