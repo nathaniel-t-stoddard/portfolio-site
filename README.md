@@ -172,6 +172,40 @@ To refresh it:
 2. From the project checkout: `uv run --frozen python ../portfolio-site/demos/p2p/record.py http://localhost:8104`.
 3. `pnpm install` in the project's `frontend/`, then here: `node scripts/p2p.mjs ../agentic-procure-to-pay`.
 
+## Predictive maintenance demo
+
+/predictive-maintenance is the predictive-maintenance project's own web app, built the same way.
+`demos/mlops/overlay/lib/emulator/api.ts` ports the API routes, the fleet service (ingest, scoring
+by the champion and the shadow challenger, low-life alerts, the fleet, engine and shadow views),
+the drift job and the hash-chained audit log over in-memory tables. `models.ts` ports the
+preprocessing and features, reads the LightGBM model text and walks its trees (with TreeSHAP for
+the "why this estimate" bars), and runs the CNN from the weights in its ONNX file. `drift.ts`
+ports PSI and SciPy's two-sample KS test with its exact p-value. `feed.ts` ports the telemetry
+simulator and its three scenarios. `core.ts` copies the NumPy, Python and Postgres behaviour the
+answers depend on: pairwise summation, rounding, jsonb text and SHA-256. The demo bar drives the
+feed and runs the drift monitor every 20 ticks, as the separate processes do on the server.
+Promotion answers as the registry does (the challenger failed its gate); retraining requests are
+queued but never run.
+
+`demos/mlops/record.py` records the seeded data, the model files, the simulator's data and real
+traffic, including the project's own simulator streaming each scenario through the API with drift
+checks in between. `demos/mlops/parity.mjs` replays it and regenerates every simulator batch with
+`feed.ts`. Features, LightGBM scores, SHAP values, drift statistics and p-values match the server
+exactly; values from the CNN, which runs in float32 on the server, agree to a thousandth of a cycle.
+`scripts/mlops.mjs` runs that check before building.
+
+The demo ships readings from NASA's C-MAPSS turbofan simulations (`demos/mlops/fixtures` and
+`public/predictive-maintenance/demo`).
+
+To refresh it:
+
+1. In the project checkout: `make data-public`, `make train`, start Postgres
+   (`docker compose -p pdm up -d db`), `make migrate`, `make seed`, then the API on port 8105 with
+   `RATE_LIMIT_PER_MINUTE=1000000`. Run no simulator, drift monitor or retraining worker.
+2. From the project checkout: `uv run --frozen python ../portfolio-site/demos/mlops/record.py http://localhost:8105`.
+   The recording changes the data: reset and seed again to record twice.
+3. `pnpm install` in the project's `frontend/`, then here: `node scripts/mlops.mjs ../mlops-predictive-maintenance`.
+
 ## Release checks
 
 Run `pnpm check:release` without ROLLCALL_LOCAL in a clean build folder.
