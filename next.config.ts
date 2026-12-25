@@ -27,6 +27,15 @@ const nextConfig: NextConfig = {
         ],
       },
       {
+        source: "/aml-investigations/_next/static/:file*",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=31536000, immutable",
+          },
+        ],
+      },
+      {
         source: "/fleet-readiness/_next/static/:file*",
         headers: [
           {
@@ -89,6 +98,24 @@ const nextConfig: NextConfig = {
       {
         source: "/fleet-readiness/:path+",
         destination: "/fleet-readiness/:path+.html",
+      },
+      // The AML demo likewise (scripts/aml.mjs). It has one page per dynamic route, built for
+      // the id "_", which reads the case or customer from the address.
+      {
+        source: "/aml-investigations",
+        destination: "/aml-investigations/index.html",
+      },
+      {
+        source: "/aml-investigations/cases/:id",
+        destination: "/aml-investigations/cases/_.html",
+      },
+      {
+        source: "/aml-investigations/entities/:id",
+        destination: "/aml-investigations/entities/_.html",
+      },
+      {
+        source: "/aml-investigations/:path+",
+        destination: "/aml-investigations/:path+.html",
       },
       {
         source: "/rollcall/api",

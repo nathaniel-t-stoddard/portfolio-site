@@ -471,6 +471,11 @@ export const projects: Project[] = [
   },
   {
     slug: "foundry-aml-investigations",
+    demo: {
+      href: "/aml-investigations",
+      label: "Open the demo",
+      note: "The project’s own web app, with its API ported to run in your browser on the seeded data. Escalate alerts, check a SAR narrative, file it with a second persona.",
+    },
     title: "AML investigations",
     summary:
       "An Ontology-driven anti-money-laundering workbench: resolves customer records from four systems into one customer, ranks alerts so investigators reach likely SARs first, and drafts SAR narratives from cited evidence.",
