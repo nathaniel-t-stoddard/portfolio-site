@@ -144,6 +144,34 @@ To refresh it:
    It reseeds the database before and after recording.
 3. `pnpm install` in the platform's `frontend/`, then here: `node scripts/aml.mjs ../foundry-aml-investigations`.
 
+## Procure-to-pay demo
+
+/procure-to-pay is the procure-to-pay project's own web app, built the same way. Here the port
+covers a service and its worker rather than an emulator: `demos/p2p/overlay/lib/emulator/api.ts`
+holds the API routes, the workflow service (state transitions, approval chains and separation of
+duties, idempotency keys, the hash-chained audit log), the worker's steps and the mock ERP, over
+in-memory copies of the Postgres tables. `domain.ts` ports the policy, request validation, the
+three-way match engine, the guard and the agent's deterministic playbook with its tools. `core.ts`
+copies the Python and Postgres behaviour the responses depend on: decimal arithmetic, rounding,
+fuzzy matching, jsonb text and SHA-256. After each request that writes, the worker runs every
+queued job and relays the outbox, the way a worker that keeps up would. Invoice PDFs are served
+as static files under `public/procure-to-pay/demo/pdf`, which `next.config.ts` lets the app frame.
+Uploads are turned off. The demo build also patches three things in the app: the page is at least
+one screen tall and the persona menu has a fixed width (both prevent layout shift), and the
+breadcrumb link is underlined.
+
+`demos/p2p/record.py` records real traffic, about 670 requests covering every resolution, approval
+kind and refusal. `demos/p2p/parity.mjs` replays it and also recomputes the seeded audit log's
+hash chain. `scripts/p2p.mjs` runs that check before building.
+
+To refresh it:
+
+1. Start the project's stack on a fresh database: Postgres, `alembic upgrade head`, `mock-erp`,
+   `p2p-seed`, `p2p-worker`, and the API on port 8104 with `ENVIRONMENT=local CHAOS_FAILURE_RATE=0
+   SMTP_HOST= RATE_LIMIT_PER_MINUTE=1000000`. Wait for the job queue to drain.
+2. From the project checkout: `uv run --frozen python ../portfolio-site/demos/p2p/record.py http://localhost:8104`.
+3. `pnpm install` in the project's `frontend/`, then here: `node scripts/p2p.mjs ../agentic-procure-to-pay`.
+
 ## Release checks
 
 Run `pnpm check:release` without ROLLCALL_LOCAL in a clean build folder.
