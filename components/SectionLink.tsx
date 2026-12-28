@@ -1,13 +1,14 @@
 "use client";
 import { type MouseEvent, type ReactNode, useEffect } from "react";
 
-// The home page's sections each have a real URL (/work, /about, /experience) instead of a #fragment.
+// The home page's sections each have a real URL (/work, /about, /experience, /contact) instead of a #fragment.
 // Each path is also its own route (app/work/page.tsx, ...), so a shared or reloaded link lands on the section.
 export const sections = {
   home: "/",
   work: "/work",
   about: "/about",
   experience: "/experience",
+  contact: "/contact",
 } as const;
 export type Section = keyof typeof sections;
 

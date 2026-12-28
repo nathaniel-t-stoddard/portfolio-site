@@ -1,5 +1,6 @@
-import { site } from "@/lib/site";
-import { Github } from "./Github";
+import { navLinks } from "@/lib/nav";
+import { resumeRequest, site } from "@/lib/site";
+import { BrandLink } from "./Github";
 import { MobileMenu } from "./MobileMenu";
 import type { Entry } from "./SearchDialog";
 import { SearchDialog } from "./SearchDialog";
@@ -7,43 +8,43 @@ import { SectionLink } from "./SectionLink";
 import { ThemeToggle } from "./ThemeToggle";
 
 /**
- * The home page's sticky header: monogram and name, numbered section links, then search,
- * theme and GitHub. Server-rendered; search, theme and the mobile menu hydrate.
+ * The sticky header: monogram and name, section links, then search, profiles, theme and the
+ * résumé request. Server-rendered; search, theme and the mobile menu hydrate.
  */
 export function Header({ entries }: { entries: Entry[] }) {
   return (
     <header className="topnav">
-      <SectionLink to="home" className="wordmark">
-        <svg
-          className="monogram"
-          viewBox="0 0 28 20"
-          width="28"
-          height="20"
-          aria-hidden="true"
+      <div className="topnav-inner">
+        <SectionLink
+          to="home"
+          className="wordmark"
+          aria-label={`${site.name}, home`}
         >
-          <text x="0" y="16">
+          <span className="monogram" aria-hidden="true">
             NS
-          </text>
-        </svg>
-        <span className="wordmark-name">Nathaniel Stoddard</span>
-        <span className="wordmark-role">{site.role}</span>
-      </SectionLink>
-      <nav aria-label="Sections" className="sections">
-        <SectionLink to="work">
-          <span aria-hidden="true">01</span> Work
+          </span>
+          <span className="wordmark-name">{site.name}</span>
         </SectionLink>
-        <SectionLink to="about">
-          <span aria-hidden="true">02</span> About
-        </SectionLink>
-        <SectionLink to="experience">
-          <span aria-hidden="true">03</span> Experience
-        </SectionLink>
-      </nav>
-      <div className="tools">
-        <SearchDialog entries={entries} />
-        <ThemeToggle className="desktop-only" />
-        <Github />
-        <MobileMenu />
+        <nav aria-label="Sections" className="sections">
+          {navLinks.map((l) => (
+            <SectionLink key={l.to} to={l.to}>
+              {l.label}
+            </SectionLink>
+          ))}
+        </nav>
+        <div className="tools">
+          <SearchDialog entries={entries} />
+          <BrandLink kind="github" className="desktop-only" />
+          <BrandLink kind="linkedin" className="desktop-only" />
+          <ThemeToggle className="desktop-only" />
+          <a
+            className="btn btn-primary btn-sm desktop-only"
+            href={site.resume || resumeRequest}
+          >
+            {site.resume ? "Download résumé" : "Request résumé"}
+          </a>
+          <MobileMenu />
+        </div>
       </div>
     </header>
   );

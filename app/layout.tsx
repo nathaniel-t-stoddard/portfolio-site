@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
-import { Backdrop } from "@/components/Backdrop";
 import { Footer } from "@/components/Contact";
 import { Header } from "@/components/Header";
-import { searchEntries } from "@/lib/apps";
+import { searchEntries } from "@/lib/search";
 import { site } from "@/lib/site";
 import "./globals.css";
+import "./site.css";
 
 // Geist for prose, Geist Mono for labels, numbers and code. Both are variable fonts: one file each.
 const geist = Geist({
@@ -26,20 +26,32 @@ export const metadata: Metadata = {
     template: `%s, ${site.name}`,
   },
   description:
-    "Explore RollCall, ChainReact, OKrunit and five case studies covering Palantir Foundry ontology apps, secure RAG, an agentic AP workflow and an MLOps lifecycle.",
+    "Senior Data Scientist and Applied AI Engineer. Enterprise data platforms, Palantir Foundry, AI-powered applications and automation, with working demos, source code and measured results.",
   openGraph: { type: "website", siteName: site.name },
   twitter: { card: "summary_large_image" },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${geist.variable} ${geistMono.variable}`}>
+    <html
+      lang="en"
+      className={`${geist.variable} ${geistMono.variable}`}
+      suppressHydrationWarning
+    >
+      <head>
+        {/* Apply a saved light theme before first paint, so there is no flash of the dark one. */}
+        <script
+          // biome-ignore lint/security/noDangerouslySetInnerHtml: a fixed, two-line script with no input.
+          dangerouslySetInnerHTML={{
+            __html: `try{if(localStorage.getItem("theme")==="light")document.documentElement.dataset.theme="light"}catch(e){}`,
+          }}
+        />
+      </head>
       <body className="font-sans antialiased">
         <a href="#main" className="skip-link">
           Skip to content
         </a>
         <div className="portfolio site">
-          <Backdrop />
           <Header entries={searchEntries} />
           <main id="main" tabIndex={-1}>
             {children}
