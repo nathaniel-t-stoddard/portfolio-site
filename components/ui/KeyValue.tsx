@@ -17,10 +17,7 @@ export function KeyValue({
     <dl className={`ui-kv ui-kv-${variant}`}>
       {pairs.map((p) => (
         <div key={p.key}>
-          <dt>
-            <span aria-hidden="true">&gt; </span>
-            {p.key}
-          </dt>
+          <dt>{p.key}</dt>
           <dd>{p.value}</dd>
         </div>
       ))}

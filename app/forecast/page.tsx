@@ -59,9 +59,7 @@ export default function Forecast() {
             <span aria-hidden="true">← </span>All work
           </Link>
           <span aria-hidden="true">/</span>
-          <span>
-            <span aria-hidden="true">{"// "}</span>Live model
-          </span>
+          <span>Live model</span>
         </p>
         <h1>Citi Bike availability, forecast live</h1>
         <p className="study-lead">
@@ -199,9 +197,7 @@ export default function Forecast() {
 
         <aside className="study-rail" aria-label="Repository">
           <Panel>
-            <p className="key-label">
-              <span aria-hidden="true">&gt; </span>Repository
-            </p>
+            <p className="key-label">Repository</p>
             <ul className="rail-links">
               {links.map(([label, href]) => (
                 <li key={label}>
@@ -213,9 +209,7 @@ export default function Forecast() {
                 </li>
               ))}
             </ul>
-            <p className="key-label">
-              <span aria-hidden="true">&gt; </span>Data
-            </p>
+            <p className="key-label">Data</p>
             <p className="rail-note">
               Citi Bike System Data and the GBFS station feed, used under Citi
               Bike’s data license agreement.
