@@ -50,7 +50,7 @@ const stages = [
   "Resolve",
   "Objects",
   "Propose",
-  "Approve",
+  "Decide",
   "Act",
   "Audit",
 ] as const;
@@ -249,8 +249,8 @@ export function OpsDemo() {
         })}
       </ol>
 
-      <div className="ops-body" aria-live="polite">
-        <p className="ops-stage">
+      <div className="ops-body">
+        <p className="ops-stage" aria-live="polite">
           <span className="sr-only">Stage {stage} of 10: </span>
           {stages[stage - 1]}
         </p>

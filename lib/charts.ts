@@ -41,7 +41,7 @@ export const charts: Record<string, Chart[]> = {
         { label: "90th percentile", value: 9.1, display: "+9.1%" },
         { label: "Best single run", value: 28.9, display: "+28.9%" },
       ],
-      note: "The mean is the headline. The MILP is exact, so it is never worse than greedy; it is strictly better in 23% of runs and ties in the rest. The +28.9% is a single run, shown only for range.",
+      note: "The mean is the headline. The MILP is exact, so it is never worse than greedy; it is strictly better in 23% of runs and ties in the rest, so the median gain is 0%. The +28.9% is a single run, shown only for range.",
     },
   ],
   "secure-rag-platform": [

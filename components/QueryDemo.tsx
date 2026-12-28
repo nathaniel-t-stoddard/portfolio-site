@@ -26,12 +26,24 @@ const modes: [Mode, string][] = [
 const borough = (b: string) =>
   b === "STATEN IS" ? "Staten Island" : b.charAt(0) + b.slice(1).toLowerCase();
 
-async function query(source: Source) {
-  const start = performance.now();
-  const response = await fetch(`/rollcall/api?source=${source}`, {
+async function get(source: Source) {
+  const url = `/rollcall/api?source=${source}`;
+  const init = {
     cache: "no-store",
     signal: AbortSignal.timeout(20000),
-  });
+  } as const;
+  try {
+    const first = await fetch(url, init);
+    if (first.ok) return first;
+  } catch {}
+  // One retry after a short pause: a cold gateway sometimes refuses the first connection.
+  await new Promise((r) => setTimeout(r, 800));
+  return fetch(url, { cache: "no-store", signal: AbortSignal.timeout(20000) });
+}
+
+async function query(source: Source) {
+  const start = performance.now();
+  const response = await get(source);
   if (!response.ok) throw Error();
   const { rows } = (await response.json()) as { rows: School[] };
   if (!Array.isArray(rows)) throw Error();

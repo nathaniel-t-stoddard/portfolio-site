@@ -109,7 +109,7 @@ export const projects: Project[] = [
           "mean mission-weighted gain over greedy across 300 scarce-stock simulations (best run +28.9%)",
       },
       {
-        value: "2.9–9.7 ms",
+        value: "2.9–9.4 ms",
         label: "p95 for Ontology search, aggregate, links and rollup Functions",
       },
     ],
@@ -122,11 +122,11 @@ export const projects: Project[] = [
       {
         measure: "Ontology API p95",
         result:
-          "2.9–9.7 ms (search, aggregate, get, link traversal, rollup Function)",
+          "2.9–9.4 ms (search, filter, aggregate, get, link traversal, rollup Function)",
       },
       {
         measure: "Transfer optimizer p95, seeded world",
-        result: "29 ms through the API",
+        result: "27.8 ms (recommendPartTransfers Function, MILP)",
       },
       {
         measure: "Optimizer vs greedy, seeded world",
@@ -140,7 +140,7 @@ export const projects: Project[] = [
       {
         measure: "Tests",
         result:
-          "135 Python (85% coverage), 13 web unit, 19 Functions, 6 Playwright end to end",
+          "135 Python (85% line coverage of core modules), 13 web unit, 19 Functions, 6 Playwright end to end",
       },
       {
         measure: "Images",
@@ -261,7 +261,8 @@ export const projects: Project[] = [
       },
       {
         measure: "Retrieval latency",
-        result: "p50 288 ms, p95 376 ms (cross-encoder 274 ms of it)",
+        result:
+          "p50 288 ms, p95 376 ms in the warm stage-timing run (cross-encoder 274 ms of it); p95 1.59 s in the full eval run",
       },
       {
         measure: "Chat API end to end (replay)",
@@ -279,7 +280,7 @@ export const projects: Project[] = [
       {
         measure: "Tests",
         result:
-          "106 Python (83% coverage), 7 web unit, 6 Playwright end to end, Helm test on kind",
+          "106 Python (83% line coverage of core modules), 7 web unit, 6 Playwright end to end, Helm test on kind",
       },
     ],
     measuredBy: "make eval && make bench",
@@ -306,7 +307,7 @@ export const projects: Project[] = [
         file: "compare.png",
         alt: "The same question answered for three personas with different clearances",
         caption:
-          "One question, three personas. Only the reader on the incident's need-to-know list gets the root cause.",
+          "One question, three of the personas. Only the reader on the incident's need-to-know list gets the root cause.",
       },
       {
         file: "ask.png",
@@ -677,7 +678,7 @@ export const projects: Project[] = [
       {
         measure: "Tests",
         result:
-          "34 Python (83% coverage), 5 web unit, 5 Playwright end to end; 8/8 eval gates",
+          "34 Python (83% line coverage), 5 web unit, 5 Playwright end to end; 8/8 eval gates",
       },
     ],
     measuredBy: "make eval && make bench",

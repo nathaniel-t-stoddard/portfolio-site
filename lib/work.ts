@@ -79,7 +79,7 @@ export const work: Work[] = [
     outcome: {
       value: "38 vs 36",
       label:
-        "assets restored at 48 hours, optimizer vs one-at-a-time greedy, seeded scenario",
+        "assets restored at 48 hours, optimizer vs greedy in the seeded scenario; they tie at 24 and 72 hours",
     },
     secondary: {
       value: "+2.4%",
@@ -167,7 +167,7 @@ export const work: Work[] = [
     secondary: {
       value: "Live API",
       label:
-        "one school query run against NYC Open Data, Supabase and Neon from the browser",
+        "one school query run against NYC Open Data and Neon through the deployed gateway",
     },
     image: {
       src: "/work/rollcall/01-overview.png",
@@ -183,7 +183,8 @@ export const work: Work[] = [
     slug: "foundry-aml-investigations",
     name: "AML Investigations",
     tier: "engineering",
-    subtitle: "Entity resolution, alert triage and cited SAR drafting",
+    subtitle:
+      "Entity resolution, alert triage and SAR drafts checked for citations",
     summary:
       "An anti-money-laundering workbench on a Foundry-style ontology. It resolves customers across four systems, ranks alerts so investigators reach likely SARs first, and drafts SAR narratives that must cite their evidence.",
     problem: p("foundry-aml-investigations").problem,
@@ -311,13 +312,14 @@ export const work: Work[] = [
     role: "Designed and built it end to end: data preparation, models, scheduled job, scoreboard and the page on this site.",
     tech: ["Python", "LightGBM", "GBFS feed", "GitHub Actions", "TypeScript"],
     outcome: {
-      value: "8.8%",
+      value: "Every 5 min",
       label:
-        "lower error than no-change at 60 minutes, busy stations, offline holdout",
+        "scored live against a no-change baseline, with losses shown as plainly as wins",
     },
     secondary: {
-      value: "Every 5 min",
-      label: "live scoring against real outcomes, shown on the page",
+      value: "8.8%",
+      label:
+        "lower 60-minute error than no-change offline, busy stations, no truck rebalancing",
     },
     image: {
       src: "/work/citibike-forecast/forecast.png",
