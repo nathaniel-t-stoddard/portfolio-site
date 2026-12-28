@@ -1945,3 +1945,29 @@ fieldset.onto-types {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+.career-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px 22px;
+  margin: 14px 0 0;
+  padding: 0 4px;
+  font-size: 14px;
+}
+.portfolio .career-strip {
+  color: var(--ink-2);
+  line-height: 1.5;
+}
+.career-strip strong {
+  color: var(--ink);
+  font-weight: 500;
+}
+.career-dates {
+  color: var(--ink-3);
+  font: 12.5px var(--font-mono);
+}
+.career-strip a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}

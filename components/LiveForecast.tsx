@@ -58,9 +58,11 @@ export function LiveForecast() {
             A model scored in public, every five minutes
           </h2>
           <p className="section-lead">
-            Real Citi Bike data, not a simulation. The offline holdout and the
-            live scoreboard are reported separately, including the days the
-            model loses to the baseline.
+            Real Citi Bike data, not a simulation. The offline test covers busy
+            stations by day and leaves out the trucks that rebalance bikes; the
+            live score covers every station with rebalancing included, so it is
+            harder and the model can trail the no-change baseline there. Both
+            are shown.
           </p>
         </div>
         <Link className="btn btn-secondary btn-sm" href="/forecast">

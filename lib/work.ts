@@ -408,7 +408,7 @@ export const focuses: Record<
 > = {
   foundry: {
     label: "Palantir Foundry",
-    lead: "Ontology design, Foundry-style pipelines and the operational apps built on them, as I build them at work.",
+    lead: "Ontology design, Foundry-style pipelines and the operational apps built on them, the patterns I use at work, rebuilt here on synthetic data.",
     lead3: [
       "foundry-fleet-readiness",
       "foundry-aml-investigations",
