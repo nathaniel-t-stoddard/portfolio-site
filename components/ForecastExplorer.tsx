@@ -264,7 +264,11 @@ function Scoreboard({ summary }: { summary: Summary }) {
       <p className="fx-lead">
         Every forecast is checked against the count Citi Bike reports at its
         target time. The baseline is “no change”: the count when the forecast
-        was made. Errors are average bikes off.
+        was made. Errors are average bikes off. Unlike the offline test (busy
+        stations by day), this covers every station and includes the trucks that
+        rebalance bikes, which the training data never saw, so the model can
+        lose here. The planned fix is retraining on the live snapshots once two
+        weeks are collected.
       </p>
       {any ? (
         <div className="study-table">

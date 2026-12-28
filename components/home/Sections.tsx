@@ -84,7 +84,7 @@ export async function Impact() {
         "an Air Force data integration team of engineers and data scientists",
     },
     {
-      value: "9 systems",
+      value: "9 projects",
       label:
         "designed and built end to end, each with a demo or live product you can open",
     },
@@ -99,6 +99,23 @@ export async function Impact() {
           </li>
         ))}
       </ul>
+      <p className="career-strip">
+        <span className="key-label">Career</span>
+        {experience.map((e) => (
+          <span key={e.dates}>
+            <strong>{e.title}</strong>,{" "}
+            {e.company.replace(
+              "General Dynamics Information Technology (GDIT)",
+              "GDIT",
+            )}
+            {e.company === "U.S. Air Force"
+              ? ` (${e.location.replace(", VA", "")})`
+              : ""}{" "}
+            <span className="career-dates">{e.dates.replace(" – ", "–")}</span>
+          </span>
+        ))}
+        <SectionLink to="experience">Full history</SectionLink>
+      </p>
     </section>
   );
 }
@@ -120,7 +137,7 @@ export function WorkSection({ focus }: { focus?: Focus }) {
         kicker="Selected work"
         title={
           focus
-            ? `Leading with ${focuses[focus].label.toLowerCase()}`
+            ? `Leading with ${focuses[focus].label.replace(/^\w/, (c) => c.toLowerCase()).replace(/\bai\b/, "AI")}`
             : "Flagship projects"
         }
         lead="Personal projects built end to end on synthetic or public data, each with a working demo, the source code and measured results. They are not employer work."
@@ -245,7 +262,10 @@ const expertise = [
         label: "RollCall, React workspace over FastAPI",
         href: "/work/rollcall",
       },
-      { label: "A web app for each of the five case studies", href: "/work" },
+      {
+        label: "A working web app for every engineering case study",
+        href: "/work",
+      },
     ],
   },
   {
@@ -376,8 +396,8 @@ export function ContactSection() {
           <p className="kicker">Contact</p>
           <h2 id="contact-title">Let's talk about what you're building</h2>
           <p className="section-lead">
-            {site.availability} in data engineering, applied AI and full-stack
-            development.
+            {site.availability} in data science, applied AI and data
+            engineering.
           </p>
           <div className="hero-actions">
             <a className="btn btn-primary" href={`mailto:${site.email}`}>
@@ -395,7 +415,10 @@ export function ContactSection() {
           <div>
             <dt>Email</dt>
             <dd>
-              <a href={`mailto:${site.email}`}>{site.email}</a>
+              <a href={`mailto:${site.email}`}>
+                {site.email.split("@")[0]}
+                <wbr />@{site.email.split("@")[1]}
+              </a>
             </dd>
           </div>
           <div>
