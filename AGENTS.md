@@ -20,7 +20,7 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 
 The portfolio site for Nathaniel Stoddard. Read README.md (map) and DESIGN.md (visual rules) first.
 
-- Every figure must come from a project's committed reports; edit `lib/projects.ts`, never invent numbers.
+- Every figure must come from a project's committed reports; edit `lib/work.ts` (registry) or `lib/projects.ts` (case-study detail), never invent numbers.
 - `lib/site.ts` holds personal links; leave unknown fields empty (they are hidden), don't fill placeholders.
 - Case studies are prerendered whole (`instant = false` in `app/work/[slug]/page.tsx`); keep pages static.
 - Verify with `pnpm lint`, `pnpm exec tsc --noEmit`, `pnpm build`; Lighthouse scored 97-100 on every
