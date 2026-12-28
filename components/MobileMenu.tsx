@@ -1,5 +1,7 @@
 "use client";
 import { useRef } from "react";
+import { navLinks } from "@/lib/nav";
+import { resumeRequest, site } from "@/lib/site";
 import { Icon } from "./Icon";
 import { SectionLink } from "./SectionLink";
 import { ThemeToggle } from "./ThemeToggle";
@@ -36,16 +38,25 @@ export function MobileMenu() {
           <IconButton label="Close menu" icon={close} onClick={hide} />
         </div>
         <nav aria-label="Sections">
-          <SectionLink to="work">
-            <span aria-hidden="true">01</span> Work
-          </SectionLink>
-          <SectionLink to="about">
-            <span aria-hidden="true">02</span> About
-          </SectionLink>
-          <SectionLink to="experience">
-            <span aria-hidden="true">03</span> Experience
-          </SectionLink>
+          {navLinks.map((l) => (
+            <SectionLink key={l.to} to={l.to}>
+              {l.label}
+            </SectionLink>
+          ))}
         </nav>
+        <ul className="sheet-links">
+          <li>
+            <a href={site.github}>GitHub</a>
+          </li>
+          <li>
+            <a href={site.linkedin}>LinkedIn</a>
+          </li>
+          <li>
+            <a href={site.resume || resumeRequest}>
+              {site.resume ? "Download résumé" : "Request résumé"}
+            </a>
+          </li>
+        </ul>
         <div className="sheet-tools">
           <button
             type="button"

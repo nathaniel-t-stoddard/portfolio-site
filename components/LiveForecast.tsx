@@ -10,7 +10,7 @@ import {
   nyTime,
   type Summary,
 } from "@/lib/forecast";
-import { Figure, Panel, SectionHead } from "./ui";
+import { Figure, Panel } from "./ui";
 
 type State =
   | { kind: "idle" }
@@ -51,16 +51,25 @@ export function LiveForecast() {
 
   return (
     <section ref={ref} className="forecast" aria-labelledby="forecast-title">
-      <SectionHead
-        id="forecast-title"
-        label="Live model"
-        link={{ href: "/forecast", label: "Open the forecast" }}
-      />
+      <header className="section-head section-head-row">
+        <div>
+          <p className="kicker">Live machine learning</p>
+          <h2 id="forecast-title">
+            A model scored in public, every five minutes
+          </h2>
+          <p className="section-lead">
+            Real Citi Bike data, not a simulation. The offline holdout and the
+            live scoreboard are reported separately, including the days the
+            model loses to the baseline.
+          </p>
+        </div>
+        <Link className="btn btn-secondary btn-sm" href="/forecast">
+          Open the live forecast
+        </Link>
+      </header>
       <Panel variant="split" className="forecast-panel">
         <div className="forecast-intro">
-          <p className="key-label">
-            <span aria-hidden="true">&gt; </span>Citi Bike, New York
-          </p>
+          <p className="key-label">Citi Bike, New York</p>
           <h3>
             Bikes at every station, 30 and 60 minutes ahead, scored against what
             happened.
@@ -79,9 +88,7 @@ export function LiveForecast() {
           )}
         </div>
         <div>
-          <p className="key-label">
-            <span aria-hidden="true">&gt; </span>Biggest moves in the next hour
-          </p>
+          <p className="key-label">Biggest moves in the next hour</p>
           {state.kind === "ready" ? (
             <ul className="movers">
               {state.data.featured.map((s) => (
@@ -101,14 +108,35 @@ export function LiveForecast() {
   );
 }
 
+/** How old the feed is, so a stalled job reads as stale instead of current. */
+export function Freshness({ at, ranAt }: { at: string; ranAt?: string }) {
+  const minutes = Math.max(
+    0,
+    Math.round((Date.now() - Date.parse(at)) / 60_000),
+  );
+  const fresh = minutes <= 15;
+  return (
+    <p className={`freshness ${fresh ? "is-fresh" : "is-stale"}`}>
+      <span className="dot" aria-hidden="true" />
+      {fresh ? "Live" : "Stale"}: station feed read{" "}
+      {minutes < 1 ? "under a minute" : `${minutes} min`} ago
+      {ranAt && <> · last successful run {nyTime(ranAt)} New York time</>}
+      {!fresh && <> · the scheduled job may be delayed</>}
+    </p>
+  );
+}
+
 function Scores({ data }: { data: Summary }) {
   const s = data.score.day["60"];
   const updated = (
-    <p className="forecast-meta">
-      Updated {nyTime(data.feed_at)} New York time ·{" "}
-      {data.stations.toLocaleString("en-US")} stations ·{" "}
-      <Link href="/forecast">method and full scoreboard</Link>
-    </p>
+    <>
+      <Freshness at={data.feed_at} ranAt={data.updated_at} />
+      <p className="forecast-meta">
+        {data.stations.toLocaleString("en-US")} stations · offline holdout: 8.8%
+        lower error than no change at 60 minutes, busy stations ·{" "}
+        <Link href="/forecast">method and full scoreboard</Link>
+      </p>
+    </>
   );
   if (!s) {
     return (
@@ -128,7 +156,7 @@ function Scores({ data }: { data: Summary }) {
       <div className="forecast-figures">
         <Figure
           value={`${s.model.toFixed(2)} bikes`}
-          label={`average 60-minute error, last 24 h (no change: ${s.no_change.toFixed(2)})`}
+          label={`live average 60-minute error, last 24 h (no change: ${s.no_change.toFixed(2)})`}
         />
         <Figure
           value={`${Math.abs(g).toFixed(1)}% ${g >= 0 ? "better" : "worse"}`}

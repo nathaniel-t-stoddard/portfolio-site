@@ -106,85 +106,105 @@ const nextConfig: NextConfig = {
   },
   async rewrites() {
     const local = !process.env.VERCEL && process.env.ROLLCALL_LOCAL === "1";
-    return [
-      ...(local
-        ? [
-            {
-              source: "/rollcall/api",
-              has: [
-                {
-                  type: "query" as const,
-                  key: "source",
-                  value: "(?:config|neon)",
-                },
-              ],
-              destination: "https://rollcall-nts.vercel.app/api",
-            },
-          ]
-        : []),
-      // The demo exports have no icon of their own, so browsers ask for /favicon.ico.
-      { source: "/favicon.ico", destination: "/icon.svg" },
-      { source: "/rollcall", destination: "/rollcall/index.html" },
-      // The Secure RAG demo is a static export (scripts/secure-rag.mjs): one .html per route.
-      // Files (scripts, recordings, RSC payloads) are served before these rewrites apply.
-      { source: "/secure-rag", destination: "/secure-rag/index.html" },
-      { source: "/secure-rag/:path+", destination: "/secure-rag/:path+.html" },
-      // The Fleet demo likewise (scripts/fleet.mjs).
-      {
-        source: "/fleet-readiness",
-        destination: "/fleet-readiness/index.html",
-      },
-      {
-        source: "/fleet-readiness/:path+",
-        destination: "/fleet-readiness/:path+.html",
-      },
-      // The AML demo likewise (scripts/aml.mjs). It has one page per dynamic route, built for
-      // the id "_", which reads the case or customer from the address.
-      {
-        source: "/aml-investigations",
-        destination: "/aml-investigations/index.html",
-      },
-      {
-        source: "/aml-investigations/cases/:id",
-        destination: "/aml-investigations/cases/_.html",
-      },
-      {
-        source: "/aml-investigations/entities/:id",
-        destination: "/aml-investigations/entities/_.html",
-      },
-      {
-        source: "/aml-investigations/:path+",
-        destination: "/aml-investigations/:path+.html",
-      },
-      // The procure-to-pay demo likewise (scripts/p2p.mjs), with one page for every invoice.
-      {
-        source: "/procure-to-pay",
-        destination: "/procure-to-pay/index.html",
-      },
-      {
-        source: "/procure-to-pay/invoices/:id",
-        destination: "/procure-to-pay/invoices/_.html",
-      },
-      {
-        source: "/procure-to-pay/:path+",
-        destination: "/procure-to-pay/:path+.html",
-      },
-      // The predictive-maintenance demo likewise (scripts/mlops.mjs), with one page for every engine.
-      {
-        source: "/predictive-maintenance/engines/:id",
-        destination: "/predictive-maintenance/engines/_.html",
-      },
-      {
-        source: "/predictive-maintenance/:path+",
-        destination: "/predictive-maintenance/:path+.html",
-      },
-      {
-        source: "/rollcall/api",
-        destination: local
-          ? "http://127.0.0.1:8136/api"
-          : "https://rollcall-nts.vercel.app/api",
-      },
-    ];
+    // Personalized views: /?focus=ai serves the prebuilt /focus/ai page and keeps its address.
+    const focus = [
+      "foundry",
+      "ai",
+      "data",
+      "ml",
+      "fullstack",
+      "architecture",
+    ].map((f) => ({
+      source: "/",
+      has: [{ type: "query" as const, key: "focus", value: f }],
+      destination: `/focus/${f}`,
+    }));
+    return {
+      beforeFiles: focus,
+      afterFiles: [
+        ...(local
+          ? [
+              {
+                source: "/rollcall/api",
+                has: [
+                  {
+                    type: "query" as const,
+                    key: "source",
+                    value: "(?:config|neon)",
+                  },
+                ],
+                destination: "https://rollcall-nts.vercel.app/api",
+              },
+            ]
+          : []),
+        // The demo exports have no icon of their own, so browsers ask for /favicon.ico.
+        { source: "/favicon.ico", destination: "/icon.svg" },
+        { source: "/rollcall", destination: "/rollcall/index.html" },
+        // The Secure RAG demo is a static export (scripts/secure-rag.mjs): one .html per route.
+        // Files (scripts, recordings, RSC payloads) are served before these rewrites apply.
+        { source: "/secure-rag", destination: "/secure-rag/index.html" },
+        {
+          source: "/secure-rag/:path+",
+          destination: "/secure-rag/:path+.html",
+        },
+        // The Fleet demo likewise (scripts/fleet.mjs).
+        {
+          source: "/fleet-readiness",
+          destination: "/fleet-readiness/index.html",
+        },
+        {
+          source: "/fleet-readiness/:path+",
+          destination: "/fleet-readiness/:path+.html",
+        },
+        // The AML demo likewise (scripts/aml.mjs). It has one page per dynamic route, built for
+        // the id "_", which reads the case or customer from the address.
+        {
+          source: "/aml-investigations",
+          destination: "/aml-investigations/index.html",
+        },
+        {
+          source: "/aml-investigations/cases/:id",
+          destination: "/aml-investigations/cases/_.html",
+        },
+        {
+          source: "/aml-investigations/entities/:id",
+          destination: "/aml-investigations/entities/_.html",
+        },
+        {
+          source: "/aml-investigations/:path+",
+          destination: "/aml-investigations/:path+.html",
+        },
+        // The procure-to-pay demo likewise (scripts/p2p.mjs), with one page for every invoice.
+        {
+          source: "/procure-to-pay",
+          destination: "/procure-to-pay/index.html",
+        },
+        {
+          source: "/procure-to-pay/invoices/:id",
+          destination: "/procure-to-pay/invoices/_.html",
+        },
+        {
+          source: "/procure-to-pay/:path+",
+          destination: "/procure-to-pay/:path+.html",
+        },
+        // The predictive-maintenance demo likewise (scripts/mlops.mjs), with one page for every engine.
+        {
+          source: "/predictive-maintenance/engines/:id",
+          destination: "/predictive-maintenance/engines/_.html",
+        },
+        {
+          source: "/predictive-maintenance/:path+",
+          destination: "/predictive-maintenance/:path+.html",
+        },
+        {
+          source: "/rollcall/api",
+          destination: local
+            ? "http://127.0.0.1:8136/api"
+            : "https://rollcall-nts.vercel.app/api",
+        },
+      ],
+      fallback: [],
+    };
   },
   cacheComponents: true,
   partialPrefetching: true,

@@ -1,29 +1,32 @@
-import { About, Experience } from "@/components/About";
-import { CaseStudies } from "@/components/CaseStudies";
-import { Contact } from "@/components/Contact";
-import { Intro } from "@/components/Intro";
-import { LiveForecast } from "@/components/LiveForecast";
 import { type Section, SectionRouting } from "@/components/SectionLink";
-import { WorkGrid } from "@/components/WorkGrid";
-import { items } from "@/lib/apps";
+import type { Focus } from "@/lib/work";
+import {
+  AboutSection,
+  ContactSection,
+  ExperienceSection,
+  Expertise,
+  Hero,
+  Impact,
+  WorkSection,
+} from "./home/Sections";
+import { LiveForecast } from "./LiveForecast";
 
 /**
- * The one-page home, rendered at / and at each section's own URL. A server component:
- * static sections ship as HTML; only the console, the work grid and the live model hydrate here.
- * The header and footer come from app/layout.tsx.
+ * The one-page home, rendered at /, at each section's own URL and at each focus view.
+ * A server component: only the pipeline demo, the live model and the header tools hydrate.
  */
-export function Home({ section }: { section?: Section }) {
+export function Home({ section, focus }: { section?: Section; focus?: Focus }) {
   return (
     <div id="home">
       <SectionRouting section={section} />
-      <Intro />
-      <CaseStudies>
-        <WorkGrid items={items} />
-      </CaseStudies>
+      <Hero />
+      <Impact />
+      <WorkSection focus={focus} />
       <LiveForecast />
-      <About />
-      <Experience />
-      <Contact />
+      <Expertise />
+      <ExperienceSection />
+      <AboutSection />
+      <ContactSection />
     </div>
   );
 }

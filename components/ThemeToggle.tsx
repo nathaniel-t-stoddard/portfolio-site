@@ -23,8 +23,14 @@ export function ThemeToggle({ className }: { className?: string }) {
       label={light ? "Dark theme" : "Light theme"}
       icon={light ? moon : sun}
       onClick={() => {
-        if (isLight()) delete document.documentElement.dataset.theme;
+        const next = isLight() ? "dark" : "light";
+        if (next === "dark") delete document.documentElement.dataset.theme;
         else document.documentElement.dataset.theme = "light";
+        try {
+          localStorage.setItem("theme", next);
+        } catch {
+          // Private mode: the choice lasts for this page only.
+        }
       }}
     />
   );
