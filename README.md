@@ -1,7 +1,13 @@
 # Portfolio site
 
-The portfolio of Nathaniel Stoddard: RollCall, ChainReact, OKrunit and five AI and data systems with case studies built from the
-project's own measured results. Next.js 16 (App Router, Cache Components), Tailwind v4, static portfolio and a RollCall API rewrite.
+![Nathaniel Stoddard, Senior Data Scientist and Applied AI Engineer](docs/social-preview.png)
+
+The portfolio of Nathaniel Stoddard, Senior Data Scientist and Applied AI Engineer: three flagship
+projects, four more engineering projects, two products and a live model, each with a working demo or
+product and results copied from the project's own reports. Next.js 16 (App Router, Cache Components),
+Tailwind v4, every page prerendered.
+
+[Live site](https://nathaniel-stoddard.com)
 
 ## Run
 
@@ -10,33 +16,32 @@ pnpm install
 pnpm dev          # http://localhost:3000
 pnpm build        # static prerender of every page
 pnpm lint         # Biome
+pnpm exec tsc --noEmit
 ```
 
 ## Where things live
 
 | Path | What |
 |---|---|
-| `lib/projects.ts` | Every project: summary, flow, decisions, results, caveats, screenshots. Figures are copied from each repo's `docs/benchmarks.md` and `docs/eval/` |
-| `lib/site.ts` | Name, links, contact. Empty fields are hidden, never filled with placeholders |
-| `app/layout.tsx` | Site shell on every page: fonts, skip link, the still grid, `Header` and `Footer` |
-| `app/page.tsx` | The home page (`components/Home.tsx`) |
-| `app/{work,about,experience}/page.tsx` | The same home page opened at a section, so sections have clean URLs instead of `/#work` |
-| `components/SectionLink.tsx` | Section links: smooth scroll, `history.pushState` URL updates, Back/Forward, and upgrading old `/#section` links |
-| `app/opengraph-image.tsx` | Social preview card, generated at build time |
-| `lib/apps.ts` | Everything the gallery lists: RollCall, ChainReact and OKrunit (copy, screenshots, links), plus a card for each case study built from `lib/projects.ts` |
-| `components/Home.tsx` | The home page, a server component, in section order: hero, work, about, experience, contact |
-| `components/Header.tsx`, `MobileMenu.tsx` | Sticky header with numbered section links, the `SearchDialog` (⌘K) and `ThemeToggle` islands; under 860px a menu sheet |
-| `components/Intro.tsx` | Hero: name, tagline, credentials, lead, actions, the live console in a `MediaFrame` and the identity facts |
-| `components/CaseStudies.tsx` | The Work section: one row per project with two results; short labels live in `lib/apps.ts` |
-| `components/WorkGrid.tsx`, `PreviewDialog.tsx` | The screenshot gallery under the work rows, closed until opened: filters, tags, list view, and the + preview |
-| `components/LiveForecast.tsx` | The Live model panel after Work: loads the Citi Bike forecast summary when scrolled near, shows the 24-hour score and the biggest moves |
-| `app/forecast/page.tsx`, `components/ForecastExplorer.tsx`, `lib/forecast.ts` | `/forecast`: station map, search, one station's forecast, live scoreboard. Data comes from the `data` branch of the citibike-forecast repo; set `NEXT_PUBLIC_FORECAST_DATA` to test against a local folder |
-| `components/About.tsx`, `Contact.tsx` | About (roles, proven skills, how I work), the experience timeline, contact, and the site footer |
-| `components/ui/` | Shared building blocks: Panel, SectionHead, KeyValue, Button, IconButton, Tag, Arrow, Figure, MediaFrame. Server components, token-only styles |
-| `app/styleguide/page.tsx` | Hidden page showing every `components/ui` variant in both themes. Not linked, not in the sitemap, `noindex` |
-| `components/QueryDemo.tsx`, `Backdrop.tsx` | The live query console (NYC Open Data, Neon or both) and the still grid behind the hero |
-| `app/work/[slug]/page.tsx` | Case study template, prerendered per project: title panel with three figures, an 8/4 body with a sticky rail (contents, repository links, the measuring command), screenshots and the next study |
-| `public/work/<slug>/` | Screenshots copied from each repo's `docs/images/`. ChainReact and OKrunit shots are captured from their live public pages and docs. File names are numbered or new when an image changes, because optimized images are cached by URL |
+| `lib/work.ts` | The registry: every project in display order with tier (flagship, engineering, product), copy, role, outcomes, status label, screenshot and links. Home cards, search, focus views, the sitemap and case-study navigation all read it |
+| `lib/projects.ts` | Case-study detail for the five engineering repos: problem, data, flow, decisions, results, caveats, screenshots. Figures are copied from each repo's `docs/benchmarks.md` and `docs/eval/` |
+| `lib/charts.ts` | Case-study bar charts, built only from figures already in `lib/projects.ts` |
+| `lib/fleet-ontology.ts`, `lib/rag-personas.ts` | Data for the Fleet ontology explorer (from the repo's `ontology.yaml`) and the Secure RAG persona comparison (from the recorded demo fixtures) |
+| `lib/site.ts`, `lib/experience.ts` | Name, role, links, availability; the employment timeline. Empty fields are hidden, never filled with placeholders |
+| `app/layout.tsx` | Site shell: fonts, theme script, skip link, `Header` and `Footer` |
+| `app/page.tsx`, `components/Home.tsx` | The home page in order: hero with the pipeline simulation, impact, work (flagships, engineering, products), live model, expertise, experience, about, contact |
+| `components/home/` | `Sections.tsx` (each home section), `ProjectCards.tsx` (flagship rows and cards), `OpsDemo.tsx` (the 10-stage pipeline simulation on deterministic synthetic data) |
+| `app/{work,about,experience,contact}/page.tsx` | The home page opened at a section, so sections have clean URLs |
+| `app/focus/[focus]/page.tsx` | Focus views: `/?focus=foundry\|ai\|data\|ml\|fullstack\|architecture` is rewritten here (see `next.config.ts`); same content, different lead projects |
+| `components/study/` | The one case-study template (`Study.tsx`) and its parts: `BarChart`, `OntologyExplorer`, `PersonaCompare`, `ProductStudy` |
+| `app/work/[slug]/page.tsx` | Case studies for the five engineering repos |
+| `app/work/{rollcall,chainreact,okrunit}/page.tsx` | RollCall (from its README) and the two products (from their public sites only) |
+| `app/forecast/page.tsx`, `components/ForecastExplorer.tsx`, `components/LiveForecast.tsx`, `lib/forecast.ts` | The live Citi Bike model: data from the `data` branch of citibike-forecast, with feed freshness shown |
+| `components/QueryDemo.tsx` | The live API console on the RollCall case study |
+| `components/JsonLd.tsx`, `app/sitemap.ts`, `app/opengraph-image.tsx` | Structured data, sitemap and the generated social card |
+| `components/ui/` | Shared building blocks used by the forecast page and styleguide |
+| `app/globals.css`, `app/site.css` | Tokens and shared styles; the shell, home and case-study styles |
+| `public/work/<slug>/` | Screenshots copied from each repo's `docs/images/` or captured from the live product pages |
 | `DESIGN.md` | The visual system |
 
 ## Updating a project
