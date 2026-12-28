@@ -15,46 +15,86 @@ export default function Image() {
         display: "flex",
         flexDirection: "column",
         justifyContent: "space-between",
-        padding: "80px 90px",
-        background: "#0b0f16",
-        color: "#f5f7fc",
+        padding: "72px 84px",
+        background:
+          "linear-gradient(135deg, #090b10 0%, #10141c 60%, #151a24 100%)",
+        color: "#f5f7fa",
         fontFamily: "sans-serif",
       }}
     >
-      <div style={{ display: "flex", fontSize: 34, color: "#6ee7c4" }}>
-        {">_ nstoddard"}
-      </div>
-      <div style={{ display: "flex", flexDirection: "column" }}>
-        <div style={{ display: "flex", fontSize: 30, color: "#6ee7c4" }}>
-          {"// Full-stack developer & AI engineer"}
-        </div>
+      <div style={{ display: "flex", alignItems: "center", gap: 18 }}>
         <div
           style={{
             display: "flex",
-            fontSize: 96,
+            alignItems: "center",
+            justifyContent: "center",
+            width: 64,
+            height: 64,
+            border: "2px solid #2c3545",
+            borderRadius: 14,
+            fontSize: 26,
             fontWeight: 700,
-            letterSpacing: "-0.03em",
-            marginTop: 18,
+          }}
+        >
+          NS
+        </div>
+        <div style={{ display: "flex", fontSize: 26, color: "#a7b0c0" }}>
+          nathaniel-stoddard.com
+        </div>
+      </div>
+      <div style={{ display: "flex", flexDirection: "column" }}>
+        <div
+          style={{
+            display: "flex",
+            fontSize: 92,
+            fontWeight: 700,
+            letterSpacing: "-0.04em",
           }}
         >
           {site.name}
-          <span style={{ color: "#6ee7c4" }}>.</span>
         </div>
         <div
           style={{
             display: "flex",
-            fontSize: 34,
-            color: "#9aa6b8",
-            marginTop: 24,
-            maxWidth: 900,
+            fontSize: 40,
+            color: "#82adff",
+            marginTop: 12,
           }}
         >
-          Web apps from the interface down to the database, plus the APIs,
-          automations and AI behind them.
+          {site.role}
+        </div>
+        <div
+          style={{
+            display: "flex",
+            fontSize: 30,
+            color: "#a7b0c0",
+            marginTop: 28,
+            maxWidth: 980,
+          }}
+        >
+          Enterprise data platforms, Palantir Foundry, AI-powered applications
+          and automation, with working demos and measured results.
         </div>
       </div>
-      <div style={{ display: "flex", fontSize: 26, color: "#9aa6b8" }}>
-        nathaniel-stoddard.com
+      <div style={{ display: "flex", gap: 14, fontSize: 24, color: "#a7b0c0" }}>
+        {[
+          "Fleet Readiness",
+          "Secure RAG",
+          "RollCall",
+          "Live Citi Bike forecast",
+        ].map((t) => (
+          <div
+            key={t}
+            style={{
+              display: "flex",
+              padding: "8px 16px",
+              border: "1px solid #2c3545",
+              borderRadius: 999,
+            }}
+          >
+            {t}
+          </div>
+        ))}
       </div>
     </div>,
     size,

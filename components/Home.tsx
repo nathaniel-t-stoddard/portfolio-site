@@ -9,6 +9,7 @@ import {
   Impact,
   WorkSection,
 } from "./home/Sections";
+import { PersonLd } from "./JsonLd";
 import { LiveForecast } from "./LiveForecast";
 
 /**
@@ -18,6 +19,7 @@ import { LiveForecast } from "./LiveForecast";
 export function Home({ section, focus }: { section?: Section; focus?: Focus }) {
   return (
     <div id="home">
+      <PersonLd />
       <SectionRouting section={section} />
       <Hero />
       <Impact />

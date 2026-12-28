@@ -15,10 +15,7 @@ export function SectionHead({
 }) {
   return (
     <div className="ui-section-head">
-      <h2 id={id}>
-        <span aria-hidden="true">{"// "}</span>
-        {label}
-      </h2>
+      <h2 id={id}>{label}</h2>
       {link && (
         <a href={link.href}>
           {link.label} <Arrow href={link.href} />

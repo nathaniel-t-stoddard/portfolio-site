@@ -99,18 +99,18 @@ export const projects: Project[] = [
     ],
     highlights: [
       {
-        value: "+28.9%",
+        value: "38 vs 36",
         label:
-          "best case over the greedy baseline, 300 scarce-stock instances (mean +2.4%)",
+          "assets restored at 48 h, exact optimizer vs greedy, seeded scenario",
+      },
+      {
+        value: "+2.4%",
+        label:
+          "mean mission-weighted gain over greedy across 300 scarce-stock simulations (best run +28.9%)",
       },
       {
         value: "2.9–9.7 ms",
         label: "p95 for Ontology search, aggregate, links and rollup Functions",
-      },
-      {
-        value: "0.29 s",
-        label:
-          "transform time for 5,000 assets, 2.4M rows through 20 transforms",
       },
     ],
     results: [

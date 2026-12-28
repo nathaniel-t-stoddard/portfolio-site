@@ -12,6 +12,7 @@ import {
   type Station,
   type Summary,
 } from "@/lib/forecast";
+import { Freshness } from "./LiveForecast";
 import { Panel } from "./ui";
 
 type Data = { live: Live; summary: Summary; stations: Station[] };
@@ -67,12 +68,11 @@ export function ForecastExplorer() {
 
   return (
     <>
+      <Freshness at={data.live.feed_at} ranAt={data.live.updated_at} />
       <div className="fx-grid">
         <Panel className="fx-map-panel">
           <div className="fx-map-head">
-            <p className="key-label">
-              <span aria-hidden="true">&gt; </span>Next hour, every station
-            </p>
+            <p className="key-label">Next hour, every station</p>
             <ul className="fx-legend" aria-label="Map key">
               <li>
                 <i className="gain" aria-hidden="true" /> gaining bikes
@@ -95,7 +95,7 @@ export function ForecastExplorer() {
         <div className="fx-side">
           <Panel>
             <label className="key-label" htmlFor="fx-search">
-              <span aria-hidden="true">&gt; </span>Find a station
+              Find a station
             </label>
             <input
               id="fx-search"
@@ -214,9 +214,7 @@ function StationCard({ s, at }: { s: Station; at: string }) {
   ];
   return (
     <Panel className="fx-card" aria-live="polite">
-      <p className="key-label">
-        <span aria-hidden="true">&gt; </span>Station
-      </p>
+      <p className="key-label">Station</p>
       <h2>{s.name}</h2>
       <p className="fx-card-sub">
         {s.bikes} bikes and {s.docks} open docks now
@@ -262,9 +260,7 @@ function Scoreboard({ summary }: { summary: Summary }) {
   const any = cells.some((c) => summary.score[c.key][c.h]);
   return (
     <section className="fx-score" aria-labelledby="fx-score-title">
-      <h2 id="fx-score-title">
-        <span aria-hidden="true">{"// "}</span>Live scoreboard
-      </h2>
+      <h2 id="fx-score-title">Live scoreboard</h2>
       <p className="fx-lead">
         Every forecast is checked against the count Citi Bike reports at its
         target time. The baseline is “no change”: the count when the forecast
@@ -376,7 +372,7 @@ function HourlyChart({ data }: { data: Summary["score"]["hourly_60"] }) {
   return (
     <figure className="fx-chart">
       <figcaption className="key-label">
-        <span aria-hidden="true">&gt; </span>60-minute error by hour, last 24 h
+        60-minute error by hour, last 24 h
       </figcaption>
       <div ref={box}>
         <svg
