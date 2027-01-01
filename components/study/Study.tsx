@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { ViewTransition } from "react";
 import { TocSpy } from "./TocSpy";
 
 export type StudySection = { id: string; title: string; body: ReactNode };
@@ -21,6 +22,7 @@ export function Study({
   sections,
   rail,
   next,
+  morph,
 }: {
   kicker: string;
   title: string;
@@ -33,9 +35,12 @@ export function Study({
   sections: StudySection[];
   rail?: ReactNode;
   next?: { href: string; title: string };
+  /** The project slug, when a home card shares this page's hero and title for a view transition. */
+  morph?: string;
 }) {
   return (
     <article className="study">
+      <div className="read-progress" aria-hidden="true" />
       <header className="study-head">
         <p className="study-crumb">
           <Link href="/work">
@@ -56,7 +61,19 @@ export function Study({
             )}
           </p>
         )}
-        <h1>{title}</h1>
+        <h1>
+          {morph ? (
+            <ViewTransition
+              name={`title-${morph}`}
+              share="morph"
+              default="none"
+            >
+              <span>{title}</span>
+            </ViewTransition>
+          ) : (
+            title
+          )}
+        </h1>
         <p className="study-lead">{lead}</p>
         <div className="project-actions">
           {actions.map((a) => {
@@ -95,7 +112,13 @@ export function Study({
         )}
       </header>
 
-      {media}
+      {morph && media ? (
+        <ViewTransition name={`shot-${morph}`} share="morph" default="none">
+          <div>{media}</div>
+        </ViewTransition>
+      ) : (
+        media
+      )}
 
       <div className="study-body">
         <div className="study-main">

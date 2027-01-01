@@ -1,3 +1,4 @@
+import { CopyEmail } from "@/components/CopyEmail";
 import { experience } from "@/lib/experience";
 import { builtAt } from "@/lib/now";
 import { resumeRequest, site, yearsOfExperience } from "@/lib/site";
@@ -426,7 +427,8 @@ export function ContactSection() {
               <a href={`mailto:${site.email}`}>
                 {site.email.split("@")[0]}
                 <wbr />@{site.email.split("@")[1]}
-              </a>
+              </a>{" "}
+              <CopyEmail email={site.email} />
             </dd>
           </div>
           <div>

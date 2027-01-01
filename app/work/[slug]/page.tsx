@@ -7,6 +7,7 @@ import { OntologyExplorer } from "@/components/study/OntologyExplorer";
 import { PersonaCompare } from "@/components/study/PersonaCompare";
 import { RailLinks, Study, type StudySection } from "@/components/study/Study";
 import { charts } from "@/lib/charts";
+import { clip } from "@/lib/og";
 import { bySlug, docUrl, projects, repoUrl } from "@/lib/projects";
 import { work, bySlug as workBySlug } from "@/lib/work";
 
@@ -26,9 +27,8 @@ export async function generateMetadata({
   return p
     ? {
         title: p.title,
-        description: p.summary,
+        description: clip(p.summary),
         alternates: { canonical: `/work/${p.slug}` },
-        openGraph: { images: [`/work/${p.slug}/${p.shots[0].file}`] },
       }
     : {};
 }
@@ -214,6 +214,7 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
       <Study
         kicker={w.tier === "flagship" ? "Flagship case study" : "Case study"}
         title={p.title}
+        morph={w.slug}
         lead={p.summary}
         status={{
           label: w.status,

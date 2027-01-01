@@ -3,6 +3,7 @@ import Image from "next/image";
 import { WorkLd } from "@/components/JsonLd";
 import { QueryDemo } from "@/components/QueryDemo";
 import { RailLinks, Study } from "@/components/study/Study";
+import { clip } from "@/lib/og";
 import { bySlug } from "@/lib/work";
 
 // Every fact on this page comes from the RollCall README and ARCHITECTURE.md in its repository.
@@ -11,9 +12,8 @@ const repo = "https://github.com/nathaniel-t-stoddard/rollcall";
 
 export const metadata: Metadata = {
   title: "RollCall case study",
-  description: w?.summary,
+  description: w ? clip(w.summary) : undefined,
   alternates: { canonical: "/work/rollcall" },
-  openGraph: { images: ["/work/rollcall/01-overview.png"] },
 };
 
 const shots = [
@@ -43,6 +43,7 @@ export default function Page() {
       <Study
         kicker="Flagship case study"
         title="RollCall"
+        morph={w.slug}
         lead={w.summary}
         status={{ label: w.status, live: true, note: w.demoType }}
         actions={[

@@ -1986,3 +1986,162 @@ fieldset.onto-types {
     min-height: 426px;
   }
 }
+.study-404 {
+  max-width: 720px;
+  margin-inline: auto;
+  padding-inline: var(--s-5);
+}
+.study-404 .kicker {
+  margin-bottom: var(--s-3);
+}
+.not-found-links {
+  display: grid;
+  gap: var(--s-2);
+  margin: var(--s-6) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.not-found-links a {
+  display: flex;
+  justify-content: space-between;
+  padding: var(--s-3) var(--s-4);
+  border: 1px solid var(--line);
+  border-radius: var(--r-2, 10px);
+  color: var(--ink);
+  transition: border-color var(--dur-1) var(--ease);
+}
+.not-found-links a::after {
+  content: "→";
+  color: var(--ink-3);
+}
+.not-found-links a:hover {
+  border-color: var(--accent);
+}
+
+/* ---- Page transitions ----
+   Case-study links are client navigations, so React's <ViewTransition> morphs the card's screenshot
+   and title into the case study's hero. Full page loads (header links from a demo, Back) crossfade. */
+@view-transition {
+  navigation: auto;
+}
+::view-transition-group(.morph) {
+  animation-duration: 380ms;
+  animation-timing-function: cubic-bezier(0.2, 0, 0, 1);
+}
+::view-transition-image-pair(.morph) {
+  animation-name: via-blur;
+}
+@keyframes via-blur {
+  30% {
+    filter: blur(2px);
+  }
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 180ms;
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    /* biome-ignore lint/complexity/noImportantStyles: print and reduced-motion overrides must beat component styles */
+    animation: none !important;
+  }
+}
+
+/* ---- Reading progress on case studies: a scroll-driven animation, no script. ---- */
+.read-progress {
+  display: none;
+}
+@supports (animation-timeline: scroll()) {
+  .read-progress {
+    display: block;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 60;
+    height: 2px;
+    background: var(--accent);
+    transform-origin: 0 50%;
+    transform: scaleX(0);
+    animation: read-progress linear both;
+    animation-timeline: scroll(root block);
+  }
+  @keyframes read-progress {
+    to {
+      transform: scaleX(1);
+    }
+  }
+}
+
+/* ---- Print: case studies and the home page print as clean documents. ---- */
+@media print {
+  .topnav,
+  .skip-link,
+  .study-rail,
+  .read-progress,
+  .hero-demo,
+  .site-footer,
+  .menu-button,
+  .copy-email,
+  .study-next,
+  .onto-controls {
+    /* biome-ignore lint/complexity/noImportantStyles: print and reduced-motion overrides must beat component styles */
+    display: none !important;
+  }
+  html,
+  body,
+  .portfolio {
+    /* biome-ignore lint/complexity/noImportantStyles: print and reduced-motion overrides must beat component styles */
+    background: #fff !important;
+    /* biome-ignore lint/complexity/noImportantStyles: print and reduced-motion overrides must beat component styles */
+    color: #111 !important;
+  }
+  .portfolio * {
+    /* biome-ignore lint/complexity/noImportantStyles: print and reduced-motion overrides must beat component styles */
+    color: #111 !important;
+    /* biome-ignore lint/complexity/noImportantStyles: print and reduced-motion overrides must beat component styles */
+    background: transparent !important;
+    /* biome-ignore lint/complexity/noImportantStyles: print and reduced-motion overrides must beat component styles */
+    box-shadow: none !important;
+    /* biome-ignore lint/complexity/noImportantStyles: print and reduced-motion overrides must beat component styles */
+    transition: none !important;
+    /* biome-ignore lint/complexity/noImportantStyles: print and reduced-motion overrides must beat component styles */
+    border-color: #ccc !important;
+  }
+  .portfolio a[href^="http"]::after {
+    content: " (" attr(href) ")";
+    font-size: 0.8em;
+    word-break: break-all;
+  }
+  .study-section,
+  figure,
+  table,
+  .pcard,
+  .flagship {
+    break-inside: avoid;
+  }
+  .study-body {
+    /* biome-ignore lint/complexity/noImportantStyles: print and reduced-motion overrides must beat component styles */
+    display: block !important;
+  }
+}
+.copy-email {
+  margin-left: var(--s-2);
+  padding: 2px 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink-2);
+  font: 500 12px / 1.6 var(--font-mono);
+  vertical-align: middle;
+  cursor: pointer;
+  transition:
+    color var(--dur-1) var(--ease),
+    border-color var(--dur-1) var(--ease);
+}
+.copy-email:hover {
+  color: var(--ink);
+  border-color: var(--accent);
+}

@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { Footer } from "@/components/Contact";
 import { Header } from "@/components/Header";
@@ -26,9 +26,18 @@ export const metadata: Metadata = {
     template: `%s, ${site.name}`,
   },
   description:
-    "Senior Data Scientist and Applied AI Engineer. Enterprise data platforms, Palantir Foundry, AI-powered applications and automation, with working demos, source code and measured results.",
+    "Senior Data Scientist and Applied AI Engineer building enterprise data platforms, Palantir Foundry and AI automation, with working demos and measured results.",
   openGraph: { type: "website", siteName: site.name },
   twitter: { card: "summary_large_image" },
+  appleWebApp: { title: "N. Stoddard", statusBarStyle: "black-translucent" },
+};
+
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: dark)", color: "#090b10" },
+    { media: "(prefers-color-scheme: light)", color: "#f5f7fa" },
+  ],
+  colorScheme: "dark light",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

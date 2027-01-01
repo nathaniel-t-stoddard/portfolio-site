@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { ProductStudy } from "@/components/study/ProductStudy";
+import { clip } from "@/lib/og";
 import { bySlug } from "@/lib/work";
 
 // Facts from chainreact.app's public pages only. The stack and architecture are not published there.
@@ -7,9 +8,8 @@ const w = bySlug("chainreact");
 
 export const metadata: Metadata = {
   title: "ChainReact",
-  description: w?.summary,
+  description: w ? clip(w.summary) : undefined,
   alternates: { canonical: "/work/chainreact" },
-  openGraph: { images: ["/work/chainreact/product.jpg"] },
 };
 
 const size = { width: 1380, height: 920 };

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { ProductStudy } from "@/components/study/ProductStudy";
+import { clip } from "@/lib/og";
 import { bySlug } from "@/lib/work";
 
 // Facts from okrunit.com's public pages and documentation only. The stack is not published there.
@@ -7,9 +8,8 @@ const w = bySlug("okrunit");
 
 export const metadata: Metadata = {
   title: "OKrunit",
-  description: w?.summary,
+  description: w ? clip(w.summary) : undefined,
   alternates: { canonical: "/work/okrunit" },
-  openGraph: { images: ["/work/okrunit/hero-overview.webp"] },
 };
 
 const app = { width: 1280, height: 800 };

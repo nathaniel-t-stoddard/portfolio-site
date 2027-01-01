@@ -1,4 +1,6 @@
 import Image from "next/image";
+import Link from "next/link";
+import { ViewTransition } from "react";
 import type { Work } from "@/lib/work";
 
 /** The actions a project has, in a fixed order; only those with a working destination are shown. */
@@ -20,9 +22,9 @@ export function ProjectActions({ w, compact }: { w: Work; compact?: boolean }) {
         </a>
       )}
       {study && (
-        <a className={`btn btn-secondary${size}`} href={w.caseStudy}>
+        <Link className={`btn btn-secondary${size}`} href={w.caseStudy}>
           Read case study
-        </a>
+        </Link>
       )}
       {w.github && (
         <a className={`btn btn-ghost${size}`} href={w.github}>
@@ -59,17 +61,20 @@ function Shot({
 }) {
   return (
     // The screenshot also opens the case study, so it is one more way in rather than a dead picture.
-    <a className="project-shot" href={w.caseStudy} tabIndex={-1}>
-      <Image
-        src={w.image.src}
-        alt={w.image.alt}
-        width={1440}
-        height={900}
-        sizes={sizes}
-        priority={priority}
-        loading={priority ? undefined : "lazy"}
-      />
-    </a>
+    <Link className="project-shot" href={w.caseStudy} tabIndex={-1}>
+      {/* Shares a name with the case study's hero, so the picture glides into place on navigation. */}
+      <ViewTransition name={`shot-${w.slug}`} share="morph" default="none">
+        <Image
+          src={w.image.src}
+          alt={w.image.alt}
+          width={1440}
+          height={900}
+          sizes={sizes}
+          priority={priority}
+          loading={priority ? undefined : "lazy"}
+        />
+      </ViewTransition>
+    </Link>
   );
 }
 
@@ -84,7 +89,15 @@ export function Flagship({ w, index }: { w: Work; index: number }) {
       <div className="flagship-body">
         <ProjectMeta w={w} />
         <h3 id={`fl-${w.slug}`} className="project-title">
-          <a href={w.caseStudy}>{w.name}</a>
+          <Link href={w.caseStudy}>
+            <ViewTransition
+              name={`title-${w.slug}`}
+              share="morph"
+              default="none"
+            >
+              <span>{w.name}</span>
+            </ViewTransition>
+          </Link>
         </h3>
         <p className="project-subtitle">{w.subtitle}</p>
         <p className="project-summary">{w.summary}</p>
@@ -132,7 +145,15 @@ export function ProjectCard({ w }: { w: Work }) {
       <div className="pcard-body">
         <ProjectMeta w={w} />
         <h3 id={`pc-${w.slug}`} className="project-title">
-          <a href={w.caseStudy}>{w.name}</a>
+          <Link href={w.caseStudy}>
+            <ViewTransition
+              name={`title-${w.slug}`}
+              share="morph"
+              default="none"
+            >
+              <span>{w.name}</span>
+            </ViewTransition>
+          </Link>
         </h3>
         <p className="project-subtitle">{w.subtitle}</p>
         <p className="project-summary">{w.summary}</p>

@@ -44,6 +44,35 @@ export function PersonLd() {
 
 export function WorkLd({ w }: { w: Work }) {
   return (
+    <>
+      <Script
+        data={{
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          itemListElement: [
+            { "@type": "ListItem", position: 1, name: "Home", item: site.url },
+            {
+              "@type": "ListItem",
+              position: 2,
+              name: "Work",
+              item: `${site.url}/work`,
+            },
+            {
+              "@type": "ListItem",
+              position: 3,
+              name: w.name,
+              item: `${site.url}${w.caseStudy}`,
+            },
+          ],
+        }}
+      />
+      <WorkItemLd w={w} />
+    </>
+  );
+}
+
+function WorkItemLd({ w }: { w: Work }) {
+  return (
     <Script
       data={{
         "@context": "https://schema.org",

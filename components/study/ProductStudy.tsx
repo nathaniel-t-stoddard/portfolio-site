@@ -119,6 +119,7 @@ export function ProductStudy({
       <Study
         kicker="Product"
         title={w.name}
+        morph={w.slug}
         lead={w.summary}
         status={{ label: w.status, live: true, note: w.subtitle }}
         actions={[
