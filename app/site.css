@@ -2179,3 +2179,24 @@ fieldset.onto-types {
     display: none;
   }
 }
+
+/* Case-study headings show a "#" link on hover, the way technical docs do, for sharing a section. */
+.study-section h2 .heading-anchor {
+  color: var(--ink-2);
+  font-weight: 400;
+  text-decoration: none;
+  opacity: 0;
+  transition: opacity 0.15s var(--ease);
+}
+.study-section h2:hover .heading-anchor,
+.study-section h2 .heading-anchor:focus-visible {
+  opacity: 1;
+}
+.study-section h2 .heading-anchor:hover {
+  color: var(--accent);
+}
+@media (hover: none) {
+  .study-section h2 .heading-anchor {
+    display: none;
+  }
+}

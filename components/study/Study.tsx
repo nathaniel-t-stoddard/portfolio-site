@@ -125,12 +125,22 @@ export function Study({
           {sections.map((s, i) => (
             <section
               key={s.id}
-              aria-labelledby={s.id}
+              aria-labelledby={`${s.id}-title`}
               className="study-section"
             >
               <h2 id={s.id}>
                 <span aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
-                {s.title}
+                <span className="heading-title" id={`${s.id}-title`}>
+                  {s.title}
+                </span>
+                {/* A link to this section, for sharing it; the section's name comes from the title alone. */}
+                <a
+                  className="heading-anchor"
+                  href={`#${s.id}`}
+                  aria-label={`Link to the ${s.title} section`}
+                >
+                  #
+                </a>
               </h2>
               {s.body}
             </section>

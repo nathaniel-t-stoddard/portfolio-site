@@ -191,6 +191,7 @@ edit(
     join(dir, "page.tsx"),
     `import { CAPTURE, DemoRoute } from "@/components/shell/DemoRoute";
 import EnginePage from "./EnginePage";
+import { stampDemo } from "./demo-meta.mjs";
 
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -267,3 +268,4 @@ rmSync(work, { recursive: true });
 for (const f of readdirSync(out, { recursive: true }))
   if (f.endsWith(".txt") && !f.startsWith("demo/")) rmSync(join(out, f));
 console.log(`Built ${base}`);
+stampDemo("predictive-maintenance");

@@ -19,6 +19,7 @@ import {
 } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
+import { stampDemo } from "./demo-meta.mjs";
 
 const repo = resolve(process.argv[2] ?? "../foundry-fleet-readiness");
 const src = join(repo, "frontend");
@@ -199,3 +200,4 @@ rmSync(work, { recursive: true });
 for (const f of readdirSync(out, { recursive: true }))
   if (f.endsWith(".txt")) rmSync(join(out, f));
 console.log(`Built ${base}: ${assets.rows.length} asset pages`);
+stampDemo("fleet-readiness");

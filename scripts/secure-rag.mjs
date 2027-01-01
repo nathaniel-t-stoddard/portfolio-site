@@ -125,6 +125,7 @@ for (const [dir, list] of [
     join(work, dir, "page.tsx"),
     `import ids from "@/demo-ids.json";
 import View from "./View";
+import { stampDemo } from "./demo-meta.mjs";
 
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -167,3 +168,4 @@ rmSync(work, { recursive: true });
 console.log(
   `Built ${base}: ${ids.documents.size} documents, ${ids.traces.size} traces`,
 );
+stampDemo("secure-rag");

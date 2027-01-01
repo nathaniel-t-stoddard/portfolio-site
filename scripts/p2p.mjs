@@ -169,6 +169,7 @@ edit(
     join(dir, "page.tsx"),
     `import { CAPTURE, DemoRoute } from "@/components/shell/DemoRoute";
 import InvoicePage from "./InvoicePage";
+import { stampDemo } from "./demo-meta.mjs";
 
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -245,3 +246,4 @@ rmSync(work, { recursive: true });
 for (const f of readdirSync(out, { recursive: true }))
   if (f.endsWith(".txt")) rmSync(join(out, f));
 console.log(`Built ${base}`);
+stampDemo("procure-to-pay");
