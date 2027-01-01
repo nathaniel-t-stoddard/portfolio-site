@@ -1,5 +1,5 @@
 "use client";
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import { navLinks } from "@/lib/nav";
 import { resumeRequest, site } from "@/lib/site";
 import { Icon } from "./Icon";
@@ -13,6 +13,7 @@ const close = "M6 6l12 12M18 6 6 18";
 /** Under 768px the header collapses to this button; it opens a full-height sheet. */
 export function MobileMenu() {
   const sheet = useRef<HTMLDialogElement>(null);
+  const [open, setOpen] = useState(false);
   const hide = () => sheet.current?.close();
   return (
     <>
@@ -21,13 +22,18 @@ export function MobileMenu() {
         label="Menu"
         icon={menu}
         aria-haspopup="dialog"
-        onClick={() => sheet.current?.showModal()}
+        aria-expanded={open}
+        onClick={() => {
+          sheet.current?.showModal();
+          setOpen(true);
+        }}
       />
       {/* biome-ignore lint/a11y/useKeyWithClickEvents: following a link closes the sheet; Escape is the native keyboard close */}
       <dialog
         ref={sheet}
         className="sheet"
         aria-label="Menu"
+        onClose={() => setOpen(false)}
         onClick={(e) => {
           const target = e.target as HTMLElement;
           if (target === sheet.current || target.closest("a")) hide();

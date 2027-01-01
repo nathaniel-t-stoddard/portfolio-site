@@ -1971,3 +1971,18 @@ fieldset.onto-types {
   text-decoration: underline;
   text-underline-offset: 0.2em;
 }
+/* Hold the loaded height while the live forecast is fetched, so the page doesn't jump
+   (and section links scrolling past it land in the right place). Measured from the loaded panel. */
+.forecast-intro:has(.forecast-note[aria-busy]) {
+  min-height: 500px;
+}
+@media (min-width: 600px) {
+  .forecast-intro:has(.forecast-note[aria-busy]) {
+    min-height: 326px;
+  }
+}
+@media (min-width: 1024px) {
+  .forecast-intro:has(.forecast-note[aria-busy]) {
+    min-height: 426px;
+  }
+}

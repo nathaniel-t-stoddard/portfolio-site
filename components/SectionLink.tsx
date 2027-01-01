@@ -26,6 +26,21 @@ function scrollToSection(section: Section, smooth: boolean) {
     return;
   }
   target.scrollIntoView({ behavior, block: "start" });
+  // Content above can grow while a long smooth scroll is under way (the live forecast loads when it
+  // comes into view), which leaves the target short of the top. Re-align once the scroll settles.
+  if (behavior === "smooth") {
+    let done = false;
+    const realign = () => {
+      if (done) return;
+      done = true;
+      window.removeEventListener("scrollend", realign);
+      const margin = parseFloat(getComputedStyle(target).scrollMarginTop) || 0;
+      if (Math.abs(target.getBoundingClientRect().top - margin) > 4)
+        target.scrollIntoView({ behavior: "instant", block: "start" });
+    };
+    window.addEventListener("scrollend", realign);
+    setTimeout(realign, 2000);
+  }
   // Move keyboard focus with the scroll, as following a #fragment link would.
   if (!target.hasAttribute("tabindex")) target.setAttribute("tabindex", "-1");
   target.focus({ preventScroll: true });
@@ -86,7 +101,7 @@ export function useSectionRouting(initial?: Section) {
 /** Marks the header link of the section in view with aria-current, which draws its underline. */
 function useCurrentSection() {
   useEffect(() => {
-    const ids = ["work", "about", "experience"];
+    const ids = ["work", "experience", "about", "contact"];
     const targets = ids
       .map((id) => document.getElementById(id))
       .filter((el): el is HTMLElement => el !== null);

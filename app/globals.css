@@ -262,7 +262,9 @@
   align-items: start;
   margin-top: var(--s-8);
 }
-.study-section {
+.study-section,
+.study-section h2[id],
+:where(main [id]) {
   scroll-margin-top: 88px;
 }
 .study-section + .study-section,
@@ -373,6 +375,12 @@
 .rail-toc a:hover,
 .rail-links a:hover {
   color: var(--ink);
+}
+.rail-toc a[aria-current] {
+  color: var(--ink);
+  font-weight: 500;
+  box-shadow: inset 2px 0 0 var(--accent);
+  padding-left: var(--s-3);
 }
 .rail-command {
   margin: 0;

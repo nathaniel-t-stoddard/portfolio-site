@@ -96,6 +96,12 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      // The Secure RAG demo's "Case study" link was built with the short slug.
+      {
+        source: "/work/secure-rag",
+        destination: "/work/secure-rag-platform",
+        permanent: true,
+      },
       // The predictive-maintenance app's home page only redirects to its fleet page.
       {
         source: "/predictive-maintenance",

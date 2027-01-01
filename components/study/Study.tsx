@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { TocSpy } from "./TocSpy";
 
 export type StudySection = { id: string; title: string; body: ReactNode };
 export type StudyAction = { label: string; href: string; primary?: boolean };
@@ -122,6 +123,7 @@ export function Study({
                 </li>
               ))}
             </ol>
+            <TocSpy />
             {rail}
           </div>
         </aside>

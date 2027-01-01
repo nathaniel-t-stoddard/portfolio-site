@@ -16,7 +16,7 @@ await build({
   envFile: false,
   build: { outDir: resolve("public/rollcall"), emptyOutDir: true },
   // Turns on the animated back arrow in the sidebar and landing header.
-  define: { "import.meta.env.VITE_BACK_URL": JSON.stringify("/work") },
+  define: { "import.meta.env.VITE_BACK_URL": JSON.stringify("/work/rollcall") },
   plugins: [
     {
       name: "portfolio-paths",
