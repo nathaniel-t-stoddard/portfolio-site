@@ -2145,3 +2145,10 @@ fieldset.onto-types {
   color: var(--ink);
   border-color: var(--accent);
 }
+/* The forecast explorer fills most of a screen once its data arrives. Holding that space while it
+   loads keeps the method and scoreboard below from jumping into place (layout shift). */
+.fx-message[aria-busy="true"] {
+  display: grid;
+  place-items: center;
+  min-height: min(80vh, 900px);
+}

@@ -102,6 +102,10 @@ const nextConfig: NextConfig = {
         destination: "/work/secure-rag-platform",
         permanent: true,
       },
+      // iOS asks for these by name when a page doesn't link its icon; serve the generated one.
+      ...["/apple-touch-icon.png", "/apple-touch-icon-precomposed.png"].map(
+        (source) => ({ source, destination: "/apple-icon", permanent: true }),
+      ),
       // The predictive-maintenance app's home page only redirects to its fleet page.
       {
         source: "/predictive-maintenance",
