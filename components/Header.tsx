@@ -40,6 +40,7 @@ export function Header({ entries }: { entries: Entry[] }) {
           <a
             className="btn btn-primary btn-sm desktop-only"
             href={site.resume || resumeRequest}
+            download={site.resume ? "Nathaniel-Stoddard-Resume.pdf" : undefined}
           >
             {site.resume ? "Download résumé" : "Request résumé"}
           </a>

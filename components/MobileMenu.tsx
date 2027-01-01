@@ -52,7 +52,12 @@ export function MobileMenu() {
             <a href={site.linkedin}>LinkedIn</a>
           </li>
           <li>
-            <a href={site.resume || resumeRequest}>
+            <a
+              href={site.resume || resumeRequest}
+              download={
+                site.resume ? "Nathaniel-Stoddard-Resume.pdf" : undefined
+              }
+            >
               {site.resume ? "Download résumé" : "Request résumé"}
             </a>
           </li>

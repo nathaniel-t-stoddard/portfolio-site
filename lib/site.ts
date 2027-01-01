@@ -7,7 +7,7 @@ export const site = {
   linkedin: "https://www.linkedin.com/in/nathaniel-stoddard/",
   email: "nathaniel.t.stoddard@gmail.com",
   // A public résumé PDF. Empty: the old one carried a phone number, so the site offers a request by email.
-  resume: "",
+  resume: "/resume/Nathaniel-Stoddard-Resume.pdf",
   availability: "Open to fully remote senior opportunities",
   location: "Tampa, FL",
   /** First professional role in intelligence, data and technology (U.S. Air Force, Aug 2017). */

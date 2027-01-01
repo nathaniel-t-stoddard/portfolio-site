@@ -27,7 +27,12 @@ export async function Footer() {
             <a href={site.github}>GitHub</a>
           </li>
           <li>
-            <a href={site.resume || resumeRequest}>
+            <a
+              href={site.resume || resumeRequest}
+              download={
+                site.resume ? "Nathaniel-Stoddard-Resume.pdf" : undefined
+              }
+            >
               {site.resume ? "Résumé" : "Request résumé"}
             </a>
           </li>

@@ -49,7 +49,11 @@ export function Hero() {
           <SectionLink to="work" className="btn btn-primary">
             View featured work
           </SectionLink>
-          <a className="btn btn-secondary" href={site.resume || resumeRequest}>
+          <a
+            className="btn btn-secondary"
+            href={site.resume || resumeRequest}
+            download={site.resume ? "Nathaniel-Stoddard-Resume.pdf" : undefined}
+          >
             {site.resume ? "Download résumé" : "Request résumé"}
           </a>
           <SectionLink to="contact" className="btn btn-ghost">
@@ -406,6 +410,9 @@ export function ContactSection() {
             <a
               className="btn btn-secondary"
               href={site.resume || resumeRequest}
+              download={
+                site.resume ? "Nathaniel-Stoddard-Resume.pdf" : undefined
+              }
             >
               {site.resume ? "Download résumé" : "Request résumé"}
             </a>
