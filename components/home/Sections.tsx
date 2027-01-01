@@ -401,7 +401,8 @@ export function ContactSection() {
           <h2 id="contact-title">Let's talk about what you're building</h2>
           <p className="section-lead">
             {site.availability} in data science, applied AI and data
-            engineering.
+            engineering. My résumé is available on request: email me with the
+            role and I’ll send it.
           </p>
           <div className="hero-actions">
             <a className="btn btn-primary" href={`mailto:${site.email}`}>

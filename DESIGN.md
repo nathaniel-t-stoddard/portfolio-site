@@ -80,9 +80,8 @@ panels, skill percentage bars, logo walls, invented metrics or testimonials, sto
 
 - Figures come from each project's committed reports via `lib/projects.ts` and `lib/work.ts`.
   Charts in `lib/charts.ts` reuse those figures and add none.
-- Unknown fields in `lib/site.ts` stay empty and their UI is hidden. The published résumé
-  (`public/resume/`) leaves out the phone number and clearance details; if `site.resume` is empty
-  the buttons fall back to "Request résumé" by email.
+- Unknown fields in `lib/site.ts` stay empty and their UI is hidden. No résumé PDF is
+  published by choice: `site.resume` is empty, so the buttons open an email asking for the role.
 - Compensation is never shown. Employer work is described only as it appears on the public
   résumé, with no restricted or proprietary detail.
 
