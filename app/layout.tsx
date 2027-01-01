@@ -48,11 +48,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       suppressHydrationWarning
     >
       <head>
-        {/* Apply a saved light theme before first paint, so there is no flash of the dark one. */}
+        {/* Before first paint: a saved choice wins, otherwise follow the system's light or dark
+            setting (and keep following it until the visitor picks one), so there is no flash. */}
         <script
           // biome-ignore lint/security/noDangerouslySetInnerHtml: a fixed, two-line script with no input.
           dangerouslySetInnerHTML={{
-            __html: `try{if(localStorage.getItem("theme")==="light")document.documentElement.dataset.theme="light"}catch(e){}`,
+            __html: `try{var d=document.documentElement,m=matchMedia("(prefers-color-scheme: light)"),f=function(){var t=localStorage.getItem("theme");if(t?t==="light":m.matches)d.dataset.theme="light";else delete d.dataset.theme};f();m.addEventListener("change",f)}catch(e){}`,
           }}
         />
       </head>

@@ -2152,3 +2152,30 @@ fieldset.onto-types {
   place-items: center;
   min-height: min(80vh, 900px);
 }
+
+/* Search: the result list scrolls within the dialog, and a key legend shows how to drive it. */
+.finder [role="listbox"] {
+  max-height: min(56vh, 440px);
+  overflow-y: auto;
+}
+.finder .finder-keys {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  margin: 14px 0 0;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  color: var(--ink-2);
+  font-size: 12px;
+}
+.finder-keys kbd {
+  padding: 1px 5px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  font: 11px var(--font-mono);
+}
+@media (hover: none) {
+  .finder .finder-keys {
+    display: none;
+  }
+}
