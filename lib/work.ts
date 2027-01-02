@@ -338,7 +338,7 @@ export const work: Work[] = [
         "lower 60-minute error than no-change offline, busy stations, no truck rebalancing",
     },
     image: {
-      src: "/work/citibike-forecast/forecast.png",
+      src: "/work/citibike-forecast/map.png",
       alt: "Live forecast page: every station in New York as one square, beside one station with its bikes now, in 30 minutes and in an hour",
     },
     status: "Live",
