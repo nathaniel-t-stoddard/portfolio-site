@@ -1498,6 +1498,13 @@ dialog::backdrop {
     margin-top: 10px;
   }
 }
+/* The longest project name and its result share one line down to 360px. */
+@media (max-width: 385px) {
+  .row {
+    gap: 10px;
+    font-size: clamp(0.875rem, 4vw, 0.9375rem);
+  }
+}
 @media (max-width: 560px) {
   body {
     font-size: 1rem;
