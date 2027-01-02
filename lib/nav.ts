@@ -1,7 +1,7 @@
-/** The header's section links, shared by the desktop nav and the mobile menu. */
+/** The header's section links, in the order the sections come on the home page. */
 export const navLinks = [
-  { to: "work", label: "Work" },
-  { to: "experience", label: "Experience" },
+  { to: "experience", label: "Career" },
+  { to: "work", label: "Projects" },
   { to: "about", label: "About" },
   { to: "contact", label: "Contact" },
 ] as const;

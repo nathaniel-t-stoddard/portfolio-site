@@ -1,51 +1,43 @@
 import { navLinks } from "@/lib/nav";
-import { resumeRequest, site } from "@/lib/site";
-import { BrandLink } from "./Github";
+import { site } from "@/lib/site";
+import { Mark } from "./Mark";
 import { MobileMenu } from "./MobileMenu";
+import { ResumeLink } from "./ResumeLink";
 import type { Entry } from "./SearchDialog";
 import { SearchDialog } from "./SearchDialog";
 import { SectionLink } from "./SectionLink";
 import { ThemeToggle } from "./ThemeToggle";
 
 /**
- * The sticky header: monogram and name, section links, then search, profiles, theme and the
- * résumé request. Server-rendered; search, theme and the mobile menu hydrate.
+ * Lies over the top of every page's first screen and follows its split: logo, search and theme on the
+ * drawing's side, section links and the résumé request on the other. On a phone it is one row.
  */
 export function Header({ entries }: { entries: Entry[] }) {
   return (
-    <header className="topnav">
-      <div className="topnav-inner">
+    <header className="top">
+      <div className="top-mark">
         <SectionLink
           to="home"
-          className="wordmark"
+          className="logo"
           aria-label={`${site.name}, home`}
         >
-          <span className="monogram" aria-hidden="true">
-            NS
-          </span>
-          <span className="wordmark-name">{site.name}</span>
+          <Mark />
         </SectionLink>
-        <nav aria-label="Sections" className="sections">
+        <div className="tools">
+          <SearchDialog entries={entries} />
+          <ThemeToggle />
+        </div>
+      </div>
+      <div className="top-nav">
+        <nav aria-label="Main">
           {navLinks.map((l) => (
             <SectionLink key={l.to} to={l.to}>
               {l.label}
             </SectionLink>
           ))}
         </nav>
-        <div className="tools">
-          <SearchDialog entries={entries} />
-          <BrandLink kind="github" className="desktop-only" />
-          <BrandLink kind="linkedin" className="desktop-only" />
-          <ThemeToggle className="desktop-only" />
-          <a
-            className="btn btn-primary btn-sm desktop-only"
-            href={site.resume || resumeRequest}
-            download={site.resume ? "Nathaniel-Stoddard-Resume.pdf" : undefined}
-          >
-            {site.resume ? "Download résumé" : "Request résumé"}
-          </a>
-          <MobileMenu />
-        </div>
+        <MobileMenu />
+        <ResumeLink short />
       </div>
     </header>
   );

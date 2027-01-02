@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { ProductStudy } from "@/components/study/ProductStudy";
-import { clip } from "@/lib/og";
+import { clip } from "@/lib/clip";
 import { bySlug } from "@/lib/work";
 
 // Facts from okrunit.com's public pages and documentation only. The stack is not published there.
@@ -19,7 +19,7 @@ export default function Page() {
   return (
     <ProductStudy
       w={w}
-      figures={[
+      facts={[
         {
           value: "18",
           label:
@@ -28,7 +28,7 @@ export default function Page() {
         { value: "HMAC-SHA256", label: "signature on every decision callback" },
       ]}
       hero={{
-        file: "hero-overview.webp",
+        src: "hero-overview.webp",
         caption:
           "Dashboard: pending requests, recent decisions and approval rate.",
         ...app,
@@ -56,22 +56,18 @@ export default function Page() {
       ]}
       shots={[
         {
-          file: "requests-list.webp",
+          src: "requests-list.webp",
           caption: "Requests waiting for a decision",
           ...app,
         },
-        { file: "routes-list.webp", caption: "Routing rules", ...app },
-        { file: "audit-log.webp", caption: "Audit log", ...app },
+        { src: "routes-list.webp", caption: "Routing rules", ...app },
+        { src: "audit-log.webp", caption: "Audit log", ...app },
         {
-          file: "n8n-node.webp",
+          src: "n8n-node.webp",
           caption: "The n8n node in a workflow",
           ...app,
         },
       ]}
-      next={{
-        href: "/work/foundry-fleet-readiness",
-        title: "Fleet Readiness Command Center",
-      }}
     />
   );
 }

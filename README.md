@@ -5,7 +5,8 @@
 The portfolio of Nathaniel Stoddard, Senior Data Scientist and Applied AI Engineer: three flagship
 projects, four more engineering projects, two products and a live model, each with a working demo or
 product and results copied from the project's own reports. Next.js 16 (App Router, Cache Components),
-Tailwind v4, every page prerendered.
+plain CSS on Tailwind's reset, every page prerendered. Results are drawn in squares: one square is
+one real thing, solid is this project's result, hollow is a miss. [DESIGN.md](DESIGN.md) has the rules.
 
 [Live site](https://nathaniel-stoddard.com)
 
@@ -23,26 +24,26 @@ pnpm exec tsc --noEmit
 
 | Path | What |
 |---|---|
-| `lib/work.ts` | The registry: every project in display order with tier (flagship, engineering, product), copy, role, outcomes, status label, screenshot and links. Home cards, search, focus views, the sitemap and case-study navigation all read it |
+| `lib/work.ts` | The registry: every project in display order with tier (flagship, engineering, product), copy, role, outcomes, status label, screenshot and links. The home page, search, focus views, the sitemap and case-study navigation all read it |
 | `lib/projects.ts` | Case-study detail for the five engineering repos: problem, data, flow, decisions, results, caveats, screenshots. Figures are copied from each repo's `docs/benchmarks.md` and `docs/eval/` |
-| `lib/charts.ts` | Case-study bar charts, built only from figures already in `lib/projects.ts` |
+| `lib/results.ts` | The drawings: what each project measured as counts of squares, for the home page and the case studies. Same sources |
+| `lib/squares.ts`, `components/Squares.tsx` | How a count becomes a picture: the geometry, and the part that draws it |
 | `lib/fleet-ontology.ts`, `lib/rag-personas.ts` | Data for the Fleet ontology explorer (from the repo's `ontology.yaml`) and the Secure RAG persona comparison (from the recorded demo fixtures) |
-| `lib/site.ts`, `lib/experience.ts` | Name, role, links, availability; the employment timeline. Empty fields are hidden, never filled with placeholders |
+| `lib/site.ts`, `lib/experience.ts`, `lib/skills.ts` | Name, role, links, availability; the jobs and their calendars; what each skill can be checked against. Empty fields are hidden, never filled with placeholders |
 | `app/layout.tsx` | Site shell: fonts, theme script, skip link, `Header` and `Footer` |
-| `app/page.tsx`, `components/Home.tsx` | The home page in order: hero with the pipeline simulation, impact, work (flagships, engineering, products), live model, expertise, experience, about, contact |
-| `components/home/` | `Sections.tsx` (each home section), `ProjectCards.tsx` (flagship rows and cards), `OpsDemo.tsx` (the 10-stage pipeline simulation on deterministic synthetic data) |
+| `app/page.tsx`, `components/Home.tsx` | The home page in order: name and measured results, career, projects, about. Contact is the site's footer |
+| `components/home/` | `Sections.tsx` (each home section), `Results.tsx` (the results list, and the squares that move from one picture to the next) |
 | `app/{work,about,experience,contact}/page.tsx` | The home page opened at a section, so sections have clean URLs |
 | `app/focus/[focus]/page.tsx` | Focus views: `/?focus=foundry\|ai\|data\|ml\|fullstack\|architecture` is rewritten here (see `next.config.ts`); same content, different lead projects |
-| `components/study/` | The one case-study template (`Study.tsx`) and its parts: `BarChart`, `OntologyExplorer`, `PersonaCompare`, `ProductStudy` |
+| `components/study/` | The one case-study template (`Study.tsx`) and its parts: `OntologyExplorer`, `PersonaCompare`, `PipelineDemo` (the 10-stage simulation on the Fleet page, deterministic synthetic data), `QueryDemo` (the live query on the RollCall page), `ProductStudy` |
 | `app/work/[slug]/page.tsx` | Case studies for the five engineering repos |
 | `app/work/{rollcall,chainreact,okrunit}/page.tsx` | RollCall (from its README) and the two products (from their public sites only) |
-| `app/forecast/page.tsx`, `components/ForecastExplorer.tsx`, `components/LiveForecast.tsx`, `lib/forecast.ts` | The live Citi Bike model: data from the `data` branch of citibike-forecast, with feed freshness shown |
-| `components/QueryDemo.tsx` | The live API console on the RollCall case study |
-| `components/JsonLd.tsx`, `app/sitemap.ts`, `app/opengraph-image.tsx` | Structured data, sitemap and the generated social card |
-| `components/ui/` | Shared building blocks used by the forecast page and styleguide |
+| `app/forecast/page.tsx`, `components/forecast/`, `lib/forecast.ts`, `lib/mosaic.ts` | The live Citi Bike model: data from the `data` branch of citibike-forecast, with feed freshness shown, and the map that gives each station a square |
+| `components/JsonLd.tsx`, `app/sitemap.ts` | Structured data and the sitemap |
+| `lib/og.tsx`, `app/**/opengraph-image.tsx`, `assets/fonts/` | The share images, drawn at build time. `docs/social-preview.png` is a copy of the home page's |
 | `app/globals.css`, `app/site.css` | Tokens and shared styles; the shell, home and case-study styles |
 | `public/work/<slug>/` | Screenshots copied from each repo's `docs/images/` or captured from the live product pages |
-| `DESIGN.md` | The visual system |
+| `DESIGN.md`, `app/styleguide/page.tsx` | The visual rules, and every part on one page |
 
 ## Updating a project
 

@@ -37,6 +37,8 @@ export const lenses: { id: Lens | "all"; label: string; blurb: string }[] = [
 export interface Figure {
   value: string;
   label: string;
+  /** Already shown by the page's opening drawing (lib/results.ts), so the list beside it skips it. */
+  drawn?: boolean;
 }
 
 export interface Shot {
@@ -102,6 +104,7 @@ export const projects: Project[] = [
         value: "38 vs 36",
         label:
           "assets restored at 48 h, exact optimizer vs greedy, seeded scenario",
+        drawn: true,
       },
       {
         value: "+2.4%",
@@ -238,6 +241,7 @@ export const projects: Project[] = [
       {
         value: "0.978",
         label: "hit@1 with hybrid retrieval and rerank (vector alone 0.876)",
+        drawn: true,
       },
       {
         value: "+0.9 ms",
@@ -365,7 +369,7 @@ export const projects: Project[] = [
       "Terraform",
     ],
     highlights: [
-      { value: "0 / 249", label: "invoices wrongly let through" },
+      { value: "0 / 249", label: "invoices wrongly let through", drawn: true },
       {
         value: "0 / 83",
         label:
@@ -504,6 +508,7 @@ export const projects: Project[] = [
       {
         value: "42 vs 223",
         label: "reviews to find 80% of SARs, model vs rules alone",
+        drawn: true,
       },
       {
         value: "F1 0.934",
@@ -637,6 +642,7 @@ export const projects: Project[] = [
         value: "13.18",
         label:
           "RMSE on the FD001 test set (published: deep CNN 12.61, LSTM 16.14)",
+        drawn: true,
       },
       {
         value: "97%",

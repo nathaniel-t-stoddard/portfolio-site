@@ -1,10 +1,10 @@
 "use client";
 import { useSyncExternalStore } from "react";
-import { IconButton } from "./ui";
+import { IconButton } from "./IconButton";
 
-const moon = "M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z";
+const moon = "M16.5 12.5A7 7 0 0 1 7.5 3.5a7 7 0 1 0 9 9Z";
 const sun =
-  "M12 4V2m0 20v-2m8-8h2M2 12h2m13.7-5.7 1.4-1.4M4.9 19.1l1.4-1.4m0-11.4L4.9 4.9m14.2 14.2-1.4-1.4M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z";
+  "M10 1.5v1.5M10 17v1.5M1.5 10H3M17 10h1.5M4 4l1 1M15 15l1 1M4 16l1-1M15 5l1-1M13.5 10a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0Z";
 
 // The theme lives on <html data-theme>, so every toggle on the page shows the same state.
 function subscribe(update: () => void) {
@@ -12,20 +12,18 @@ function subscribe(update: () => void) {
   watch.observe(document.documentElement, { attributeFilter: ["data-theme"] });
   return () => watch.disconnect();
 }
-const isLight = () => document.documentElement.dataset.theme === "light";
+const isDark = () => document.documentElement.dataset.theme === "dark";
 
-/** Switches between the dark (default) and light token sets. */
-export function ThemeToggle({ className }: { className?: string }) {
-  const light = useSyncExternalStore(subscribe, isLight, () => false);
+/** Switches between the light (default) and dark versions. */
+export function ThemeToggle() {
+  const dark = useSyncExternalStore(subscribe, isDark, () => false);
   return (
     <IconButton
-      className={["theme", className].filter(Boolean).join(" ")}
-      label={light ? "Dark theme" : "Light theme"}
-      icon={light ? moon : sun}
+      label={dark ? "Light theme" : "Dark theme"}
+      icon={dark ? sun : moon}
       onClick={() => {
-        const next = isLight() ? "dark" : "light";
-        if (next === "dark") delete document.documentElement.dataset.theme;
-        else document.documentElement.dataset.theme = "light";
+        const next = isDark() ? "light" : "dark";
+        document.documentElement.dataset.theme = next;
         try {
           localStorage.setItem("theme", next);
         } catch {

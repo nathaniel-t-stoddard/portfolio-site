@@ -2,71 +2,53 @@ import { comparison } from "@/lib/rag-personas";
 
 // The answer up to its last complete sentence, so a clipped recording never ends mid-word.
 const sentences = (t: string) => t.slice(0, t.lastIndexOf(".") + 1) || t;
-const unique = (xs: { title: string; classification: string }[]) =>
-  xs.filter((x, i) => xs.findIndex((y) => y.title === x.title) === i);
 
 /** The same question asked by six personas, as the real platform answered it (recorded). */
 export function PersonaCompare() {
+  const { question, rows } = comparison;
+  const refused = rows.filter((r) => r.abstained);
+  const answered = rows.filter((r) => !r.abstained);
   return (
-    <div className="persona">
-      <p className="persona-q">
-        <span className="key-label">Question</span>
-        <span>“{comparison.question}”</span>
-      </p>
-      <div className="study-table">
-        <table className="data-table persona-table">
-          <thead>
-            <tr>
-              <th scope="col">Persona</th>
-              <th scope="col">Clearance</th>
-              <th scope="col">What the platform returned</th>
-              <th scope="col">Sources it could see</th>
-            </tr>
-          </thead>
-          <tbody>
-            {comparison.rows.map((r) => (
-              <tr
-                key={r.persona}
-                className={r.abstained ? undefined : "is-answered"}
-              >
-                <th scope="row">{r.persona}</th>
-                <td>
-                  <code>{r.clearance}</code>
-                </td>
-                <td>
-                  <span
-                    className={`persona-verdict ${r.abstained ? "no" : "yes"}`}
-                  >
-                    {r.abstained ? "Refused" : "Answered, with citations"}
-                  </span>
-                  {!r.abstained && (
-                    <span className="persona-answer">
-                      “{sentences(r.answer)}”
-                    </span>
-                  )}
-                </td>
-                <td>
-                  <ul className="persona-sources">
-                    {unique(r.sources).map((s) => (
-                      <li key={s.title}>
-                        <code>{s.classification}</code> {s.title}
-                      </li>
-                    ))}
-                  </ul>
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+    <section
+      id="explore"
+      className="band persona"
+      aria-labelledby="explore-title"
+    >
+      <h2 id="explore-title">Six people ask “{question}”</h2>
+      <ol>
+        {rows.map((r) => (
+          <li key={r.persona} className={r.abstained ? undefined : "answered"}>
+            <b>{r.persona}</b>
+            <span>{r.clearance}</span>
+            <span className="sr-only">
+              {r.abstained ? "Refused" : "Answered, with citations"}
+            </span>
+          </li>
+        ))}
+      </ol>
+      <div className="persona-replies">
+        <div>
+          <h3>{refused.length} get the same refusal</h3>
+          <blockquote>“{refused[0].answer}”</blockquote>
+          <p>
+            The chief financial officer holds RESTRICTED clearance but not the
+            need-to-know tag for this incident, so the report is never retrieved
+            and the refusal does not reveal that it exists. All {refused.length}{" "}
+            searches saw only the public NIST guide.
+          </p>
+        </div>
+        {answered.map((r) => (
+          <div key={r.persona}>
+            <h3>{answered.length} gets the answer</h3>
+            <blockquote>“{sentences(r.answer)}”</blockquote>
+            <p>
+              Cited from {r.sources[0].title} ({r.sources[0].classification}).
+              Recorded from the running platform; the same replies play back in
+              the demo.
+            </p>
+          </div>
+        ))}
       </div>
-      <p className="study-aside">
-        Each refusal is the platform’s standard reply: “
-        {comparison.rows[0].answer.split(".")[0]}.” The chief financial officer
-        holds RESTRICTED clearance but not the need-to-know tag for this
-        incident, so the incident report is never retrieved and the refusal does
-        not reveal that it exists. Recorded from the running platform; the same
-        responses play back in the demo.
-      </p>
-    </div>
+    </section>
   );
 }

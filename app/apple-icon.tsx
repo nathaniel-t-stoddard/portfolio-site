@@ -1,6 +1,7 @@
 import { ImageResponse } from "next/og";
+import { markPath } from "@/components/Mark";
 
-// The home-screen icon for iOS and iPadOS: the NS monogram on the site's background.
+// The home-screen icon for iOS and iPadOS: the N in squares, on orange.
 export const size = { width: 180, height: 180 };
 export const contentType = "image/png";
 
@@ -13,15 +14,12 @@ export default function AppleIcon() {
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
-        background: "#090b10",
-        color: "#f5f7fa",
-        fontSize: 76,
-        fontWeight: 700,
-        letterSpacing: "-0.04em",
-        fontFamily: "sans-serif",
+        background: "#ff4f00",
       }}
     >
-      NS
+      <svg width="112" height="112" viewBox="0 0 48.7 48.7" aria-hidden="true">
+        <path fill="#14110f" d={markPath} />
+      </svg>
     </div>,
     size,
   );

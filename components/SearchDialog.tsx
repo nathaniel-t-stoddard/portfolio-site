@@ -1,27 +1,16 @@
 "use client";
 import { useRouter } from "next/navigation";
-import {
-  useCallback,
-  useEffect,
-  useId,
-  useRef,
-  useState,
-  useSyncExternalStore,
-} from "react";
-import { external } from "@/lib/href";
-import { Icon } from "./Icon";
+import { useCallback, useEffect, useId, useRef, useState } from "react";
+import { IconButton } from "./IconButton";
 
 export type Entry = {
   name: string;
   summary: string;
+  /** The measured result, or what it is when there is none. */
+  line: string;
   href: string;
   text: string;
 };
-
-// The shortcut hint names the key the visitor actually has: ⌘ on Apple devices, Ctrl elsewhere.
-const noSubscribe = () => () => {};
-const shortcutLabel = () =>
-  /Mac|iPhone|iPad/.test(navigator.platform) ? "⌘ K" : "Ctrl K";
 
 /** Typing in a field shouldn't open search; "/" is only a shortcut elsewhere. */
 function typing(target: EventTarget | null) {
@@ -33,13 +22,12 @@ function typing(target: EventTarget | null) {
 }
 
 /**
- * The header's Search button and its dialog: a combobox over the projects and sections.
+ * The header's Search button and its dialog: a combobox over the projects.
  * ⌘K, Ctrl K, "/" or the mobile menu opens it; arrow keys move, Enter opens, Escape closes.
  */
 export function SearchDialog({ entries }: { entries: Entry[] }) {
   const router = useRouter();
   const id = useId();
-  const keys = useSyncExternalStore(noSubscribe, shortcutLabel, () => "⌘ K");
   const [query, setQuery] = useState("");
   const [active, setActive] = useState(0);
   const search = (value: string) => {
@@ -49,6 +37,7 @@ export function SearchDialog({ entries }: { entries: Entry[] }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const input = useRef<HTMLInputElement>(null);
   const open = useCallback(() => {
+    if (dialog.current?.open) return;
     setQuery("");
     setActive(0);
     dialog.current?.showModal();
@@ -83,18 +72,16 @@ export function SearchDialog({ entries }: { entries: Entry[] }) {
   const current = Math.min(active, matches.length - 1);
   const go = (href: string) => {
     close();
-    if (external(href)) window.open(href, "_blank", "noopener");
-    else router.push(href);
+    router.push(href);
   };
   return (
     <>
-      <button type="button" className="search" onClick={open}>
-        <Icon
-          size={16}
-          d="m21 21-4.3-4.3M17 11a6 6 0 1 1-12 0 6 6 0 0 1 12 0Z"
-        />
-        Search <kbd>{keys}</kbd>
-      </button>
+      <IconButton
+        label="Search"
+        icon="M13 13l5 5M14.5 8.25a6.25 6.25 0 1 1-12.5 0 6.25 6.25 0 0 1 12.5 0Z"
+        aria-keyshortcuts="Meta+K Control+K /"
+        onClick={open}
+      />
       {/* biome-ignore lint/a11y/useKeyWithClickEvents: backdrop clicks close it; Escape is the native keyboard equivalent */}
       <dialog
         ref={dialog}
@@ -104,52 +91,47 @@ export function SearchDialog({ entries }: { entries: Entry[] }) {
           if (e.target === dialog.current) close();
         }}
       >
-        <div className="bar">
-          <h2>Find a project</h2>
-          <button
-            className="close"
-            aria-label="Close"
-            type="button"
-            onClick={close}
-          >
-            <Icon d="M6 6l12 12M18 6 6 18" size={18} />
+        <div className="finder-head">
+          <input
+            ref={input}
+            placeholder="Find a project or a tool"
+            aria-label="Search projects"
+            role="combobox"
+            aria-expanded={matches.length > 0}
+            aria-controls={`${id}-list`}
+            aria-autocomplete="list"
+            aria-activedescendant={
+              matches.length ? `${id}-${current}` : undefined
+            }
+            autoComplete="off"
+            spellCheck={false}
+            value={query}
+            onChange={(e) => search(e.target.value)}
+            onKeyDown={(e) => {
+              const n = matches.length;
+              if (!n) return;
+              if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+                e.preventDefault();
+                const next =
+                  (current + (e.key === "ArrowDown" ? 1 : -1) + n) % n;
+                setActive(next);
+                document
+                  .getElementById(`${id}-${next}`)
+                  ?.scrollIntoView({ block: "nearest" });
+              } else if (e.key === "Home" || e.key === "End") {
+                e.preventDefault();
+                setActive(e.key === "Home" ? 0 : n - 1);
+              } else if (e.key === "Enter") {
+                e.preventDefault();
+                go(matches[current].href);
+              }
+            }}
+          />
+          <button type="button" className="btn btn-line" onClick={close}>
+            Close
           </button>
         </div>
-        <input
-          ref={input}
-          placeholder="Search by project or technology"
-          aria-label="Search projects"
-          role="combobox"
-          aria-expanded={matches.length > 0}
-          aria-controls={`${id}-list`}
-          aria-autocomplete="list"
-          aria-activedescendant={
-            matches.length ? `${id}-${current}` : undefined
-          }
-          autoComplete="off"
-          spellCheck={false}
-          value={query}
-          onChange={(e) => search(e.target.value)}
-          onKeyDown={(e) => {
-            const n = matches.length;
-            if (!n) return;
-            if (e.key === "ArrowDown" || e.key === "ArrowUp") {
-              e.preventDefault();
-              const next = (current + (e.key === "ArrowDown" ? 1 : -1) + n) % n;
-              setActive(next);
-              document
-                .getElementById(`${id}-${next}`)
-                ?.scrollIntoView({ block: "nearest" });
-            } else if (e.key === "Home" || e.key === "End") {
-              e.preventDefault();
-              setActive(e.key === "Home" ? 0 : n - 1);
-            } else if (e.key === "Enter") {
-              e.preventDefault();
-              go(matches[current].href);
-            }
-          }}
-        />
-        <div id={`${id}-list`} role="listbox" aria-label="Results">
+        <div id={`${id}-list`} role="listbox" aria-label="Projects">
           {matches.map((p, i) => (
             <a
               href={p.href}
@@ -165,28 +147,21 @@ export function SearchDialog({ entries }: { entries: Entry[] }) {
                 go(p.href);
               }}
             >
-              {p.name}
+              <b>{p.name}</b>
+              <span>{p.line}</span>
               <small>{p.summary}</small>
-              <span aria-hidden="true">{external(p.href) ? "↗" : "→"}</span>
             </a>
           ))}
         </div>
-        {!matches.length && <p>No matches. Try “React” or “AI”.</p>}
+        {!matches.length && (
+          <p className="finder-none">
+            Nothing matches “{query.trim()}”. Try “React”, “Postgres” or “AI”.
+          </p>
+        )}
         <p className="sr-only" aria-live="polite">
           {q
             ? `${matches.length} ${matches.length === 1 ? "result" : "results"}`
             : ""}
-        </p>
-        <p className="finder-keys" aria-hidden="true">
-          <span>
-            <kbd>↑</kbd> <kbd>↓</kbd> to move
-          </span>
-          <span>
-            <kbd>↵</kbd> to open
-          </span>
-          <span>
-            <kbd>esc</kbd> to close
-          </span>
         </p>
       </dialog>
     </>

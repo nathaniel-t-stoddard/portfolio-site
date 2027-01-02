@@ -25,7 +25,9 @@ export interface Work {
   tier: Tier;
   /** One line under the title: what it is. */
   subtitle: string;
-  /** Two sentences for cards and search. */
+  /** One plain sentence under its picture on the home page. */
+  plain: string;
+  /** Two sentences for the case study's opening and for search. */
   summary: string;
   problem: string;
   solution: string;
@@ -60,6 +62,8 @@ export const work: Work[] = [
     name: "Fleet Readiness Command Center",
     tier: "flagship",
     subtitle: "Operational readiness planning on a Foundry-style ontology",
+    plain:
+      "Shows why vehicles and aircraft are stuck waiting on parts, and recommends transfers for a planner to approve.",
     summary:
       "Integrates maintenance, inventory and telematics data for 400 aircraft, vehicles and ground equipment across six depots. It explains why assets are down and recommends part transfers that planners approve through governed Actions.",
     problem: p("foundry-fleet-readiness").problem,
@@ -101,6 +105,8 @@ export const work: Work[] = [
     name: "Secure RAG Platform",
     tier: "flagship",
     subtitle: "Permission-aware retrieval with citations and evaluation",
+    plain:
+      "Answers questions from company documents, using only what the person asking is cleared to read.",
     summary:
       "A question-answering assistant over policy, security and contract documents that only retrieves what the reader is cleared to see. Access is enforced by Postgres row-level security under every search, and an evaluation suite fails the build on a single leak.",
     problem: p("secure-rag-platform").problem,
@@ -143,6 +149,8 @@ export const work: Work[] = [
     name: "RollCall",
     tier: "flagship",
     subtitle: "Enrollment reconciliation across simulated vendor systems",
+    plain:
+      "Finds students whose contract, registration and deposit don’t agree, before the first day of school.",
     summary:
       "An enrollment review workspace that reconciles contracts, registrations and deposits from three simulated vendor systems, so a registrar can investigate discrepancies before the first day of school.",
     problem:
@@ -185,6 +193,8 @@ export const work: Work[] = [
     tier: "engineering",
     subtitle:
       "Entity resolution, alert triage and SAR drafts checked for citations",
+    plain:
+      "Puts the bank alerts most likely to matter first, then drafts the report with every claim cited.",
     summary:
       "An anti-money-laundering workbench on a Foundry-style ontology. It resolves customers across four systems, ranks alerts so investigators reach likely SARs first, and drafts SAR narratives that must cite their evidence.",
     problem: p("foundry-aml-investigations").problem,
@@ -224,6 +234,8 @@ export const work: Work[] = [
     name: "Agentic Procure-to-Pay",
     tier: "engineering",
     subtitle: "Invoice matching with an exception agent and human approval",
+    plain:
+      "Reads invoices, matches them to orders and receipts, pays the clean ones and asks a person about the rest.",
     summary:
       "Accounts payable automation that reads invoices, matches them to purchase orders and receipts, and pays the clean ones untouched. An exception agent investigates the rest with read-only tools; a person always decides.",
     problem: p("agentic-procure-to-pay").problem,
@@ -263,6 +275,8 @@ export const work: Work[] = [
     name: "Predictive Maintenance MLOps",
     tier: "engineering",
     subtitle: "Remaining-life models with gates, shadow serving and drift",
+    plain:
+      "Estimates how many more flights an engine has before a shop visit, and notices when its own data drifts.",
     summary:
       "Estimates how many more flights a turbofan engine can make before a shop visit. A champion model decides, a challenger runs in shadow, a monitor watches for drift, and nothing is promoted without passing a gate.",
     problem: p("mlops-predictive-maintenance").problem,
@@ -303,6 +317,8 @@ export const work: Work[] = [
     name: "Live Citi Bike Forecast",
     tier: "engineering",
     subtitle: "Station-level forecasts scored in public every five minutes",
+    plain:
+      "Predicts the bikes at every station in New York, then grades itself in public every five minutes.",
     summary:
       "Forecasts bikes at every Citi Bike station in New York 30 and 60 minutes ahead, then scores each forecast against what happened and against a no-change baseline.",
     problem:
@@ -336,6 +352,8 @@ export const work: Work[] = [
     name: "ChainReact",
     tier: "product",
     subtitle: "Plain-English workflow automation for small businesses",
+    plain:
+      "Turns one sentence into a running workflow for a small business. You can sign up today.",
     summary:
       "Describe what should happen and ChainReact builds the automation, connects the apps involved and runs it in the background, with each connection authorized through the provider's own OAuth.",
     problem:
@@ -366,6 +384,8 @@ export const work: Work[] = [
     name: "OKrunit",
     tier: "product",
     subtitle: "Human approval for automations and AI agents",
+    plain:
+      "Pauses an automation before it does something risky and asks a person first. You can sign up today.",
     summary:
       "An approval gateway that pauses a Zapier, Make, n8n or GitHub Actions workflow, asks the right people, and sends their decision back to the waiting automation with a signed callback.",
     problem:
@@ -400,6 +420,9 @@ export const work: Work[] = [
 ];
 
 export const bySlug = (slug: string) => work.find((w) => w.slug === slug);
+/** The project a case study leads on to: the next one in the site's order, round to the first. */
+export const after = (slug: string) =>
+  work[(work.findIndex((w) => w.slug === slug) + 1) % work.length].slug;
 export const tier = (t: Tier, list: Work[] = work) =>
   list.filter((w) => w.tier === t);
 

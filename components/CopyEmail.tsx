@@ -16,8 +16,8 @@ export function CopyEmail({ email }: { email: string }) {
     }
   }
   return (
-    <button type="button" className="copy-email" onClick={copy}>
-      <span aria-hidden="true">{copied ? "Copied" : "Copy"}</span>
+    <button type="button" className="link-button copy" onClick={copy}>
+      <span aria-hidden="true">{copied ? "Copied" : "Copy address"}</span>
       <span className="sr-only" aria-live="polite">
         {copied ? "Email address copied" : "Copy email address"}
       </span>

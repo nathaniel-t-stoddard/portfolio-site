@@ -26,8 +26,8 @@ function scrollToSection(section: Section, smooth: boolean) {
     return;
   }
   target.scrollIntoView({ behavior, block: "start" });
-  // Content above can grow while a long smooth scroll is under way (the live forecast loads when it
-  // comes into view), which leaves the target short of the top. Re-align once the scroll settles.
+  // Pictures above can load while a long smooth scroll is under way, which leaves the target short of
+  // the top. Re-align once the scroll settles.
   if (behavior === "smooth") {
     let done = false;
     const realign = () => {
@@ -62,8 +62,14 @@ export function SectionLink({
     // Let the browser handle new-tab, new-window and download clicks.
     if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey)
       return;
-    // On other pages (a case study, 404) the sections aren't here: navigate normally.
-    if (!document.getElementById("home")) return;
+    // On other pages (a case study, 404) the sections aren't here: navigate normally. Contact is the
+    // exception, because it ends every page.
+    if (!document.getElementById("home")) {
+      if (to !== "contact") return;
+      e.preventDefault();
+      scrollToSection(to, true);
+      return;
+    }
     e.preventDefault();
     if (window.location.pathname !== sections[to])
       window.history.pushState(null, "", sections[to]);
@@ -98,59 +104,25 @@ export function useSectionRouting(initial?: Section) {
   }, [initial]);
 }
 
-/** Marks the header link of the section in view with aria-current, which draws its underline. */
-function useCurrentSection() {
-  useEffect(() => {
-    const ids = ["work", "experience", "about", "contact"];
-    const targets = ids
-      .map((id) => document.getElementById(id))
-      .filter((el): el is HTMLElement => el !== null);
-    const mark = (id: string | null) => {
-      for (const link of document.querySelectorAll<HTMLAnchorElement>(
-        ".sections a",
-      )) {
-        if (id && link.pathname === `/${id}`)
-          link.setAttribute("aria-current", "true");
-        else link.removeAttribute("aria-current");
-      }
-    };
-    // A section counts as current while it crosses a band near the top of the screen.
-    const seen = new Set<string>();
-    const watch = new IntersectionObserver(
-      (entries) => {
-        for (const e of entries) {
-          if (e.isIntersecting) seen.add(e.target.id);
-          else seen.delete(e.target.id);
-        }
-        mark(ids.findLast((id) => seen.has(id)) ?? null);
-      },
-      { rootMargin: "-30% 0px -60% 0px" },
-    );
-    for (const t of targets) watch.observe(t);
-    return () => watch.disconnect();
-  }, []);
-}
-
-/** Renders nothing; runs the section routing and current-section marking from a server page. */
+/** Renders nothing; runs the section routing from a server page. */
 export function SectionRouting({ section }: { section?: Section }) {
   useSectionRouting(section);
-  useCurrentSection();
   return null;
 }
 
 /** Scrolls to the top of the current page and moves focus there, without changing the URL. */
-export function BackToTop({ className }: { className?: string }) {
+export function BackToTop() {
   return (
     <button
       type="button"
-      className={className}
+      className="link-button"
       onClick={() => {
         const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
         window.scrollTo({ top: 0, behavior: reduce ? "instant" : "smooth" });
         document.getElementById("main")?.focus({ preventScroll: true });
       }}
     >
-      Back to top <span aria-hidden="true">↑</span>
+      Back to top
     </button>
   );
 }

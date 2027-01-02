@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { ProductStudy } from "@/components/study/ProductStudy";
-import { clip } from "@/lib/og";
+import { clip } from "@/lib/clip";
 import { bySlug } from "@/lib/work";
 
 // Facts from chainreact.app's public pages only. The stack and architecture are not published there.
@@ -19,7 +19,7 @@ export default function Page() {
   return (
     <ProductStudy
       w={w}
-      figures={[
+      facts={[
         {
           value: "1 sentence",
           label:
@@ -32,7 +32,7 @@ export default function Page() {
         },
       ]}
       hero={{
-        file: "product.jpg",
+        src: "product.jpg",
         caption: "The home page: describe what should happen.",
         ...size,
       }}
@@ -48,23 +48,22 @@ export default function Page() {
       ]}
       shots={[
         {
-          file: "describe.jpg",
+          src: "describe.jpg",
           caption: "Describing a task in plain English",
           ...size,
         },
         {
-          file: "examples.jpg",
+          src: "examples.jpg",
           caption: "Example workflows for common small-business jobs",
           ...size,
         },
-        { file: "apps.jpg", caption: "Apps it connects to", ...size },
+        { src: "apps.jpg", caption: "Apps it connects to", ...size },
         {
-          file: "security.jpg",
+          src: "security.jpg",
           caption: "How connections and access are secured",
           ...size,
         },
       ]}
-      next={{ href: "/work/okrunit", title: "OKrunit" }}
     />
   );
 }
