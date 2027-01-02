@@ -74,7 +74,9 @@ underlined words and external links say "(separate site)" to screen readers.
 ## Layout
 
 - A first screen is a 58/42 split (`--split`): the orange field with one drawing, and the page with
-  the heading. Under 1000px it stacks, heading first.
+  the heading. Under 1000px it stacks, heading first. It fills the window, except an upright one,
+  where it stops at 92% of the width because the drawing can't grow any taller.
+- The forecast's key sits under the logo, where the map is always water, so it never covers a station.
 - Fields run edge to edge and alternate: page, ink, page, orange. There are no cards, borders around
   groups, shadows or rounded corners. Rows are separated by one line (`--rule`).
 - The side margin is `--gut` and sections are `--space` apart. Above 1800px wide everything grows
