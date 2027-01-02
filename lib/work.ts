@@ -339,7 +339,7 @@ export const work: Work[] = [
     },
     image: {
       src: "/work/citibike-forecast/forecast.png",
-      alt: "Live forecast page with station search, a forecast chart and the scoreboard against the no-change baseline",
+      alt: "Live forecast page: every station in New York as one square, beside one station with its bikes now, in 30 minutes and in an hour",
     },
     status: "Live",
     demoType: "Live public data, scored continuously",
