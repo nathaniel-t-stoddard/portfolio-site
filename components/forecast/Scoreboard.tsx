@@ -72,7 +72,10 @@ export function Scoreboard({
             ) : summary ? (
               "Scoring starts an hour after the first forecast. Check back soon."
             ) : (
-              "Loading the live scores."
+              <>
+                Loading the live scores.
+                <noscript> They need JavaScript.</noscript>
+              </>
             )}
           </p>
         )}

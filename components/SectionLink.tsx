@@ -62,6 +62,8 @@ export function SectionLink({
     // Let the browser handle new-tab, new-window and download clicks.
     if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey)
       return;
+    // In the phone menu, close it first: nothing behind an open menu can take focus.
+    e.currentTarget.closest("dialog")?.close();
     // On other pages (a case study, 404) the sections aren't here: navigate normally. Contact is the
     // exception, because it ends every page.
     if (!document.getElementById("home")) {

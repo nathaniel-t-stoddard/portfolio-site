@@ -12,6 +12,7 @@
   --gut: clamp(20px, 3.3vw, 52px);
   --in: clamp(24px, 2.9vw, 46px);
   --split: minmax(0, 58fr) minmax(0, 42fr);
+  --panel: 58vw;
   --space: clamp(64px, 8vw, 128px);
   /* One screen pixel, or half of one on dense screens: squares are rounded to it so gaps stay even. */
   --px: 1px;

@@ -86,7 +86,7 @@ function Parts({ theme }: { theme: "light" | "dark" }) {
       </div>
       <Steps
         id={`steps-${theme}`}
-        title="Steps fill one by one"
+        title={`Steps fill one by one, in ${theme}`}
         steps={["First", "Second", "Third"].map((s) => ({ key: s, text: s }))}
       />
       <div className="pair">

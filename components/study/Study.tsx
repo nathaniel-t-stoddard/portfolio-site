@@ -86,13 +86,17 @@ export function Opening({
   );
 }
 
+/** A caption that already says what the picture shows is enough: no need to hear it twice. */
+const altFor = (p: Picture) => (p.alt === p.caption ? "" : p.alt);
+
 /** One screenshot across the page, big enough to read. */
-export function Hero({ src, alt, caption, width, height }: Picture) {
+export function Hero(picture: Picture) {
+  const { src, caption, width, height } = picture;
   return (
     <figure className="band hero-shot">
       <Image
         src={src}
-        alt={alt}
+        alt={altFor(picture)}
         width={width}
         height={height}
         sizes="(min-width: 1540px) 1440px, 94vw"
@@ -263,7 +267,7 @@ export function Pictures({
             <figure>
               <Image
                 src={p.src}
-                alt={p.alt}
+                alt={altFor(p)}
                 width={p.width}
                 height={p.height}
                 style={{ aspectRatio: p.width / p.height }}

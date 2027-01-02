@@ -1,10 +1,12 @@
 "use client";
 
 import {
+  type KeyboardEvent,
   type ReactNode,
   useEffect,
   useId,
   useMemo,
+  useRef,
   useState,
   ViewTransition,
 } from "react";
@@ -90,7 +92,14 @@ export function Live({
                   are on <a href={forecastRepo}>GitHub</a>.
                 </p>
               ) : (
-                <p>Loading every station’s forecast.</p>
+                <p>
+                  Loading every station’s forecast.
+                  <noscript>
+                    {" "}
+                    This map needs JavaScript. Its data is on{" "}
+                    <a href={forecastRepo}>GitHub</a>.
+                  </noscript>
+                </p>
               )}
             </div>
           </div>
@@ -128,6 +137,10 @@ function Freshness({ live }: { live: LiveFile }) {
   );
 }
 
+/** Names that start with the words come first, then names with a street that does. */
+const rank = (name: string, q: string) =>
+  name.startsWith(q) ? 0 : name.includes(` ${q}`) ? 1 : 2;
+
 function Finder({
   stations,
   onPick,
@@ -136,19 +149,50 @@ function Finder({
   onPick: (id: string) => void;
 }) {
   const id = useId();
+  const input = useRef<HTMLInputElement>(null);
   const [query, setQuery] = useState("");
   const q = query.trim().toLowerCase();
-  const matches = useMemo(
+  const found = useMemo(
     () =>
       q.length < 2
         ? []
-        : stations.filter((s) => s.name.toLowerCase().includes(q)).slice(0, 6),
+        : stations
+            .map((s) => ({ ...s, key: s.name.toLowerCase() }))
+            .filter((s) => s.key.includes(q))
+            .sort((a, b) => rank(a.key, q) - rank(b.key, q)),
     [stations, q],
   );
+  const matches = found.slice(0, 6);
+  const choose = (s?: Station) => {
+    if (!s) return;
+    onPick(s.id);
+    setQuery("");
+    input.current?.focus();
+  };
+  // The arrow keys walk from the box down through the matches and back.
+  const walk = (e: KeyboardEvent<HTMLFormElement>) => {
+    if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
+    const stops = [
+      ...e.currentTarget.querySelectorAll<HTMLElement>("input, li button"),
+    ];
+    const at = stops.indexOf(document.activeElement as HTMLElement);
+    const next = stops[at + (e.key === "ArrowDown" ? 1 : -1)];
+    if (!next) return;
+    e.preventDefault();
+    next.focus();
+  };
   return (
-    <div className="station-find">
+    <form
+      className="station-find"
+      onSubmit={(e) => {
+        e.preventDefault();
+        choose(matches[0]);
+      }}
+      onKeyDown={walk}
+    >
       <label htmlFor={id}>Find a station</label>
       <input
+        ref={input}
         id={id}
         type="search"
         placeholder="8 Ave & W 31 St"
@@ -160,24 +204,21 @@ function Finder({
         <ul>
           {matches.map((s) => (
             <li key={s.id}>
-              <button
-                type="button"
-                onClick={() => {
-                  onPick(s.id);
-                  setQuery("");
-                  document.getElementById(id)?.focus();
-                }}
-              >
+              <button type="button" onClick={() => choose(s)}>
                 {s.name}
               </button>
             </li>
           ))}
         </ul>
       )}
-      {q.length >= 2 && !matches.length && (
-        <p>No station matches “{query.trim()}”.</p>
-      )}
-    </div>
+      <output className={matches.length ? "sr-only" : undefined}>
+        {q.length < 2
+          ? ""
+          : matches.length
+            ? `${found.length} found. Enter picks ${matches[0].name}.`
+            : `No station matches “${query.trim()}”.`}
+      </output>
+    </form>
   );
 }
 
